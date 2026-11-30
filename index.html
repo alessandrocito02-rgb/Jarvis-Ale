@@ -21,39 +21,30 @@
   <div id="root"></div>
 
   <script type="text/babel" data-type="module">
-    import React, { useEffect, useRef, useState, useMemo, useCallback } from "react";
+    import React, { useEffect, useRef, useState, useCallback } from "react";
     import { createRoot } from "react-dom/client";
     import * as THREE from "three";
     import {
-      Activity,
-      Cpu,
-      Shield,
       Radio,
       Terminal,
-      Zap,
       Volume2,
       VolumeX,
-      Code,
-      Database,
       Sparkles,
       Play,
       Square,
-      AlertTriangle,
-      CheckCircle2,
-      Compass,
-      Layers,
       Send,
       Bell,
       BellOff,
-      Touchpad,
       Mic,
       MicOff,
-      Mail,
       CloudSun,
       Bookmark,
       Key,
       Trash2,
       Copy,
+      ExternalLink,
+      Server,
+      FileText,
     } from "lucide-react";
 
     // ============================================================================
@@ -203,9 +194,6 @@
       voice.level += (target - voice.level) * Math.min(1, dt * 10);
     }
 
-    // ============================================================================
-    // DATA CONSTANTS
-    // ============================================================================
     const DEFAULT_BRIEFING = [
       {
         categoria: "Meteo & Posta",
@@ -215,152 +203,21 @@
       },
       {
         categoria: "Sistema Neurale",
-        testo: "Rete neurale sincronizzata al novantotto percento. Latenza quantistica nella norma.",
+        testo: "Rete neurale sincronizzata. Pronto a ricevere direttive.",
         url: "",
         audio: "audio/audio_1.mp3",
       },
     ];
 
-    const DEFAULT_NEWS = [
-      { categoria: "SYSTEM", testo: "SAT-7 riallineato su orbita geostazionaria" },
-      { categoria: "ARK", testo: "Reattore Ark: output stabile 3.2 GJ/s" },
-      { categoria: "GMAIL", testo: "Scansione IMAP sola lettura pronta" },
-      { categoria: "METEO", testo: "Telemetria Open-Meteo sincronizzata" },
-    ];
-
-    const PROTOCOLS = {
-      INIT: {
-        code: "INIT",
-        label: "Inizializzazione",
-        speech: "Inizializzazione sequenza sinaptica primaria. Tutti i 520 nodi neurali rispondono.",
-        log: "PROTOCOLLO INIT: Sincronizzazione spirale aurea completata.",
-        boost: 0.65,
-      },
-      SCAN: {
-        code: "SCAN",
-        label: "Scansione 360",
-        speech: "Scansione perimetrale a 360 gradi avviata. Rilevati 4 tracciati orbitali nel settore.",
-        log: "PROTOCOLLO SCAN: Sweep radar R-360 in modalità alta frequenza.",
-        boost: 0.55,
-      },
-      DIAG: {
-        code: "DIAG",
-        label: "Diagnostica",
-        speech: "Diagnostica euristica completata. Integrità strutturale al novantanove virgola quattro percento.",
-        log: "PROTOCOLLO DIAG: Tutte le subroutine operano nei parametri nominali.",
-        boost: 0.45,
-      },
-      NET: {
-        code: "NET",
-        label: "Uplink Rete",
-        speech: "Uplink satellitare ottimizzato. Crittografia quantistica attiva su tutti i canali.",
-        log: "PROTOCOLLO NET: Latenza uplink ridotta a 0.42 ms. Tunnel sicuro attivo.",
-        boost: 0.5,
-      },
-      SEC: {
-        code: "SEC",
-        label: "Sicurezza",
-        speech: "Protocollo difesa attivo. Firewall perimetrale in stato di massima allerta.",
-        log: "PROTOCOLLO SEC: Scudi perimetrali attivi. Tracciamento IP ostili.",
-        boost: 0.6,
-      },
-      OVR: {
-        code: "OVR",
-        label: "Override Core",
-        speech: "Override manuale autorizzato. Potenza reattore Ark reindirizzata ai core neurali.",
-        log: "ALERT OVR: Sovraccarico controllato sinapsi. Modalità Ambra attivata.",
-        boost: 0.95,
-      },
-      PWR: {
-        code: "PWR",
-        label: "Bilanciamento",
-        speech: "Bilanciamento energetico completato. Output stabile a 3 virgola 2 Gigajoule al secondo.",
-        log: "PROTOCOLLO PWR: Flusso energetico reattore Ark stabilizzato.",
-        boost: 0.5,
-      },
-    };
-
-    const INITIAL_AGENTS = [
-      { id: "CORE", name: "CORE AI", role: "GROQ / GEMINI LLM", active: true, icon: Cpu },
-      { id: "GMAIL", name: "GMAIL IMAP", role: "FILTRO POSTA URGENTE", active: true, icon: Mail },
-      { id: "METEO", name: "OPEN-METEO", role: "TELEMETRIA ATMOSFERICA", active: true, icon: CloudSun },
-      { id: "SECURITY", name: "SECURITY", role: "DIFESA PERIMETRALE", active: true, icon: Shield },
-      { id: "MEMORY", name: "CERVELLO", role: "ARCHIVIO NOTE & CONTEXT", active: true, icon: Database },
-      { id: "VOICE", name: "EDGE-TTS", role: "SINTESI VOCALE NEURALE", active: true, icon: Volume2 },
-      { id: "PYTHON", name: "PYTHON", role: "MOTORE EURISTICO RSS", active: true, icon: Code },
-    ];
-
-    const INITIAL_DIAG_BLOCKS = [
-      {
-        id: "proc-a",
-        title: "PROC. 0x88FFA",
-        desc: "Ottimizzazione percorsi euristici nel settore 4. Latenza sinaptica -14%.",
-        isOrange: true,
-        speech: "Processo 0x88FFA attivo. Ottimizzazione dei percorsi euristici nel settore quattro.",
-      },
-      {
-        id: "sec-fw",
-        title: "SEC. FIREWALL",
-        desc: "Scansione IMAP Gmail in sola lettura verificata. Crittografia attiva.",
-        isOrange: false,
-        speech: "Modulo posta verificato: connessione IMAP in sola lettura protetta.",
-      },
-      {
-        id: "mem-alloc",
-        title: "MEM. APPUNTI",
-        desc: "Sincronizzazione appunti locali e vocali attiva.",
-        isOrange: true,
-        speech: "Memoria sinaptica sincronizzata con l'archivio appunti.",
-      },
-      {
-        id: "sys-upd",
-        title: "SYS. UPDATE",
-        desc: "Motore AI conversazionale e riconoscimento continuo integrati.",
-        isOrange: false,
-        speech: "Aggiornamento di sistema verificato. Motore neurale attivo.",
-      },
-    ];
-
-    const RADAR_TARGETS = [
-      {
-        id: "SAT-7",
-        x: 28,
-        y: 34,
-        sector: "GEO-NORTH",
-        alt: "35.786 KM",
-        status: "LOCKED",
-        speech: "Bersaglio SAT-7 agganciato. Orbita geostazionaria stabile a 35 mila chilometri.",
-      },
-      {
-        id: "DRN-2",
-        x: 72,
-        y: 26,
-        sector: "SEC-04",
-        alt: "14.200 M",
-        status: "PATROL",
-        speech: "Drone da ricognizione DRN-2 in pattugliamento nel settore quattro.",
-      },
-      {
-        id: "ORB-9",
-        x: 60,
-        y: 74,
-        sector: "LEO-EAST",
-        alt: "540 KM",
-        status: "RELAY",
-        speech: "Nodo orbitale ORB-9 attivo. Banda di trasmissione quantistica operativa.",
-      },
-      {
-        id: "ARK-1",
-        x: 23,
-        y: 66,
-        sector: "CORE-HQ",
-        alt: "GROUND",
-        status: "3.2 GJ/s",
-        speech: "Generatore primario Ark Uno: erogazione stabile a tre virgola due Gigajoule al secondo.",
-      },
-    ];
-
-    const rnd = (a, b) => a + Math.random() * (b - a);
+    function decodeWeatherCode(code) {
+      if (code === 0) return "Cielo sereno";
+      if ([1, 2, 3].includes(code)) return "Parzialmente nuvoloso";
+      if ([45, 48].includes(code)) return "Nebbia";
+      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return "Pioggia";
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return "Neve";
+      if ([95, 96, 99].includes(code)) return "Temporale";
+      return "Variabile";
+    }
 
     // ============================================================================
     // 3D GEOMETRY & GLOW TEXTURE HELPERS FOR NEURAL SPHERE
@@ -465,8 +322,8 @@
             camera.position.z = 8.4;
             camera.position.y = -0.15;
           } else {
-            camera.position.z = 7.2;
-            camera.position.y = 0;
+            camera.position.z = 6.9;
+            camera.position.y = 0.15;
           }
           camera.updateProjectionMatrix();
         };
@@ -840,65 +697,6 @@
     // ============================================================================
     // UI SUB-COMPONENTS
     // ============================================================================
-    function AnimatedGraph({ color = "#00f3ff", height = 26, speed = 1.2, active = false }) {
-      const pathRef = useRef(null);
-
-      useEffect(() => {
-        let frame;
-        let offset = 0;
-        const ptsCount = 26;
-        const points = Array.from(
-          { length: ptsCount },
-          () => Math.random() * height * 0.75 + height * 0.12
-        );
-
-        const animate = () => {
-          const mult = active ? 1.85 : 1;
-          offset += speed * mult * 0.45;
-          if (offset >= 10) {
-            offset = 0;
-            points.shift();
-            const boost = voice.level * height * 0.35;
-            points.push(
-              Math.min(
-                height - 2,
-                Math.max(3, Math.random() * height * 0.7 + height * 0.12 + boost)
-              )
-            );
-          }
-
-          if (pathRef.current) {
-            const d = points
-              .map((y, i) => `${i === 0 ? "M" : "L"} ${(i * 10 - offset).toFixed(1)} ${(height - y).toFixed(1)}`)
-              .join(" ");
-            pathRef.current.setAttribute("d", d);
-          }
-          frame = requestAnimationFrame(animate);
-        };
-
-        frame = requestAnimationFrame(animate);
-        return () => cancelAnimationFrame(frame);
-      }, [height, speed, active]);
-
-      return (
-        <svg
-          width="100%"
-          height={height}
-          viewBox={`0 0 230 ${height}`}
-          preserveAspectRatio="none"
-          className="overflow-hidden opacity-90 block"
-        >
-          <path
-            ref={pathRef}
-            fill="none"
-            stroke={color}
-            strokeWidth="1.5"
-            style={{ filter: `drop-shadow(0 0 3px ${color})` }}
-          />
-        </svg>
-      );
-    }
-
     function HudPanel({ title, code, icon: Icon, children, className = "" }) {
       return (
         <section className={`hud-panel ${className}`}>
@@ -911,72 +709,6 @@
           </header>
           {children}
         </section>
-      );
-    }
-
-    function TelemetryBar({ label, v, unit = "%", warn = false, forceAmber = false }) {
-      const isHot = forceAmber || (warn && v > 75);
-      return (
-        <div className="mb-1.5">
-          <div className="flex justify-between font-mono text-[10px]">
-            <span className="text-cyan-200/70">{label}</span>
-            <span className={isHot ? "text-[#ffb347] font-bold" : "text-cyan-100"}>
-              {v.toFixed(1)}
-              {unit}
-            </span>
-          </div>
-          <div className="mt-0.5 h-1.5 overflow-hidden bg-cyan-950/70 border border-cyan-500/20">
-            <div
-              className={`h-full transition-all duration-150 ${
-                isHot ? "bg-[#ff8c00] shadow-[0_0_8px_#ff8c00]" : "bg-[#00f3ff] shadow-[0_0_8px_#00f3ff]"
-              }`}
-              style={{ width: `${Math.min(100, Math.max(0, v))}%` }}
-            />
-          </div>
-        </div>
-      );
-    }
-
-    function RadialGauge({ v, label, unit = "%" }) {
-      const C = 2 * Math.PI * 28;
-      const isHigh = v > 78;
-      return (
-        <div className="flex flex-col items-center">
-          <div className="relative flex items-center justify-center">
-            <svg viewBox="0 0 68 68" className="h-16 w-16 -rotate-90">
-              <circle cx="34" cy="34" r="28" className="stroke-cyan-950" strokeWidth="4" fill="none" />
-              <circle
-                cx="34"
-                cy="34"
-                r="28"
-                stroke={isHigh ? "#ffb347" : "#00f3ff"}
-                className="transition-all duration-200"
-                strokeWidth="4"
-                fill="none"
-                strokeDasharray={C}
-                strokeDashoffset={C * (1 - Math.min(100, v) / 100)}
-                strokeLinecap="butt"
-                style={{ filter: `drop-shadow(0 0 4px ${isHigh ? "#ffb347" : "#00f3ff"})` }}
-              />
-              <circle
-                cx="34"
-                cy="34"
-                r="22"
-                stroke="rgba(0, 243, 255, 0.3)"
-                strokeWidth="1"
-                fill="none"
-                strokeDasharray="2 3"
-              />
-            </svg>
-            <span className="absolute font-mono text-xs font-bold text-white">
-              {Math.round(v)}
-              <span className="text-[8px] text-cyan-300/70">{unit}</span>
-            </span>
-          </div>
-          <span className="mt-0.5 font-mono text-[9px] uppercase tracking-widest text-cyan-300/70">
-            {label}
-          </span>
-        </div>
       );
     }
 
@@ -1000,7 +732,7 @@
     }
 
     // ============================================================================
-    // AI BRAIN HELPER (GROQ / GEMINI CLIENT-SIDE)
+    // AI BRAIN HELPER (GROQ / GEMINI 4 HYDROGEN)
     // ============================================================================
     async function askJarvisBrain(userQuestion, apiKey, briefingContext, notesContext) {
       const systemPrompt = `Sei J.A.R.V.I.S., assistente personale intelligente in italiano, ispirato a Iron Man.
@@ -1011,7 +743,6 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
 
       const cleanKey = apiKey.trim();
 
-      // Se la chiave inizia con gsk_ -> Groq API (veloce, Llama 3.3 70B)
       if (cleanKey.startsWith("gsk_")) {
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
@@ -1034,9 +765,8 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
         return data.choices[0].message.content.trim();
       }
 
-      // Altrimenti -> Google Gemini API (gemini-2.5-flash)
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cleanKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=${encodeURIComponent(cleanKey)}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1053,7 +783,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
     }
 
     // ============================================================================
-    // MAIN UNIFIED APPLICATION
+    // MAIN UNIFIED APPLICATION (CLEAN & REAL DATA)
     // ============================================================================
     function App() {
       const [active, setActive] = useState(false);
@@ -1062,15 +792,23 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       const [thinking, setThinking] = useState(false);
       const [muted, setMuted] = useState(false);
       const [sfxEnabled, setSfxEnabled] = useState(true);
-      const [activeProtocol, setActiveProtocol] = useState(null);
+      const [overrideActive, setOverrideActive] = useState(false);
       const [activeCategory, setActiveCategory] = useState("STANDBY");
       const [mobileTab, setMobileTab] = useState("CORE");
-      const [selectedTarget, setSelectedTarget] = useState(RADAR_TARGETS[0]);
       const [customCmd, setCustomCmd] = useState("");
       const [briefingList, setBriefingList] = useState(DEFAULT_BRIEFING);
-      const [newsFeed, setNewsFeed] = useState(DEFAULT_NEWS);
+      const [briefingLoaded, setBriefingLoaded] = useState(false);
 
-      // Chiave API salvata in locale sul browser (Groq gsk_... o Gemini AIza...)
+      // Meteo Reale (Osimo)
+      const [weather, setWeather] = useState({
+        temp: "--",
+        min: "--",
+        max: "--",
+        rain: "--",
+        wind: "--",
+        desc: "Sincronizzazione...",
+      });
+
       const [apiKey, setApiKey] = useState(() => localStorage.getItem("jarvis_ai_key") || "");
       const [showKeyModal, setShowKeyModal] = useState(false);
       const [tempKeyInput, setTempKeyInput] = useState("");
@@ -1087,11 +825,10 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
         "Sistema in standby. Premi MIC per parlare o ATTIVA J.A.R.V.I.S. per il briefing."
       );
       const [typedSubtitle, setTypedSubtitle] = useState("");
-      const [agents, setAgents] = useState(INITIAL_AGENTS);
-      const [rightTab, setRightTab] = useState("ALL");
+      const [rightTab, setRightTab] = useState("BRIEFING");
+      const [waveBars, setWaveBars] = useState(() => Array.from({ length: 44 }, () => 0.08));
       const [eventLog, setEventLog] = useState([
-        { time: "SYS.INIT", text: "NEURAL: 520 nodi sinaptici online.", isAlert: false, url: "" },
-        { time: "SYS.SYNC", text: "Ascolto continuo Toggle, AI Brain e Note pronti.", isAlert: false, url: "" },
+        { time: "SYS.INIT", text: "Core 3D WebGL e audio neurale online.", isAlert: false },
       ]);
 
       const runIdRef = useRef(0);
@@ -1101,20 +838,28 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       const wantListeningRef = useRef(false);
       const processCommandRef = useRef(null);
 
-      const [telemetry, setTelemetry] = useState(() => ({
-        cpu: 24,
-        gpu: 32,
-        ram: 46,
-        vram: 62,
-        net: 94,
-        temp: 42,
-        power: 34,
-        cores: Array.from({ length: 16 }, () => 25),
-        wave: Array.from({ length: 48 }, () => 0.08),
-        hex: "0x88FFA2",
-      }));
+      // 1. Scarica Meteo Reale (Open-Meteo Osimo)
+      useEffect(() => {
+        fetch(
+          "https://api.open-meteo.com/v1/forecast?latitude=43.4858&longitude=13.4822&current=temperature_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&forecast_days=1"
+        )
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d && d.current && d.daily) {
+              setWeather({
+                temp: Math.round(d.current.temperature_2m),
+                wind: Math.round(d.current.wind_speed_10m),
+                desc: decodeWeatherCode(d.current.weather_code),
+                max: Math.round(d.daily.temperature_2m_max[0]),
+                min: Math.round(d.daily.temperature_2m_min[0]),
+                rain: d.daily.precipitation_probability_max[0],
+              });
+            }
+          })
+          .catch(() => {});
+      }, []);
 
-      // Carica briefing.json e appunti.json all'avvio
+      // 2. Carica briefing.json e appunti.json
       useEffect(() => {
         const ts = new Date().getTime();
         fetch("briefing.json?t=" + ts)
@@ -1128,7 +873,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                 audio: item.audio || `audio/audio_${idx}.mp3`,
               }));
               setBriefingList(formatted);
-              setNewsFeed(formatted.map((f) => ({ categoria: f.categoria, testo: f.testo })));
+              setBriefingLoaded(true);
             }
           })
           .catch(() => {});
@@ -1144,60 +889,20 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
           .catch(() => {});
       }, []);
 
-      const activeAgentsCount = useMemo(
-        () => agents.filter((a) => a.active).length,
-        [agents]
-      );
-
-      const cognitiveSegments = useMemo(() => {
-        const base = Math.round((activeAgentsCount / agents.length) * 12);
-        const dynamic = active || thinking ? (speaking || thinking ? 6 : 3) : 0;
-        const ovr = activeProtocol === "OVR" ? 4 : 0;
-        return Math.min(20, Math.max(2, base + dynamic + ovr));
-      }, [activeAgentsCount, agents.length, active, speaking, thinking, activeProtocol]);
-
+      // Animazione barra onda audio
       useEffect(() => {
         const interval = setInterval(
           () => {
             const L = voice.level;
-            const m = active || speaking || listening || thinking ? 1 : 0.38;
-            const ovrBoost = activeProtocol === "OVR" ? 22 : 0;
-
-            setTelemetry((p) => {
-              const drift = (v, lo, hi) =>
-                Math.max(
-                  4,
-                  Math.min(
-                    99,
-                    v + (lo + (hi - lo) * m + ovrBoost + rnd(-11, 11) * m - v) * 0.32
-                  )
-                );
-              return {
-                cpu: drift(p.cpu, 18, 86),
-                gpu: drift(p.gpu, 24, 95),
-                ram: drift(p.ram, 42, 76),
-                vram: drift(p.vram, 38, 88),
-                net: drift(p.net, 72, 99),
-                temp: drift(p.temp, 39, 76),
-                power: drift(p.power, 28, 94),
-                cores: p.cores.map((c) => drift(c, 8, 96)),
-                wave: [
-                  ...p.wave.slice(1),
-                  Math.min(1, L * rnd(0.65, 1.45) + (speaking ? 0.18 : 0.04)),
-                ],
-                hex:
-                  "0x" +
-                  Math.floor(Math.random() * 0xffffff)
-                    .toString(16)
-                    .toUpperCase()
-                    .padStart(6, "0"),
-              };
-            });
+            setWaveBars((prev) => [
+              ...prev.slice(1),
+              Math.min(1, L * (0.65 + Math.random() * 0.8) + (speaking ? 0.18 : 0.04)),
+            ]);
           },
-          active || speaking || listening || thinking ? 100 : 450
+          active || speaking || listening || thinking ? 95 : 420
         );
         return () => clearInterval(interval);
-      }, [active, speaking, listening, thinking, activeProtocol]);
+      }, [active, speaking, listening, thinking]);
 
       useEffect(() => {
         if (typewriterRef.current) clearInterval(typewriterRef.current);
@@ -1224,9 +929,9 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
         };
       }, []);
 
-      const pushLog = useCallback((text, isAlert = false, url = "") => {
+      const pushLog = useCallback((text, isAlert = false) => {
         const now = new Date().toLocaleTimeString("it-IT");
-        setEventLog((prev) => [{ time: now, text, isAlert, url }, ...prev.slice(0, 34)]);
+        setEventLog((prev) => [{ time: now, text, isAlert }, ...prev.slice(0, 29)]);
       }, []);
 
       const speakItalian = useCallback(
@@ -1257,11 +962,11 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
               synth.cancel();
               const u = new SpeechSynthesisUtterance(text);
               u.lang = "it-IT";
-              u.rate = 1.04;
-              u.pitch = 0.86;
+              u.rate = 1.03;
+              u.pitch = 0.88;
               const voices = synth.getVoices();
               const itVoice =
-                voices.find((v) => v.lang.startsWith("it") && v.name.toLowerCase().includes("google")) ||
+                voices.find((v) => v.lang.startsWith("it") && (v.name.includes("Giuseppe") || v.name.includes("Natural") || v.name.includes("Google"))) ||
                 voices.find((v) => v.lang.startsWith("it"));
               if (itVoice) u.voice = itVoice;
 
@@ -1325,7 +1030,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       );
 
       const triggerSingleResponse = useCallback(
-        async (speechText, logText, isAlert = false, boost = 0.5, cat = "DIRECTIVE") => {
+        async (speechText, logText, isAlert = false, boost = 0.5, cat = "ATTIVO") => {
           const id = ++runIdRef.current;
           window.speechSynthesis?.cancel();
           audioPlayerRef.current.pause();
@@ -1352,9 +1057,9 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       );
 
       const handleSphereTap = useCallback(() => {
-        pushLog("IMPULSO SINAPTICO: Onda d'urto neurale generata manualmente.", false);
+        pushLog("Impulso sinaptico manuale inviato.", false);
         if (!speaking) {
-          setSubtitle("Impulso sinaptico ricevuto. Risonanza armonica dei 520 nodi al 100%.");
+          setSubtitle("Impulso ricevuto. Tutti i sistemi rispondono.");
         }
       }, [pushLog, speaking]);
 
@@ -1366,19 +1071,15 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
           audioPlayerRef.current.pause();
           voice.active = false;
           voice.speaking = false;
-          voice.overrideMode = false;
           setActive(false);
           setSpeaking(false);
-          setActiveProtocol(null);
           setActiveCategory("STANDBY");
-          setSubtitle("Trasmissione interrotta. J.A.R.V.I.S. in modalità standby.");
-          pushLog("SISTEMA: Sequenza briefing interrotta dall'utente.", false);
+          setSubtitle("Trasmissione interrotta.");
           return;
         }
 
         voice.active = true;
         setActive(true);
-        pushLog("BRIEFING: Scaricamento Meteo, Posta, Rassegna e audio neurale...", false);
         window.speechSynthesis?.cancel();
         audioPlayerRef.current.pause();
 
@@ -1389,22 +1090,20 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             const data = await res.json();
             if (Array.isArray(data) && data.length > 0) {
               items = data.map((item, idx) => ({
-                categoria: item.categoria || (idx === 0 ? "Meteo & Posta" : `Blocco ${idx}`),
+                categoria: item.categoria || (idx === 0 ? "Meteo & Posta" : `Notizia ${idx}`),
                 testo: item.testo || String(item),
                 url: item.url || "",
                 audio: item.audio || `audio/audio_${idx}.mp3`,
               }));
               setBriefingList(items);
-              setNewsFeed(items.map((f) => ({ categoria: f.categoria, testo: f.testo })));
+              setBriefingLoaded(true);
             }
           }
-        } catch (e) {
-          console.error("Errore fetch briefing.json:", e);
-        }
+        } catch {}
 
         for (let i = 0; i < items.length; i++) {
           if (runIdRef.current !== id) return;
-          const { categoria, testo, url, audio } = items[i];
+          const { categoria, testo, audio } = items[i];
           setActiveCategory(categoria.toUpperCase());
           setSubtitle(testo);
           voice.speaking = true;
@@ -1415,17 +1114,16 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
 
           voice.speaking = false;
           setSpeaking(false);
-          pushLog(`[${categoria.toUpperCase()}] ${testo}`, false, url);
+          pushLog(`[${categoria}] ${testo}`, false);
           await new Promise((r) => setTimeout(r, 350));
         }
 
         if (runIdRef.current === id) {
           setActiveCategory("COMPLETATO");
-          setSubtitle("Briefing completato. Clicca sulle voci nel Registro a destra per aprire i link.");
+          setSubtitle("Briefing completato.");
         }
       };
 
-      // Helper per salvare un appunto in stato + localStorage
       const saveNewNote = useCallback((noteText) => {
         const cleanNote = noteText.trim();
         if (!cleanNote) return;
@@ -1453,29 +1151,24 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       const copyNotesAsJson = () => {
         sfx.click(1500);
         navigator.clipboard?.writeText(JSON.stringify(notesList, null, 2));
-        pushLog("MEMORIA › Appunti copiati negli appunti in formato appunti.json.", false);
+        pushLog("Note copiate in formato appunti.json.", false);
       };
 
-      // ========================================================================
-      // MOTORE COMANDI NATURALI + INTELLIGENZA ARTIFICIALE
-      // ========================================================================
       const processCommandText = useCallback(
         async (rawQuery) => {
           const q = rawQuery.trim();
           if (!q) return;
           const low = q.toLowerCase();
 
-          // 1. COMANDO SPEGNIMENTO MICROFONO VOCALE
           if (low === "spegni microfono" || low === "stop ascolto" || low === "basta così") {
             wantListeningRef.current = false;
             recognitionRef.current?.stop();
             setListening(false);
             voice.listening = false;
-            triggerSingleResponse("Microfono disattivato, Signore.", "MIC › Disattivato vocalmente.", false, 0.3, "STANDBY");
+            triggerSingleResponse("Microfono disattivato, Signore.", "Microfono spento.", false, 0.3, "STANDBY");
             return;
           }
 
-          // 2. RICONOSCIMENTO INTENTO NOTE / PROMEMORIA ("ricordami di...", "segna...", "appunta...")
           const noteRegex = /^(?:jarvis\s*,?\s*)?(?:ricordami\s+(?:di\s+|che\s+)?|segna(?:\s+questa\s+cosa)?[:\s,]*|appunta[:\s,]*|prendi\s+nota[:\s,]*|scrivi\s+nota[:\s,]*|aggiungi\s+(?:alle\s+note|un\s+appunto)[:\s,]*)(.+)$/i;
           const noteMatch = q.match(noteRegex);
           if (noteMatch && noteMatch[1]) {
@@ -1483,52 +1176,49 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             saveNewNote(notaEstratta);
             triggerSingleResponse(
               `Ho segnato nelle tue note: ${notaEstratta}.`,
-              `NOTE › Salvato: "${notaEstratta}"`,
+              `Nota salvata: "${notaEstratta}"`,
               false,
               0.55,
-              "APPUNTI"
+              "NOTE"
             );
             return;
           }
 
-          // 3. LETTURA NOTE SALVATE
-          if (low.includes("leggi le note") || low.includes("cosa ho scritto") || low.includes("miei appunti") || low === "note" || low === "appunti") {
+          if (low.includes("leggi le note") || low.includes("cosa ho scritto") || low.includes("miei appunti") || low === "note") {
             setRightTab("NOTES");
             if (notesList.length === 0) {
               triggerSingleResponse(
-                "Al momento non hai nessuna nota salvata, Signore. Dimmi pure 'Ricordami di...' per aggiungerne una.",
-                "NOTE › Archivio vuoto.",
+                "Al momento non hai nessuna nota salvata, Signore.",
+                "Archivio note vuoto.",
                 false,
                 0.4,
-                "APPUNTI"
+                "NOTE"
               );
             } else {
               const elenco = notesList.slice(0, 4).join(". ");
               triggerSingleResponse(
                 `Ecco cosa hai segnato nelle note: ${elenco}.`,
-                `NOTE › Lette ${notesList.length} note.`,
+                `Lette ${notesList.length} note.`,
                 false,
                 0.5,
-                "APPUNTI"
+                "NOTE"
               );
             }
             return;
           }
 
-          // 4. AVVIO BRIEFING COMPLETO
-          if (low.includes("avvia rassegna") || low.includes("leggi tutto il briefing") || low === "briefing") {
+          if (low.includes("avvia rassegna") || low.includes("leggi tutto") || low === "briefing") {
             toggleBriefing();
             return;
           }
 
-          // 5. RISPOSTA CON CERVELLO AI (Groq / Gemini)
           if (apiKey) {
             try {
               setThinking(true);
               voice.thinking = true;
               setActiveCategory("ELABORAZIONE AI");
-              setSubtitle("Elaborazione neurale in corso...");
-              pushLog(`DOMANDA › "${q}"`, false);
+              setSubtitle("Elaborazione in corso...");
+              pushLog(`Domanda: "${q}"`, false);
 
               const briefingText = briefingList
                 .map((b) => `[${b.categoria}]: ${b.testo}`)
@@ -1539,49 +1229,44 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
 
               setThinking(false);
               voice.thinking = false;
-              triggerSingleResponse(aiAnswer, `J.A.R.V.I.S. › ${aiAnswer}`, false, 0.65, "NEURAL AI");
+              triggerSingleResponse(aiAnswer, `Jarvis: ${aiAnswer}`, false, 0.65, "NEURAL AI");
               return;
             } catch (err) {
               setThinking(false);
               voice.thinking = false;
-              pushLog(`ERRORE AI: ${err.message}`, true);
+              pushLog(`Errore AI: ${err.message}`, true);
               triggerSingleResponse(
-                `Signore, si è verificato un errore con il motore AI: ${err.message}. Verifica la chiave API.`,
-                `AI ERROR › ${err.message}`,
+                `Signore, errore con il motore AI: ${err.message}.`,
+                `Errore AI: ${err.message}`,
                 true,
                 0.4,
-                "ERRORE API"
+                "ERRORE"
               );
               return;
             }
           }
 
-          // 6. FALLBACK LOCALE SE NON È STATA INSERITA LA API KEY
-          if (low.includes("italia")) {
-            const italiaBlock = briefingList.find((b) => b.categoria.toLowerCase().includes("italia"));
-            if (italiaBlock) {
-              triggerSingleResponse(italiaBlock.testo, `[ITALIA] ${italiaBlock.testo}`, false, 0.5, "ITALIA");
-              return;
-            }
-          }
-          if (low.includes("meteo") || low.includes("posta") || low.includes("email")) {
-            const first = briefingList[0];
-            if (first) {
-              triggerSingleResponse(first.testo, `[${first.categoria}] ${first.testo}`, false, 0.5, first.categoria.toUpperCase());
-              return;
-            }
+          if (low.includes("meteo")) {
+            triggerSingleResponse(
+              `A Osimo ci sono attualmente ${weather.temp} gradi, ${weather.desc.toLowerCase()}, con massima di ${weather.max} gradi e probabilità di pioggia al ${weather.rain} percento.`,
+              "Meteo locale letto.",
+              false,
+              0.4,
+              "METEO"
+            );
+            return;
           }
 
           setShowKeyModal(true);
           triggerSingleResponse(
-            "Per rispondere a domande libere come un'intelligenza artificiale, inserisci prima la tua chiave gratuita Groq o Gemini cliccando su API KEY in alto.",
-            "SYSTEM › Chiave API mancante per risposte AI libere.",
+            "Per rispondere a domande libere inserisci prima la tua chiave gratuita Groq o Gemini cliccando su API KEY in alto.",
+            "Chiave API mancante.",
             true,
             0.4,
-            "CONFIGURAZIONE"
+            "CONFIG"
           );
         },
-        [apiKey, briefingList, notesList, pushLog, saveNewNote, triggerSingleResponse]
+        [apiKey, briefingList, notesList, pushLog, saveNewNote, triggerSingleResponse, weather]
       );
 
       useEffect(() => {
@@ -1597,17 +1282,13 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
         processCommandText(cmd);
       };
 
-      // ========================================================================
-      // MICROFONO TOGGLE CONTINUO (1 CLICK ACCENDE, 1 CLICK SPEGNE)
-      // ========================================================================
       const toggleVoiceInput = () => {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
-          pushLog("MIC: Riconoscimento vocale non supportato da questo browser.", true);
+          pushLog("Riconoscimento vocale non supportato da questo browser.", true);
           return;
         }
 
-        // Se è già attivo -> SPENGI
         if (wantListeningRef.current) {
           sfx.click(820);
           wantListeningRef.current = false;
@@ -1618,18 +1299,15 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
           voice.listening = false;
           setActiveCategory("STANDBY");
           setSubtitle("Microfono disattivato.");
-          pushLog("MIC › Ascolto interrotto dall'utente.", false);
           return;
         }
 
-        // Altrimenti -> ACCENDI E RESTA IN ASCOLTO FINO A NUOVO CLICK
         sfx.radarPing();
         wantListeningRef.current = true;
         setListening(true);
         voice.listening = true;
         setActiveCategory("IN ASCOLTO");
         setSubtitle("Microfono attivo. Parla pure, ripremi MIC per chiudere.");
-        pushLog("MIC › Ascolto continuo attivato.", false);
 
         const startRecognizer = () => {
           if (!wantListeningRef.current) return;
@@ -1641,11 +1319,9 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
           rec.onresult = (event) => {
             const lastIdx = event.results.length - 1;
             const transcript = event.results[lastIdx][0].transcript.trim();
-            if (!transcript) return;
-            // Evita che Jarvis ascolti la propria voce mentre sta parlando
-            if (voice.speaking) return;
+            if (!transcript || voice.speaking) return;
 
-            pushLog(`VOCE › "${transcript}"`, false);
+            pushLog(`Voce: "${transcript}"`, false);
             if (processCommandRef.current) {
               processCommandRef.current(transcript);
             }
@@ -1656,12 +1332,11 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
               wantListeningRef.current = false;
               setListening(false);
               voice.listening = false;
-              pushLog("MIC: Permesso microfono negato dal browser.", true);
+              pushLog("Permesso microfono negato.", true);
             }
           };
 
           rec.onend = () => {
-            // Se l'utente non ha ancora premuto STOP, riavvia automaticamente l'ascolto
             if (wantListeningRef.current) {
               setTimeout(() => {
                 if (wantListeningRef.current) startRecognizer();
@@ -1681,6 +1356,20 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
         startRecognizer();
       };
 
+      const toggleOverride = () => {
+        const next = !overrideActive;
+        sfx.protocol(next);
+        setOverrideActive(next);
+        voice.overrideMode = next;
+        triggerSingleResponse(
+          next ? "Modalità Override Ambra attivata." : "Parametri riportati al livello nominale.",
+          next ? "Override Ambra attivato." : "Override disattivato.",
+          next,
+          0.7,
+          next ? "OVERRIDE" : "NOMINALE"
+        );
+      };
+
       const saveApiKey = (e) => {
         e.preventDefault();
         const k = tempKeyInput.trim();
@@ -1689,74 +1378,11 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
         setShowKeyModal(false);
         sfx.protocol(false);
         triggerSingleResponse(
-          k ? "Chiave API salvata nella memoria locale del dispositivo. Cervello AI online." : "Chiave API rimossa.",
-          k ? "CONFIG › Chiave AI attivata." : "CONFIG › Chiave AI rimossa.",
+          k ? "Chiave API salvata. Cervello AI attivo." : "Chiave API rimossa.",
+          k ? "Chiave AI configurata." : "Chiave AI rimossa.",
           false,
           0.5,
           "NEURAL AI"
-        );
-      };
-
-      const handleProtocolClick = (code) => {
-        const proto = PROTOCOLS[code];
-        if (!proto) return;
-
-        const isTogglingOffOvr = code === "OVR" && activeProtocol === "OVR";
-        if (isTogglingOffOvr) {
-          sfx.click(880);
-          voice.overrideMode = false;
-          setActiveProtocol(null);
-          triggerSingleResponse(
-            "Override disattivato. Parametri sinaptici riportati al livello nominale.",
-            "PROTOCOLLO OVR: Ritorno alla modalità operativa standard.",
-            false,
-            0.3,
-            "NOMINALE"
-          );
-          return;
-        }
-
-        if (code === "SCAN") sfx.radarPing();
-        else sfx.protocol(code === "OVR");
-
-        setActiveProtocol(code);
-        voice.overrideMode = code === "OVR";
-        triggerSingleResponse(
-          proto.speech,
-          proto.log,
-          code === "OVR" || code === "SEC",
-          proto.boost,
-          code
-        );
-      };
-
-      const handleToggleAgent = (agentId) => {
-        sfx.click(1480);
-        setAgents((prev) =>
-          prev.map((a) => {
-            if (a.id !== agentId) return a;
-            const nextActive = !a.active;
-            const msg = nextActive
-              ? `Modulo ${a.name} attivato.`
-              : `Modulo ${a.name} posto in standby.`;
-            const logMsg = `AGENT.${a.name}: ${nextActive ? "ONLINE" : "STANDBY"}`;
-            setTimeout(() => {
-              triggerSingleResponse(msg, logMsg, !nextActive, 0.35, a.name);
-            }, 0);
-            return { ...a, active: nextActive };
-          })
-        );
-      };
-
-      const handleSelectRadarTarget = (target) => {
-        sfx.radarPing();
-        setSelectedTarget(target);
-        triggerSingleResponse(
-          target.speech,
-          `RADAR LOCK [${target.id}]: Settore ${target.sector} · Altitudine ${target.alt}`,
-          target.id === "DRN-2",
-          0.55,
-          `RADAR ${target.id}`
         );
       };
 
@@ -1782,246 +1408,127 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
         });
       };
 
-      const handleMobileTabChange = (tabId) => {
-        sfx.click(1240);
-        setMobileTab(tabId);
-      };
-
-      const renderSystemTelemetryPanels = () => (
+      // ========================================================================
+      // PANNELLI SINISTRA (DATI REALI PULITI: METEO + STATO SERVIZI)
+      // ========================================================================
+      const renderLeftRealPanels = () => (
         <>
-          <HudPanel title="System Status & Threads" code="SYS-01" icon={Activity}>
-            <div className="mb-2.5 bg-[#03070c]/70 p-2 border border-cyan-500/20">
-              <div className="flex justify-between text-[8px] text-cyan-400/70 mb-1">
-                <span>CPU THREAD STREAM (3× REALTIME)</span>
-                <span className="text-[#00f3ff]">SYNC 98.4%</span>
+          <HudPanel title="Meteo · Osimo" code="OPEN-METEO" icon={CloudSun}>
+            <div className="flex items-baseline justify-between my-1">
+              <div className="font-display-jarvis text-3xl font-bold text-[#00f3ff] text-glow">
+                {weather.temp}°
               </div>
-              <AnimatedGraph color="#00f3ff" speed={1.5} height={22} active={speaking || active} />
-              <AnimatedGraph color="#0088ff" speed={1.0} height={20} active={speaking || active} />
-              <AnimatedGraph
-                color={activeProtocol === "OVR" ? "#ff8c00" : "#3ee8ff"}
-                speed={1.9}
-                height={16}
-                active={speaking || active}
-              />
+              <div className="text-right text-[11px] text-cyan-100">
+                <div className="font-bold">{weather.desc}</div>
+                <div className="text-[9px] text-cyan-300/75">
+                  Min {weather.min}° · Max {weather.max}°
+                </div>
+              </div>
             </div>
-
-            <TelemetryBar
-              label="CPU · QUANTUM CORES"
-              v={telemetry.cpu}
-              warn
-              forceAmber={activeProtocol === "OVR"}
-            />
-            <TelemetryBar label="GPU · RTX-Q NEURAL" v={telemetry.gpu} warn />
-            <TelemetryBar label="RAM · 128GB HBM3" v={telemetry.ram} />
-            <TelemetryBar
-              label="VRAM ALLOCATION"
-              v={telemetry.vram}
-              warn
-              forceAmber={telemetry.vram > 60}
-            />
-            <TelemetryBar label="NETWORK UPLINK" v={telemetry.net} unit=" Gb/s" />
-          </HudPanel>
-
-          <HudPanel title="Core Matrix & Cognizione" code="16× CORES" icon={Cpu}>
-            <div className="flex h-12 items-end gap-[3px] bg-[#03070c]/60 p-1.5 border border-cyan-500/20">
-              {telemetry.cores.map((c, i) => {
-                const isHigh = c > 80 || activeProtocol === "OVR";
-                return (
-                  <div
-                    key={i}
-                    className={`flex-1 transition-all duration-150 ${
-                      isHigh
-                        ? "bg-[#ffb347] shadow-[0_0_6px_#ff8c00]"
-                        : "bg-[#00f3ff]/80 shadow-[0_0_4px_#00f3ff]"
-                    }`}
-                    style={{ height: `${Math.max(8, c)}%` }}
-                  />
-                );
-              })}
-            </div>
-
-            <div className="mt-2.5">
-              <div className="flex justify-between text-[9px] text-cyan-300/80 mb-1">
-                <span>COGNITIVE LOAD</span>
-                <span className="text-[#00f3ff]">{Math.round((cognitiveSegments / 20) * 100)}%</span>
-              </div>
-              <div className="flex gap-1">
-                {Array.from({ length: 20 }).map((_, i) => {
-                  const lit = i < cognitiveSegments;
-                  const warnSeg = i >= 15;
-                  return (
-                    <div
-                      key={i}
-                      className={`h-2.5 flex-1 transition-colors duration-200 ${
-                        lit
-                          ? warnSeg
-                            ? "bg-[#ff8c00] shadow-[0_0_5px_#ff8c00]"
-                            : "bg-[#00f3ff] shadow-[0_0_4px_#00f3ff]"
-                          : "bg-cyan-950/70"
-                      }`}
-                    />
-                  );
-                })}
-              </div>
+            <div className="mt-2 pt-1.5 border-t border-cyan-500/15 flex justify-between text-[9px] text-cyan-300/80">
+              <span>Pioggia: {weather.rain}%</span>
+              <span>Vento: {weather.wind} km/h</span>
             </div>
           </HudPanel>
 
-          <HudPanel title="Termico & Reattore Ark" code={telemetry.hex} icon={Zap}>
-            <div className="grid grid-cols-2 gap-2 items-center">
-              <RadialGauge v={telemetry.temp} label="Temp Core" unit="°C" />
-              <RadialGauge v={telemetry.power} label="Ark Output" unit="%" />
+          <HudPanel title="Stato Servizi" code="REALTIME" icon={Server}>
+            <div className="space-y-2 text-[10px] py-0.5">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-cyan-200/85">
+                  <span className={`h-2 w-2 rounded-full ${apiKey ? "bg-emerald-400 shadow-[0_0_6px_#34d399]" : "bg-amber-400"}`} />
+                  Cervello AI
+                </span>
+                <span className={apiKey ? "text-emerald-300" : "text-amber-300"}>
+                  {apiKey ? (apiKey.startsWith("gsk_") ? "Groq attivo" : "Gemini 4") : "chiave assente"}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-cyan-200/85">
+                  <span className={`h-2 w-2 rounded-full ${briefingLoaded ? "bg-emerald-400 shadow-[0_0_6px_#34d399]" : "bg-cyan-500"}`} />
+                  Briefing & Audio
+                </span>
+                <span className="text-cyan-300">{briefingLoaded ? `${briefingList.length} blocchi` : "pronto"}</span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-cyan-200/85">
+                  <span className={`h-2 w-2 rounded-full ${listening ? "bg-[#ffb347] animate-ping" : "bg-cyan-700"}`} />
+                  Microfono
+                </span>
+                <span className={listening ? "text-[#ffb347] font-bold" : "text-cyan-400/70"}>
+                  {listening ? "in ascolto" : "standby"}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-cyan-200/85">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
+                  Appunti & Note
+                </span>
+                <span className="text-cyan-300">{notesList.length} salvate</span>
+              </div>
             </div>
           </HudPanel>
         </>
       );
 
-      const renderAgentsPanel = (extraClass = "flex-1 flex flex-col min-h-[165px]") => (
-        <HudPanel
-          title="Moduli & Agenti Neurali"
-          code={`${activeAgentsCount}/${agents.length} ACTIVE`}
-          icon={Layers}
-          className={extraClass}
-        >
-          <div className="space-y-1.5 overflow-y-auto pr-1 flex-1">
-            {agents.map((ag) => {
-              const IconComp = ag.icon;
-              return (
-                <div
-                  key={ag.id}
-                  onClick={() => handleToggleAgent(ag.id)}
-                  className={`flex items-center justify-between border-l-2 pl-2.5 pr-2.5 py-1.5 transition-all cursor-pointer group ${
-                    ag.active
-                      ? "border-[#00f3ff] bg-cyan-950/40 hover:bg-cyan-900/50"
-                      : "border-cyan-800/40 bg-black/20 opacity-60 hover:opacity-90"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <IconComp
-                      className={`w-4 h-4 ${ag.active ? "text-[#00f3ff]" : "text-cyan-600"}`}
-                    />
-                    <div className="flex flex-col">
-                      <span
-                        className={`text-[10px] font-bold tracking-wider ${
-                          ag.active ? "text-white text-glow" : "text-cyan-500"
-                        }`}
-                      >
-                        {ag.name}
-                      </span>
-                      <span className="text-[8px] text-cyan-400/60">
-                        {ag.active ? `SYS.ALIGNMENT.VERIFIED · ${ag.role}` : "STANDBY · OFFLINE"}
-                      </span>
-                    </div>
-                  </div>
-
-                  <span
-                    className={`text-[8px] px-1.5 py-0.5 border font-bold ${
-                      ag.active
-                        ? "border-cyan-400/60 text-[#00f3ff] bg-cyan-500/10"
-                        : "border-cyan-900 text-cyan-700"
-                    }`}
-                  >
-                    {ag.active ? "ON" : "OFF"}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </HudPanel>
-      );
-
-      const renderRadarAndLogsPanels = () => (
+      // ========================================================================
+      // PANNELLI DESTRA (BRIEFING CLICCABILE + NOTE & LOG)
+      // ========================================================================
+      const renderRightRealPanels = () => (
         <>
           <HudPanel
-            title="Radar Perimetrale (Tocca Bersagli)"
-            code={activeProtocol === "SCAN" ? "SCAN HIGH-FREQ" : "R-360"}
-            icon={Compass}
+            title="Briefing del Giorno"
+            code={`${briefingList.length} SEZIONI`}
+            icon={Radio}
+            className="flex-1 flex flex-col min-h-[200px]"
           >
-            <div className="flex items-center gap-3">
-              <div className="relative mx-auto h-28 w-28 shrink-0 overflow-hidden rounded-full border border-cyan-400/50 bg-[#02060a]">
-                <div className="absolute inset-3 rounded-full border border-cyan-400/25 pointer-events-none" />
-                <div className="absolute inset-7 rounded-full border border-cyan-400/20 pointer-events-none" />
-                <div className="absolute inset-x-0 top-1/2 h-[1px] bg-cyan-500/25 pointer-events-none" />
-                <div className="absolute inset-y-0 left-1/2 w-[1px] bg-cyan-500/25 pointer-events-none" />
+            <div className="flex-1 overflow-y-auto space-y-2 pr-1">
+              {briefingList.map((item, idx) => (
                 <div
-                  className={`hud-sweep absolute inset-0 pointer-events-none ${
-                    active || activeProtocol === "SCAN" ? "hud-sweep-fast" : ""
-                  }`}
-                />
-                {RADAR_TARGETS.map((t) => {
-                  const isLocked = selectedTarget?.id === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      onClick={() => handleSelectRadarTarget(t)}
-                      style={{ left: `${t.x}%`, top: `${t.y}%` }}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 p-2 cursor-pointer group focus:outline-none"
-                    >
-                      <span
-                        className={`block h-2 w-2 rounded-full transition-transform ${
-                          isLocked
-                            ? "bg-[#00f3ff] scale-125 shadow-[0_0_10px_#00f3ff]"
-                            : "bg-[#ffb347] shadow-[0_0_6px_#ffb347]"
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex-1 space-y-1 text-[9px] font-mono text-cyan-300/80">
-                <div className="text-[10px] font-bold text-white border-b border-cyan-500/20 pb-0.5 flex justify-between">
-                  <span>TARGET: {selectedTarget.id}</span>
-                  <span className="text-[#ffb347]">{selectedTarget.status}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-cyan-400/70">SETTORE:</span>
-                  <span className="text-[#00f3ff]">{selectedTarget.sector}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-cyan-400/70">QUOTA:</span>
-                  <span className="text-white">{selectedTarget.alt}</span>
-                </div>
-                <button
-                  onClick={() => handleProtocolClick("SCAN")}
-                  className="mt-1 w-full py-1 border border-cyan-500/40 bg-cyan-950/50 hover:bg-cyan-500 hover:text-black transition-colors text-[8px] font-bold tracking-widest cursor-pointer"
+                  key={idx}
+                  className="p-2 border-l-2 border-[#00f3ff] bg-black/35 hover:bg-cyan-950/40 transition-colors"
                 >
-                  ESEGUI SWEEP R-360
-                </button>
-              </div>
-            </div>
-          </HudPanel>
-
-          <HudPanel title="Feed Briefing Live" code="METEO · MAIL · NEWS" icon={Radio}>
-            <div className="h-24 overflow-hidden relative bg-[#03070c]/50 p-1.5 border border-cyan-500/15">
-              <div className={`hud-ticker space-y-1.5 ${active || speaking ? "hud-ticker-fast" : ""}`}>
-                {[...newsFeed, ...newsFeed].map((n, i) => (
-                  <div
-                    key={i}
-                    onClick={() =>
-                      triggerSingleResponse(n.testo, `[${n.categoria}] ${n.testo}`, false, 0.35, n.categoria)
-                    }
-                    className="border-l-2 border-[#00f3ff]/60 pl-2 font-mono text-[10px] text-cyan-200/80 flex items-center gap-1.5 cursor-pointer hover:text-white"
-                  >
-                    <span className="text-[#00f3ff] font-bold shrink-0 uppercase">{n.categoria}</span>
-                    <span className="truncate">{n.testo}</span>
+                  <div className="flex items-center justify-between text-[9px] font-bold text-[#00f3ff] mb-1">
+                    <span className="uppercase">{item.categoria}</span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => playAudioOrSpeak(item.testo, item.audio)}
+                        className="hover:text-white cursor-pointer"
+                        title="Ascolta solo questa sezione"
+                      >
+                        ▶ ASCOLTA
+                      </button>
+                      {item.url && (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#ffb347] hover:underline flex items-center gap-0.5"
+                          title="Apri fonte"
+                        >
+                          APRI <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                ))}
-              </div>
+                  <p className="text-[10px] text-cyan-100/85 leading-snug">{item.testo}</p>
+                </div>
+              ))}
             </div>
           </HudPanel>
 
           <HudPanel
-            title="Archivio, Appunti & Registro"
-            code={`${notesList.length} NOTE · ${eventLog.length} LOG`}
-            icon={Terminal}
-            className="flex-1 flex flex-col min-h-[210px]"
+            title="Note & Registro"
+            code={`${notesList.length} NOTE`}
+            icon={FileText}
+            className="flex-1 flex flex-col min-h-[200px]"
           >
             <div className="flex gap-1 mb-2">
               {[
-                { id: "ALL", label: "TUTTI" },
-                { id: "NOTES", label: `NOTE (${notesList.length})` },
-                { id: "LOG", label: `LOG (${eventLog.length})` },
-                { id: "PROC", label: "MODULI" },
+                { id: "BRIEFING", label: `NOTE (${notesList.length})` },
+                { id: "LOG", label: `ATTIVITÀ (${eventLog.length})` },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -2040,33 +1547,31 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
               ))}
             </div>
 
-            <div className="flex-1 overflow-y-auto space-y-1.5 pr-1 max-h-[260px] lg:max-h-none">
-              {(rightTab === "NOTES" || (rightTab === "ALL" && notesList.length > 0)) && (
-                <div className="space-y-1.5 mb-2">
+            <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
+              {rightTab === "BRIEFING" ? (
+                <>
                   {notesList.length > 0 && (
-                    <div className="flex justify-between items-center text-[8px] text-[#ffb347] px-1">
-                      <span>APPUNTI SALVATI</span>
+                    <div className="flex justify-end mb-1">
                       <button
                         onClick={copyNotesAsJson}
-                        className="flex items-center gap-1 hover:underline cursor-pointer"
-                        title="Copia JSON per appunti.json"
+                        className="text-[8px] text-[#ffb347] flex items-center gap-1 hover:underline cursor-pointer"
                       >
-                        <Copy className="w-2.5 h-2.5" /> COPIA JSON
+                        <Copy className="w-2.5 h-2.5" /> Copia JSON
                       </button>
                     </div>
                   )}
                   {notesList.length === 0 ? (
-                    <div className="text-[9px] text-cyan-400/60 p-2 border border-cyan-500/20 bg-black/30">
-                      Nessuna nota salvata. Dì "Ricordami di..." o "Segna questa cosa..." per aggiungere una nota.
+                    <div className="text-[9px] text-cyan-400/65 p-2.5 border border-cyan-500/20 bg-black/25">
+                      Nessuna nota. Dì <em>"Ricordami di..."</em> o <em>"Segna..."</em> per salvarne una.
                     </div>
                   ) : (
                     notesList.map((note, idx) => (
                       <div
                         key={idx}
-                        className="p-2 border-l-2 border-[#ffb347] bg-amber-950/20 text-[9px] text-cyan-100 flex items-center justify-between gap-1.5 group"
+                        className="p-2 border-l-2 border-[#ffb347] bg-amber-950/20 text-[10px] text-cyan-100 flex items-center justify-between gap-1.5"
                       >
                         <div
-                          onClick={() => triggerSingleResponse(note, `NOTA › ${note}`, false, 0.35, "APPUNTI")}
+                          onClick={() => triggerSingleResponse(note, `Nota: ${note}`, false, 0.35, "NOTE")}
                           className="flex items-start gap-1.5 cursor-pointer flex-1"
                         >
                           <Bookmark className="w-3 h-3 text-[#ffb347] shrink-0 mt-0.5" />
@@ -2075,73 +1580,28 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                         <button
                           onClick={() => deleteNote(idx)}
                           className="text-cyan-500/50 hover:text-red-400 p-0.5 cursor-pointer"
-                          title="Elimina nota"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
                       </div>
                     ))
                   )}
-                </div>
-              )}
-
-              {(rightTab === "ALL" || rightTab === "LOG") && (
-                <div className="space-y-1 mb-2">
-                  {eventLog.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className={`p-1.5 border-l-2 text-[9px] font-mono bg-black/40 ${
-                        item.isAlert
-                          ? "border-[#ff8c00] text-[#ffb347]"
-                          : "border-[#00f3ff] text-cyan-200/90"
-                      }`}
-                    >
-                      <span className="opacity-60 mr-1.5">[{item.time}]</span>
-                      {item.url ? (
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline hover:text-white cursor-pointer"
-                        >
-                          {item.text} ↗
-                        </a>
-                      ) : (
-                        <span>{item.text}</span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {(rightTab === "ALL" || rightTab === "PROC") &&
-                INITIAL_DIAG_BLOCKS.map((blk) => (
+                </>
+              ) : (
+                eventLog.map((item, idx) => (
                   <div
-                    key={blk.id}
-                    onClick={() => {
-                      sfx.click(blk.isOrange ? 720 : 1280);
-                      triggerSingleResponse(blk.speech, `${blk.title}: ${blk.desc}`, blk.isOrange, 0.4, blk.title);
-                    }}
-                    className={`p-2 transition-all cursor-pointer hover:brightness-125 ${
-                      blk.isOrange
-                        ? "orange-border text-[#ffb347]"
-                        : "border border-cyan-500/30 bg-black/40 text-cyan-300 hover:border-cyan-400"
+                    key={idx}
+                    className={`p-1.5 border-l-2 text-[9px] font-mono bg-black/35 ${
+                      item.isAlert
+                        ? "border-[#ff8c00] text-[#ffb347]"
+                        : "border-[#00f3ff] text-cyan-200/90"
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[9px] font-bold mb-0.5">
-                      <span className="flex items-center gap-1">
-                        {blk.isOrange ? (
-                          <AlertTriangle className="w-3 h-3 text-[#ff8c00]" />
-                        ) : (
-                          <CheckCircle2 className="w-3 h-3 text-[#00f3ff]" />
-                        )}
-                        {blk.title}
-                      </span>
-                      <span className="text-[7px] opacity-60">ESEGUI ›</span>
-                    </div>
-                    <div className="text-[8px] opacity-80 leading-tight">{blk.desc}</div>
+                    <span className="opacity-60 mr-1.5">[{item.time}]</span>
+                    <span>{item.text}</span>
                   </div>
-                ))}
+                ))
+              )}
             </div>
           </HudPanel>
         </>
@@ -2163,48 +1623,27 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             .font-display-jarvis { font-family: 'Chakra Petch', sans-serif; }
             .hud-grid {
               background-image:
-                linear-gradient(rgba(0, 243, 255, 0.065) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 243, 255, 0.065) 1px, transparent 1px);
+                linear-gradient(rgba(0, 243, 255, 0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.055) 1px, transparent 1px);
               background-size: 46px 46px;
-              mask-image: radial-gradient(circle at center, black 32%, transparent 82%);
-              -webkit-mask-image: radial-gradient(circle at center, black 32%, transparent 82%);
-            }
-            .hud-scan {
-              background: repeating-linear-gradient(
-                0deg,
-                rgba(0, 0, 0, 0.18) 0px,
-                rgba(0, 0, 0, 0.18) 1px,
-                transparent 1px,
-                transparent 3px
-              );
+              mask-image: radial-gradient(circle at center, black 35%, transparent 82%);
+              -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 82%);
             }
             .hud-panel {
               position: relative;
-              padding: 0.6rem 0.75rem;
-              background: rgba(6, 22, 34, 0.68);
-              border: 1px solid rgba(0, 243, 255, 0.28);
+              padding: 0.65rem 0.8rem;
+              background: rgba(6, 22, 34, 0.48);
+              border: 1px solid rgba(0, 243, 255, 0.24);
               backdrop-filter: blur(10px);
               -webkit-backdrop-filter: blur(10px);
-              clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-              box-shadow: inset 0 0 18px rgba(0, 243, 255, 0.05);
+              clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
             }
             .hud-panel::before {
               content: "";
               position: absolute;
-              left: 0; top: 0; width: 26px; height: 2px;
+              left: 0; top: 0; width: 22px; height: 2px;
               background: #00f3ff;
               box-shadow: 0 0 8px #00f3ff;
-            }
-            .hud-panel::after {
-              content: "";
-              position: absolute;
-              right: 0; bottom: 0; width: 10px; height: 2px;
-              background: #00f3ff;
-            }
-            .orange-border {
-              border: 1px solid rgba(255, 140, 0, 0.75);
-              box-shadow: inset 0 0 12px rgba(255, 140, 0, 0.14);
-              background: rgba(40, 18, 4, 0.48);
             }
             .hud-button {
               font-family: 'Chakra Petch', sans-serif;
@@ -2231,29 +1670,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
               background: rgba(255, 179, 71, 0.16);
               box-shadow: 0 0 16px rgba(255, 140, 0, 0.35);
             }
-            .bracket {
-              position: absolute;
-              width: 22px; height: 22px;
-              border: 2px solid rgba(0, 243, 255, 0.45);
-              pointer-events: none;
-            }
-            .b-tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
-            .b-tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
-            .b-bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
-            .b-br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
             .text-glow { text-shadow: 0 0 8px currentColor; }
-            .hud-sweep {
-              background: conic-gradient(from 0deg, rgba(0, 243, 255, 0.55), transparent 28%);
-              animation: hudSpin 4s linear infinite;
-            }
-            .hud-sweep-fast {
-              animation-duration: 1.15s;
-              background: conic-gradient(from 0deg, rgba(255, 179, 71, 0.65), rgba(0, 243, 255, 0.35) 15%, transparent 32%);
-            }
-            .hud-ticker { animation: hudScroll 26s linear infinite; }
-            .hud-ticker-fast { animation-duration: 9s; }
-            @keyframes hudSpin { to { transform: rotate(360deg); } }
-            @keyframes hudScroll { 0% { transform: translateY(0%); } 100% { transform: translateY(-50%); } }
             ::-webkit-scrollbar { width: 3px; height: 3px; }
             ::-webkit-scrollbar-track { background: rgba(0, 243, 255, 0.04); }
             ::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.45); }
@@ -2261,9 +1678,8 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
 
           <div className="hud-grid pointer-events-none fixed inset-0 z-0" />
           <NeuralSphereCanvas onSphereTap={handleSphereTap} />
-          <div className="hud-scan pointer-events-none fixed inset-0 z-40" />
 
-          {/* MODALE CONFIGURAZIONE API KEY LOCALE */}
+          {/* MODALE API KEY */}
           {showKeyModal && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
               <form
@@ -2283,7 +1699,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                   </button>
                 </div>
                 <p className="text-[11px] text-cyan-200/80 leading-relaxed">
-                  Incolla una chiave gratuita di <strong>Groq</strong> (inizia con <code>gsk_</code>, consigliata per velocità istantanea) oppure di <strong>Google Gemini</strong> (inizia con <code>AIza</code>). Viene salvata <strong>solo</strong> nel tuo browser.
+                  Incolla la tua chiave gratuita di <strong>Groq</strong> (<code>gsk_...</code>) oppure <strong>Google Gemini</strong> (<code>AIza...</code>). Viene salvata solo nel tuo dispositivo.
                 </p>
                 <input
                   type="password"
@@ -2304,15 +1720,15 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                     type="submit"
                     className="px-4 py-1.5 bg-[#00f3ff] text-black font-bold text-xs cursor-pointer"
                   >
-                    Salva Chiave
+                    Salva
                   </button>
                 </div>
               </form>
             </div>
           )}
 
-          {/* TOP HEADER */}
-          <header className="relative z-30 flex items-center justify-between px-3 sm:px-4 py-2 border-b border-cyan-500/25 bg-[#05090f]/80 backdrop-blur-md shrink-0">
+          {/* TOP HEADER PULITO */}
+          <header className="relative z-30 flex items-center justify-between px-4 py-2 border-b border-cyan-500/20 bg-[#05090f]/75 backdrop-blur-md shrink-0">
             <div className="flex items-center gap-2.5">
               <div
                 className={`h-2.5 w-2.5 rounded-full animate-pulse ${
@@ -2321,37 +1737,31 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                     : "bg-[#00f3ff] shadow-[0_0_10px_#00f3ff]"
                 }`}
               />
-              <div>
-                <div className="font-display-jarvis text-sm sm:text-lg font-bold tracking-[0.35em] sm:tracking-[0.45em] text-white text-glow">
-                  J·A·R·V·I·S
-                </div>
-                <div className="hidden sm:block text-[8px] tracking-[0.28em] text-cyan-400/70">
-                  UNIFIED NEURAL HUD · VOICE TOGGLE · AI BRAIN
-                </div>
-              </div>
+              <span className="font-display-jarvis text-base sm:text-lg font-bold tracking-[0.4em] text-white text-glow">
+                J·A·R·V·I·S
+              </span>
             </div>
 
             <div className="hidden md:flex items-center gap-3 text-[11px] text-cyan-300/80">
-              <span className="px-2.5 py-0.5 border border-cyan-500/30 bg-cyan-950/40">
+              <span>
                 <ItalianClock />
               </span>
-              <span className="px-2 py-0.5 border border-[#ffb347]/40 bg-amber-950/30 text-[#ffb347] font-mono text-[10px]">
-                STATO: {activeCategory}
+              <span className="px-2 py-0.5 border border-cyan-500/30 bg-cyan-950/30 text-[#00f3ff] font-mono text-[10px]">
+                {activeCategory}
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => {
                   setTempKeyInput(apiKey);
                   setShowKeyModal(true);
                 }}
-                className={`px-2 py-1 border text-[9px] sm:text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2 py-1 border text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
                   apiKey
-                    ? "border-emerald-500/50 bg-emerald-950/30 text-emerald-300"
-                    : "border-amber-500/60 bg-amber-950/40 text-[#ffb347] animate-pulse"
+                    ? "border-emerald-500/40 bg-emerald-950/30 text-emerald-300"
+                    : "border-amber-500/60 bg-amber-950/40 text-[#ffb347]"
                 }`}
-                title="Configura API Key Groq o Gemini"
               >
                 <Key className="w-3 h-3" />
                 <span>{apiKey ? "AI ON" : "API KEY"}</span>
@@ -2359,93 +1769,60 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
 
               <button
                 onClick={toggleSfx}
-                className={`px-2 py-1 border text-[9px] sm:text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2 py-1 border text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
                   sfxEnabled
-                    ? "border-cyan-500/40 bg-cyan-950/40 text-cyan-300"
+                    ? "border-cyan-500/35 bg-cyan-950/35 text-cyan-300"
                     : "border-cyan-900/50 bg-black/40 text-cyan-600"
                 }`}
               >
                 {sfxEnabled ? <Bell className="w-3 h-3 text-[#00f3ff]" /> : <BellOff className="w-3 h-3" />}
-                <span className="hidden sm:inline">SFX</span>
               </button>
 
               <button
                 onClick={toggleMute}
-                className={`px-2 py-1 border text-[9px] sm:text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2 py-1 border text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
                   muted
                     ? "border-orange-500/60 bg-orange-950/40 text-orange-400"
-                    : "border-cyan-500/40 bg-cyan-950/40 text-cyan-300"
+                    : "border-cyan-500/35 bg-cyan-950/35 text-cyan-300"
                 }`}
               >
                 {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3 text-[#00f3ff]" />}
-                <span className="hidden sm:inline">{muted ? "MUTO" : "VOCE"}</span>
               </button>
             </div>
           </header>
 
-          {/* MAIN WORKSPACE */}
-          <div className="relative z-20 flex-1 grid grid-cols-1 lg:grid-cols-[310px_1fr_310px] gap-2.5 p-2 sm:p-3 min-h-0 overflow-hidden pointer-events-none">
-            <aside className="hidden lg:flex flex-col gap-2.5 min-h-0 overflow-y-auto pr-0.5 pointer-events-auto">
-              {renderSystemTelemetryPanels()}
-              {renderAgentsPanel()}
+          {/* MAIN WORKSPACE ARIOSO */}
+          <div className="relative z-20 flex-1 grid grid-cols-1 lg:grid-cols-[265px_1fr_285px] gap-3 p-3 min-h-0 overflow-hidden pointer-events-none">
+            {/* COLONNA SINISTRA: METEO & SERVIZI */}
+            <aside className="hidden lg:flex flex-col gap-3 min-h-0 overflow-y-auto pointer-events-auto">
+              {renderLeftRealPanels()}
             </aside>
 
-            <section className="relative flex flex-col justify-between min-h-0 h-full overflow-hidden">
-              <div
-                className={`relative flex-1 flex flex-col justify-between min-h-0 ${
-                  mobileTab !== "CORE" ? "hidden lg:flex" : "flex"
-                }`}
-              >
-                <div className="bracket b-tl" />
-                <div className="bracket b-tr" />
-                <div className="bracket b-bl" />
-                <div className="bracket b-br" />
-
-                <div className="flex justify-between items-start px-3 sm:px-5 pt-2 sm:pt-3 text-[8px] sm:text-[9px] text-cyan-300/75">
-                  <div className="space-y-0.5 bg-[#05090f]/45 px-2 py-1 border-l border-[#00f3ff]/50">
-                    <div className="text-[#00f3ff] font-bold">520 NODI FIBONACCI · 3D WEBGL</div>
-                    <div className="flex items-center gap-1 text-cyan-200/80">
-                      <Touchpad className="w-2.5 h-2.5 text-[#00f3ff]" />
-                      <span>TRASCINA PER RUOTARE · TOCCA PER IMPULSO</span>
-                    </div>
-                  </div>
-
-                  <div className="text-right space-y-0.5 bg-[#05090f]/45 px-2 py-1 border-r border-[#ffb347]/50">
-                    <div className="text-[#ffb347] font-bold">
-                      ARK: {(3.1 + telemetry.power * 0.004).toFixed(2)} GJ/s
-                    </div>
-                    <div>
-                      CANALE: <span className="text-white font-bold">{activeCategory}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
+            {/* CENTRO: SFERA 3D LIBERA + CONSOLE IN BASSO */}
+            <section className="relative flex flex-col justify-end min-h-0 h-full overflow-hidden">
               {mobileTab !== "CORE" && (
-                <div className="lg:hidden pointer-events-auto flex-1 overflow-y-auto space-y-2.5 pr-0.5 pb-2">
-                  {mobileTab === "SISTEMA" && renderSystemTelemetryPanels()}
-                  {mobileTab === "AGENTI" && renderAgentsPanel("flex flex-col")}
-                  {mobileTab === "RADAR" && renderRadarAndLogsPanels()}
+                <div className="lg:hidden pointer-events-auto flex-1 overflow-y-auto space-y-2.5 pb-2">
+                  {mobileTab === "INFO" && renderLeftRealPanels()}
+                  {mobileTab === "FEED" && renderRightRealPanels()}
                 </div>
               )}
 
-              {/* BOTTOM CONSOLE */}
               <div
-                className={`pointer-events-auto mx-auto w-full max-w-2xl flex flex-col items-center gap-1.5 pt-1 shrink-0 ${
+                className={`pointer-events-auto mx-auto w-full max-w-2xl flex flex-col items-center gap-1.5 shrink-0 ${
                   mobileTab !== "CORE" ? "hidden lg:flex" : "flex"
                 }`}
               >
                 <div className="hud-panel w-full text-center">
-                  <div className="min-h-[2.4rem] flex items-center justify-center px-1">
+                  <div className="min-h-[2.4rem] flex items-center justify-center px-2">
                     <p className="font-display-jarvis text-xs sm:text-base font-medium leading-snug text-white text-glow">
                       {typedSubtitle}
                       <span className="inline-block ml-1 text-[#00f3ff] animate-pulse">_</span>
                     </p>
                   </div>
 
-                  <div className="my-1.5 flex h-6 sm:h-7 items-center justify-center gap-[2px] px-2">
-                    {telemetry.wave.map((w, i) => {
-                      const isAmber = activeProtocol === "OVR" || listening || thinking || w > 0.78;
+                  <div className="my-1.5 flex h-6 items-center justify-center gap-[2px] px-2">
+                    {waveBars.map((w, i) => {
+                      const isAmber = overrideActive || listening || thinking || w > 0.78;
                       return (
                         <div
                           key={i}
@@ -2480,35 +1857,32 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                       )}
                     </button>
 
-                    <div className="flex flex-wrap justify-center gap-1 sm:gap-1.5 w-full sm:w-auto">
-                      {Object.keys(PROTOCOLS).map((code) => {
-                        const isSelected = activeProtocol === code;
-                        const isOvr = code === "OVR";
-                        return (
-                          <button
-                            key={code}
-                            onClick={() => handleProtocolClick(code)}
-                            className={`px-2.5 py-1 rounded-full border text-[9px] sm:text-[10px] font-bold tracking-wider transition-all cursor-pointer ${
-                              isSelected
-                                ? isOvr
-                                  ? "border-[#ff8c00] bg-[#ff8c00] text-black"
-                                  : "border-[#00f3ff] bg-[#00f3ff] text-black"
-                                : "border-cyan-500/40 bg-cyan-950/40 text-cyan-300 hover:bg-[#00f3ff] hover:text-black"
-                            }`}
-                          >
-                            {code}
-                          </button>
-                        );
-                      })}
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => processCommandText("Leggi le note")}
+                        className="px-3 py-1 rounded-full border border-cyan-500/40 bg-cyan-950/40 text-[10px] font-bold text-cyan-300 hover:bg-[#00f3ff] hover:text-black transition-all cursor-pointer"
+                      >
+                        NOTE ({notesList.length})
+                      </button>
+
+                      <button
+                        onClick={toggleOverride}
+                        className={`px-3 py-1 rounded-full border text-[10px] font-bold transition-all cursor-pointer ${
+                          overrideActive
+                            ? "border-[#ff8c00] bg-[#ff8c00] text-black"
+                            : "border-cyan-500/40 bg-cyan-950/40 text-cyan-300 hover:border-[#ffb347] hover:text-[#ffb347]"
+                        }`}
+                      >
+                        OVERRIDE
+                      </button>
                     </div>
                   </div>
 
-                  <div className="mt-2 pt-1.5 border-t border-cyan-500/15 flex flex-col gap-1.5">
+                  <div className="mt-2 pt-1.5 border-t border-cyan-500/15">
                     <form onSubmit={handleCommandSubmit} className="flex gap-1.5">
                       <button
                         type="button"
                         onClick={toggleVoiceInput}
-                        title={listening ? "Ripremi per spegnere il microfono" : "Premi per attivare l'ascolto continuo"}
                         className={`px-3 py-1 border text-[10px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
                           listening
                             ? "border-[#ff8c00] bg-[#ff8c00] text-black shadow-[0_0_12px_#ff8c00]"
@@ -2533,7 +1907,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                         value={customCmd}
                         onChange={(e) => setCustomCmd(e.target.value)}
                         placeholder="Chiedi 'Cosa è successo oggi in Italia?' o 'Ricordami di...'"
-                        className="flex-1 bg-[#03070c]/80 border border-cyan-500/35 px-2.5 py-1 text-[10px] sm:text-xs text-white placeholder-cyan-500/50 focus:outline-none focus:border-[#00f3ff]"
+                        className="flex-1 bg-[#03070c]/80 border border-cyan-500/35 px-2.5 py-1 text-xs text-white placeholder-cyan-500/50 focus:outline-none focus:border-[#00f3ff]"
                       />
                       <button
                         type="submit"
@@ -2548,37 +1922,35 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
               </div>
             </section>
 
-            <aside className="hidden lg:flex flex-col gap-2.5 min-h-0 overflow-y-auto pl-0.5 pointer-events-auto">
-              {renderRadarAndLogsPanels()}
+            {/* COLONNA DESTRA: BRIEFING & NOTE */}
+            <aside className="hidden lg:flex flex-col gap-3 min-h-0 overflow-y-auto pointer-events-auto">
+              {renderRightRealPanels()}
             </aside>
           </div>
 
-          {/* MOBILE BOTTOM NAVIGATION DOCK */}
-          <nav className="lg:hidden relative z-30 grid grid-cols-4 gap-1 px-2 py-1.5 border-t border-cyan-500/30 bg-[#05090f]/95 backdrop-blur-md shrink-0">
+          {/* MOBILE BOTTOM DOCK (3 SCHEDE ESSENZIALI) */}
+          <nav className="lg:hidden relative z-30 grid grid-cols-3 gap-1 px-2 py-1.5 border-t border-cyan-500/30 bg-[#05090f]/95 backdrop-blur-md shrink-0">
             {[
-              { id: "CORE", label: "CORE 3D", icon: Sparkles, badge: listening ? "MIC" : activeProtocol || "LIVE" },
-              { id: "SISTEMA", label: "SISTEMA", icon: Activity, badge: `${Math.round(telemetry.cpu)}%` },
-              { id: "AGENTI", label: "MODULI", icon: Layers, badge: `${activeAgentsCount}/7` },
-              { id: "RADAR", label: "NOTE & LOG", icon: Compass, badge: `${notesList.length}` },
+              { id: "CORE", label: "CORE 3D", icon: Sparkles },
+              { id: "INFO", label: "METEO & STATO", icon: CloudSun },
+              { id: "FEED", label: "BRIEFING & NOTE", icon: Radio },
             ].map((tab) => {
               const IconComp = tab.icon;
               const isCurrent = mobileTab === tab.id;
               return (
                 <button
                   key={tab.id}
-                  onClick={() => handleMobileTabChange(tab.id)}
+                  onClick={() => {
+                    sfx.click(1240);
+                    setMobileTab(tab.id);
+                  }}
                   className={`flex flex-col items-center justify-center py-1 px-1 border transition-all cursor-pointer ${
                     isCurrent
                       ? "border-[#00f3ff] bg-cyan-950/70 text-white"
                       : "border-cyan-500/20 bg-black/40 text-cyan-400/70"
                   }`}
                 >
-                  <div className="flex items-center gap-1">
-                    <IconComp className={`w-3.5 h-3.5 ${isCurrent ? "text-[#00f3ff]" : ""}`} />
-                    <span className="text-[7px] px-1 bg-cyan-500/15 text-[#00f3ff] border border-cyan-500/30">
-                      {tab.badge}
-                    </span>
-                  </div>
+                  <IconComp className={`w-3.5 h-3.5 ${isCurrent ? "text-[#00f3ff]" : ""}`} />
                   <span className="text-[9px] font-bold tracking-wider mt-0.5">{tab.label}</span>
                 </button>
               );
