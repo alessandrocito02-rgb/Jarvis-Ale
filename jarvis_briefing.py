@@ -297,7 +297,7 @@ def send_notification(messaggio):
         print("ATTENZIONE: Nessun topic Ntfy configurato.")
         return
 
-    dashboard_url = "[https://alessandrocito02-rgb.github.io/Jarvis-Imola/](https://alessandrocito02-rgb.github.io/Jarvis-Imola/)"
+    dashboard_url = "https://alessandrocito02-rgb.github.io/Jarvis-Imola/"
     headers_ntfy = {
         "Title": "Jarvis - Aggiornamento Completo",
         "Priority": "high",
@@ -307,7 +307,7 @@ def send_notification(messaggio):
     }
     try:
         risp = requests.post(
-            f"[https://ntfy.sh/](https://ntfy.sh/){NTFY_TOPIC.strip()}",
+            f"https://ntfy.sh/{NTFY_TOPIC.strip()}",
             data=messaggio.encode('utf-8'),
             headers=headers_ntfy,
             timeout=10
