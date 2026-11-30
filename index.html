@@ -929,6 +929,23 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       const wantListeningRef = useRef(false);
       const processCommandRef = useRef(null);
 
+      //Mic
+      useEffect(() => {
+        const onVisibilityChange = () => {
+          if (document.hidden && wantListeningRef.current) {
+            wantListeningRef.current = false;
+            try {
+              recognitionRef.current?.stop();
+            } catch {}
+            setListening(false);
+            voice.listening = false;
+            setActiveCategory("STANDBY");
+          }
+        };
+        document.addEventListener("visibilitychange", onVisibilityChange);
+        return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+      }, []);
+      
       // Meteo Reale (Osimo)
       useEffect(() => {
         fetch(
