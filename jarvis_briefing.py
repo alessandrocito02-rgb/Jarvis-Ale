@@ -191,7 +191,7 @@ def scarica_notizie():
 # --- 5. GENERAZIONE LLM (Gemini con fallback Groq) ---
 def genera_briefing_ai(prompt):
     # Tentativo 1: Gemini
-    modelli_gemini = ["gemini-2.5-flash", "gemini-2.0-flash"]
+    modelli_gemini = ["gemini-4-hydrogen"]
     for modello in modelli_gemini:
         try:
             response = client.models.generate_content(
