@@ -1,4 +1,6 @@
-google-genai
 feedparser
 requests
 edge-tts
+google-genai
+numpy
+tavily-python
