@@ -1957,16 +1957,16 @@
           )}
 
           {/* TOP HEADER SOTTILE */}
-          <header className="relative z-30 flex items-center justify-between px-4 py-1.5 border-b border-cyan-500/20 bg-[#05090f]/75 backdrop-blur-md shrink-0">
-            <div className="flex items-center gap-2.5">
+          <header className="relative z-30 flex items-center justify-between gap-2 px-2.5 sm:px-4 py-1.5 border-b border-cyan-500/20 bg-[#05090f]/75 backdrop-blur-md shrink-0">
+            <div className="flex items-center gap-2 min-w-0">
               <div
-                className={`h-2 w-2 rounded-full animate-pulse ${
+                className={`h-2 w-2 rounded-full shrink-0 animate-pulse ${
                   listening || thinking
                     ? "bg-[#ffb347] shadow-[0_0_12px_#ffb347]"
                     : "bg-[#00f3ff] shadow-[0_0_10px_#00f3ff]"
                 }`}
               />
-              <span className="font-display-jarvis text-sm sm:text-base font-bold tracking-[0.4em] text-white text-glow">
+              <span className="font-display-jarvis text-xs sm:text-base font-bold tracking-[0.22em] sm:tracking-[0.4em] text-white text-glow truncate">
                 J·A·R·V·I·S
               </span>
             </div>
@@ -2108,8 +2108,8 @@
                       type="text"
                       value={customCmd}
                       onChange={(e) => setCustomCmd(e.target.value)}
-                      placeholder="Chiedi qualcosa, 'Leggi le mail' o 'Ricordami di...'"
-                      className="flex-1 min-w-0 bg-[#03070c]/80 border border-cyan-500/35 px-2.5 py-1 text-[11px] text-white placeholder-cyan-500/45 focus:outline-none focus:border-[#00f3ff]"
+                      placeholder="Chiedi o 'Ricordami di...'"
+                      className="flex-1 min-w-0 bg-[#03070c]/80 border border-cyan-500/35 px-2 py-1 text-[11px] text-white placeholder-cyan-500/50 focus:outline-none focus:border-[#00f3ff]"
                     />
 
                     <button
@@ -2143,7 +2143,7 @@
           </div>
 
           {/* MOBILE BOTTOM DOCK */}
-          <nav className="lg:hidden relative z-30 grid grid-cols-3 gap-1 px-2 py-1 border-t border-cyan-500/30 bg-[#05090f]/95 backdrop-blur-md shrink-0">
+          <nav className="lg:hidden relative z-30 grid grid-cols-3 gap-1 px-2 py-1.5 border-t border-cyan-500/30 bg-[#05090f]/95 backdrop-blur-md shrink-0">
             {[
               { id: "CORE", label: "CORE 3D", icon: Sparkles },
               { id: "INFO", label: "METEO & SYS", icon: Activity },
