@@ -41,5 +41,5 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add briefing.json audio/ storico_notizie.json domande.json
+          git add -A
           git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiornamento Jarvis Briefing" && git push)
