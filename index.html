@@ -25,8 +25,8 @@
     import { createRoot } from "react-dom/client";
     import * as THREE from "three";
     import {
+      Activity,
       Radio,
-      Terminal,
       Volume2,
       VolumeX,
       Sparkles,
@@ -209,6 +209,8 @@
       },
     ];
 
+    const rnd = (a, b) => a + Math.random() * (b - a);
+
     function decodeWeatherCode(code) {
       if (code === 0) return "Cielo sereno";
       if ([1, 2, 3].includes(code)) return "Parzialmente nuvoloso";
@@ -322,8 +324,8 @@
             camera.position.z = 8.4;
             camera.position.y = -0.15;
           } else {
-            camera.position.z = 6.9;
-            camera.position.y = 0.15;
+            camera.position.z = 6.7;
+            camera.position.y = -0.05;
           }
           camera.updateProjectionMatrix();
         };
@@ -695,17 +697,98 @@
     }
 
     // ============================================================================
-    // UI SUB-COMPONENTS
+    // UI SUB-COMPONENTS (COMPACT TELEMETRY & HUD)
     // ============================================================================
+    function MiniGraph({ color = "#00f3ff", height = 18, speed = 1.3, active = false }) {
+      const pathRef = useRef(null);
+
+      useEffect(() => {
+        let frame;
+        let offset = 0;
+        const ptsCount = 24;
+        const points = Array.from(
+          { length: ptsCount },
+          () => Math.random() * height * 0.7 + height * 0.15
+        );
+
+        const animate = () => {
+          const mult = active ? 1.8 : 1;
+          offset += speed * mult * 0.45;
+          if (offset >= 10) {
+            offset = 0;
+            points.shift();
+            const boost = voice.level * height * 0.32;
+            points.push(
+              Math.min(
+                height - 2,
+                Math.max(2, Math.random() * height * 0.65 + height * 0.15 + boost)
+              )
+            );
+          }
+
+          if (pathRef.current) {
+            const d = points
+              .map((y, i) => `${i === 0 ? "M" : "L"} ${(i * 10 - offset).toFixed(1)} ${(height - y).toFixed(1)}`)
+              .join(" ");
+            pathRef.current.setAttribute("d", d);
+          }
+          frame = requestAnimationFrame(animate);
+        };
+
+        frame = requestAnimationFrame(animate);
+        return () => cancelAnimationFrame(frame);
+      }, [height, speed, active]);
+
+      return (
+        <svg
+          width="100%"
+          height={height}
+          viewBox={`0 0 210 ${height}`}
+          preserveAspectRatio="none"
+          className="overflow-hidden opacity-90 block"
+        >
+          <path
+            ref={pathRef}
+            fill="none"
+            stroke={color}
+            strokeWidth="1.4"
+            style={{ filter: `drop-shadow(0 0 3px ${color})` }}
+          />
+        </svg>
+      );
+    }
+
+    function MiniBar({ label, v, unit = "%", amber = false }) {
+      return (
+        <div className="mb-1.5 last:mb-0">
+          <div className="flex justify-between font-mono text-[9px]">
+            <span className="text-cyan-200/70">{label}</span>
+            <span className={amber ? "text-[#ffb347] font-bold" : "text-cyan-100"}>
+              {v.toFixed(1)}
+              {unit}
+            </span>
+          </div>
+          <div className="mt-0.5 h-1 overflow-hidden bg-cyan-950/70">
+            <div
+              className={`h-full transition-all duration-150 ${
+                amber ? "bg-[#ff8c00] shadow-[0_0_6px_#ff8c00]" : "bg-[#00f3ff] shadow-[0_0_6px_#00f3ff]"
+              }`}
+              style={{ width: `${Math.min(100, Math.max(0, v))}%` }}
+            />
+          </div>
+        </div>
+      );
+    }
+
     function HudPanel({ title, code, icon: Icon, children, className = "" }) {
       return (
         <section className={`hud-panel ${className}`}>
-          <header className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#3ee8ff] border-b border-cyan-500/20 pb-1">
+          <header className="mb-1.5 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-[#3ee8ff] border-b border-cyan-500/20 pb-1">
             <span className="flex items-center gap-1.5 font-semibold">
               {Icon && <Icon className="w-3 h-3 text-[#00f3ff]" />}
               {title}
             </span>
-            {code && <span className="text-cyan-300/60 text-[9px]">{code}</span>}
+            {code && <span className="text-cyan-300/60 text-[8px]">{code}</span>}
           </header>
           {children}
         </section>
@@ -783,7 +866,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
     }
 
     // ============================================================================
-    // MAIN UNIFIED APPLICATION (CLEAN & REAL DATA)
+    // MAIN UNIFIED APPLICATION (MINIMAL CONSOLE + COMPACT TELEMETRY)
     // ============================================================================
     function App() {
       const [active, setActive] = useState(false);
@@ -799,7 +882,6 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       const [briefingList, setBriefingList] = useState(DEFAULT_BRIEFING);
       const [briefingLoaded, setBriefingLoaded] = useState(false);
 
-      // Meteo Reale (Osimo)
       const [weather, setWeather] = useState({
         temp: "--",
         min: "--",
@@ -807,6 +889,12 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
         rain: "--",
         wind: "--",
         desc: "Sincronizzazione...",
+      });
+
+      const [nerdStats, setNerdStats] = useState({
+        neural: 38.4,
+        gpu: 44.2,
+        uplink: 96.8,
       });
 
       const [apiKey, setApiKey] = useState(() => localStorage.getItem("jarvis_ai_key") || "");
@@ -822,11 +910,11 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       });
 
       const [subtitle, setSubtitle] = useState(
-        "Sistema in standby. Premi MIC per parlare o ATTIVA J.A.R.V.I.S. per il briefing."
+        "Sistema in standby. Premi MIC per parlare o PLAY per il briefing."
       );
       const [typedSubtitle, setTypedSubtitle] = useState("");
       const [rightTab, setRightTab] = useState("BRIEFING");
-      const [waveBars, setWaveBars] = useState(() => Array.from({ length: 44 }, () => 0.08));
+      const [waveBars, setWaveBars] = useState(() => Array.from({ length: 36 }, () => 0.08));
       const [eventLog, setEventLog] = useState([
         { time: "SYS.INIT", text: "Core 3D WebGL e audio neurale online.", isAlert: false },
       ]);
@@ -838,7 +926,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       const wantListeningRef = useRef(false);
       const processCommandRef = useRef(null);
 
-      // 1. Scarica Meteo Reale (Open-Meteo Osimo)
+      // Meteo Reale (Osimo)
       useEffect(() => {
         fetch(
           "https://api.open-meteo.com/v1/forecast?latitude=43.4858&longitude=13.4822&current=temperature_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&forecast_days=1"
@@ -859,7 +947,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
           .catch(() => {});
       }, []);
 
-      // 2. Carica briefing.json e appunti.json
+      // Carica briefing.json e appunti.json
       useEffect(() => {
         const ts = new Date().getTime();
         fetch("briefing.json?t=" + ts)
@@ -889,17 +977,23 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
           .catch(() => {});
       }, []);
 
-      // Animazione barra onda audio
+      // Animazione onda audio + mini telemetria nerd
       useEffect(() => {
         const interval = setInterval(
           () => {
             const L = voice.level;
+            const isBusy = active || speaking || listening || thinking;
             setWaveBars((prev) => [
               ...prev.slice(1),
               Math.min(1, L * (0.65 + Math.random() * 0.8) + (speaking ? 0.18 : 0.04)),
             ]);
+            setNerdStats((p) => ({
+              neural: Math.max(12, Math.min(98, p.neural + ((isBusy ? 78 : 28) + rnd(-8, 8) - p.neural) * 0.3)),
+              gpu: Math.max(15, Math.min(99, p.gpu + ((isBusy ? 86 : 36) + rnd(-9, 9) - p.gpu) * 0.3)),
+              uplink: Math.max(75, Math.min(99.8, p.uplink + (96 + rnd(-3, 3) - p.uplink) * 0.3)),
+            }));
           },
-          active || speaking || listening || thinking ? 95 : 420
+          active || speaking || listening || thinking ? 105 : 420
         );
         return () => clearInterval(interval);
       }, [active, speaking, listening, thinking]);
@@ -1409,96 +1503,99 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       };
 
       // ========================================================================
-      // PANNELLI SINISTRA (DATI REALI PULITI: METEO + STATO SERVIZI)
+      // COLONNA SINISTRA: METEO + STATO SERVIZI + MINI SYSTEM STATUS NERD
       // ========================================================================
-      const renderLeftRealPanels = () => (
+      const renderLeftPanels = () => (
         <>
-          <HudPanel title="Meteo · Osimo" code="OPEN-METEO" icon={CloudSun}>
-            <div className="flex items-baseline justify-between my-1">
-              <div className="font-display-jarvis text-3xl font-bold text-[#00f3ff] text-glow">
+          <HudPanel title="Meteo · Osimo" code="LIVE" icon={CloudSun}>
+            <div className="flex items-baseline justify-between">
+              <div className="font-display-jarvis text-2xl font-bold text-[#00f3ff] text-glow">
                 {weather.temp}°
               </div>
-              <div className="text-right text-[11px] text-cyan-100">
+              <div className="text-right text-[10px] text-cyan-100">
                 <div className="font-bold">{weather.desc}</div>
-                <div className="text-[9px] text-cyan-300/75">
-                  Min {weather.min}° · Max {weather.max}°
+                <div className="text-[8px] text-cyan-300/75">
+                  Min {weather.min}° · Max {weather.max}° · Pioggia {weather.rain}%
                 </div>
               </div>
             </div>
-            <div className="mt-2 pt-1.5 border-t border-cyan-500/15 flex justify-between text-[9px] text-cyan-300/80">
-              <span>Pioggia: {weather.rain}%</span>
-              <span>Vento: {weather.wind} km/h</span>
-            </div>
           </HudPanel>
 
-          <HudPanel title="Stato Servizi" code="REALTIME" icon={Server}>
-            <div className="space-y-2 text-[10px] py-0.5">
+          <HudPanel title="Stato Servizi" code="ONLINE" icon={Server}>
+            <div className="space-y-1.5 text-[9px]">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-cyan-200/85">
-                  <span className={`h-2 w-2 rounded-full ${apiKey ? "bg-emerald-400 shadow-[0_0_6px_#34d399]" : "bg-amber-400"}`} />
+                <span className="flex items-center gap-1.5 text-cyan-200/85">
+                  <span className={`h-1.5 w-1.5 rounded-full ${apiKey ? "bg-emerald-400 shadow-[0_0_6px_#34d399]" : "bg-amber-400"}`} />
                   Cervello AI
                 </span>
                 <span className={apiKey ? "text-emerald-300" : "text-amber-300"}>
-                  {apiKey ? (apiKey.startsWith("gsk_") ? "Groq attivo" : "Gemini 4") : "chiave assente"}
+                  {apiKey ? (apiKey.startsWith("gsk_") ? "Groq LLM" : "Gemini 4") : "mancante"}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-cyan-200/85">
-                  <span className={`h-2 w-2 rounded-full ${briefingLoaded ? "bg-emerald-400 shadow-[0_0_6px_#34d399]" : "bg-cyan-500"}`} />
+                <span className="flex items-center gap-1.5 text-cyan-200/85">
+                  <span className={`h-1.5 w-1.5 rounded-full ${briefingLoaded ? "bg-emerald-400 shadow-[0_0_6px_#34d399]" : "bg-cyan-500"}`} />
                   Briefing & Audio
                 </span>
                 <span className="text-cyan-300">{briefingLoaded ? `${briefingList.length} blocchi` : "pronto"}</span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-cyan-200/85">
-                  <span className={`h-2 w-2 rounded-full ${listening ? "bg-[#ffb347] animate-ping" : "bg-cyan-700"}`} />
+                <span className="flex items-center gap-1.5 text-cyan-200/85">
+                  <span className={`h-1.5 w-1.5 rounded-full ${listening ? "bg-[#ffb347] animate-ping" : "bg-cyan-700"}`} />
                   Microfono
                 </span>
                 <span className={listening ? "text-[#ffb347] font-bold" : "text-cyan-400/70"}>
-                  {listening ? "in ascolto" : "standby"}
+                  {listening ? "attivo" : "standby"}
                 </span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-cyan-200/85">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
-                  Appunti & Note
-                </span>
-                <span className="text-cyan-300">{notesList.length} salvate</span>
               </div>
             </div>
+          </HudPanel>
+
+          {/* MINI SYSTEM STATUS COMPACT (ESTETICA NERD LEGGERA) */}
+          <HudPanel title="System Telemetry" code="SYS-01" icon={Activity}>
+            <div className="mb-2 bg-[#03070c]/55 px-1.5 py-1 border border-cyan-500/15">
+              <div className="flex justify-between text-[7px] text-cyan-400/70 mb-0.5">
+                <span>NEURAL THREAD STREAM</span>
+                <span className="text-[#00f3ff]">SYNC 98.4%</span>
+              </div>
+              <MiniGraph color="#00f3ff" speed={1.5} height={14} active={speaking || active} />
+              <MiniGraph color={overrideActive ? "#ff8c00" : "#0088ff"} speed={1.1} height={13} active={speaking || active} />
+            </div>
+
+            <MiniBar label="NEURAL CORES" v={nerdStats.neural} amber={overrideActive || nerdStats.neural > 75} />
+            <MiniBar label="GPU · RTX-Q" v={nerdStats.gpu} amber={overrideActive || nerdStats.gpu > 80} />
+            <MiniBar label="UPLINK" v={nerdStats.uplink} unit=" Gb/s" />
           </HudPanel>
         </>
       );
 
       // ========================================================================
-      // PANNELLI DESTRA (BRIEFING CLICCABILE + NOTE & LOG)
+      // COLONNA DESTRA: BRIEFING CLICCABILE + NOTE & LOG
       // ========================================================================
-      const renderRightRealPanels = () => (
+      const renderRightPanels = () => (
         <>
           <HudPanel
             title="Briefing del Giorno"
             code={`${briefingList.length} SEZIONI`}
             icon={Radio}
-            className="flex-1 flex flex-col min-h-[200px]"
+            className="flex-1 flex flex-col min-h-[190px]"
           >
             <div className="flex-1 overflow-y-auto space-y-2 pr-1">
               {briefingList.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-2 border-l-2 border-[#00f3ff] bg-black/35 hover:bg-cyan-950/40 transition-colors"
+                  className="p-2 border-l-2 border-[#00f3ff] bg-black/30 hover:bg-cyan-950/35 transition-colors"
                 >
-                  <div className="flex items-center justify-between text-[9px] font-bold text-[#00f3ff] mb-1">
+                  <div className="flex items-center justify-between text-[9px] font-bold text-[#00f3ff] mb-0.5">
                     <span className="uppercase">{item.categoria}</span>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => playAudioOrSpeak(item.testo, item.audio)}
                         className="hover:text-white cursor-pointer"
-                        title="Ascolta solo questa sezione"
                       >
-                        ▶ ASCOLTA
+                        ▶
                       </button>
                       {item.url && (
                         <a
@@ -1506,7 +1603,6 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-[#ffb347] hover:underline flex items-center gap-0.5"
-                          title="Apri fonte"
                         >
                           APRI <ExternalLink className="w-2.5 h-2.5" />
                         </a>
@@ -1523,12 +1619,12 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             title="Note & Registro"
             code={`${notesList.length} NOTE`}
             icon={FileText}
-            className="flex-1 flex flex-col min-h-[200px]"
+            className="flex-1 flex flex-col min-h-[190px]"
           >
-            <div className="flex gap-1 mb-2">
+            <div className="flex gap-1 mb-1.5">
               {[
                 { id: "BRIEFING", label: `NOTE (${notesList.length})` },
-                { id: "LOG", label: `ATTIVITÀ (${eventLog.length})` },
+                { id: "LOG", label: `LOG (${eventLog.length})` },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -1536,7 +1632,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                     sfx.click(1380);
                     setRightTab(t.id);
                   }}
-                  className={`flex-1 py-1 text-[8px] font-bold border transition-colors cursor-pointer ${
+                  className={`flex-1 py-0.5 text-[8px] font-bold border transition-colors cursor-pointer ${
                     rightTab === t.id
                       ? "border-[#00f3ff] bg-[#00f3ff] text-black"
                       : "border-cyan-500/30 bg-cyan-950/30 text-cyan-300/70 hover:border-cyan-400"
@@ -1561,14 +1657,14 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                     </div>
                   )}
                   {notesList.length === 0 ? (
-                    <div className="text-[9px] text-cyan-400/65 p-2.5 border border-cyan-500/20 bg-black/25">
+                    <div className="text-[9px] text-cyan-400/65 p-2 border border-cyan-500/20 bg-black/25">
                       Nessuna nota. Dì <em>"Ricordami di..."</em> o <em>"Segna..."</em> per salvarne una.
                     </div>
                   ) : (
                     notesList.map((note, idx) => (
                       <div
                         key={idx}
-                        className="p-2 border-l-2 border-[#ffb347] bg-amber-950/20 text-[10px] text-cyan-100 flex items-center justify-between gap-1.5"
+                        className="p-1.5 border-l-2 border-[#ffb347] bg-amber-950/20 text-[10px] text-cyan-100 flex items-center justify-between gap-1.5"
                       >
                         <div
                           onClick={() => triggerSingleResponse(note, `Nota: ${note}`, false, 0.35, "NOTE")}
@@ -1631,44 +1727,19 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             }
             .hud-panel {
               position: relative;
-              padding: 0.65rem 0.8rem;
-              background: rgba(6, 22, 34, 0.48);
+              padding: 0.55rem 0.7rem;
+              background: rgba(6, 22, 34, 0.44);
               border: 1px solid rgba(0, 243, 255, 0.24);
               backdrop-filter: blur(10px);
               -webkit-backdrop-filter: blur(10px);
-              clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+              clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
             }
             .hud-panel::before {
               content: "";
               position: absolute;
-              left: 0; top: 0; width: 22px; height: 2px;
+              left: 0; top: 0; width: 18px; height: 2px;
               background: #00f3ff;
               box-shadow: 0 0 8px #00f3ff;
-            }
-            .hud-button {
-              font-family: 'Chakra Petch', sans-serif;
-              text-transform: uppercase;
-              letter-spacing: 0.2em;
-              font-size: 0.72rem;
-              font-weight: 700;
-              padding: 0.55rem 1.25rem;
-              border: 1px solid #00f3ff;
-              color: #00f3ff;
-              background: rgba(0, 243, 255, 0.12);
-              transition: all 0.2s ease;
-              clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-              cursor: pointer;
-            }
-            .hud-button:hover {
-              background: #00f3ff;
-              color: #05090f;
-              box-shadow: 0 0 22px rgba(0, 243, 255, 0.75);
-            }
-            .hud-button-active {
-              border-color: #ffb347;
-              color: #ffb347;
-              background: rgba(255, 179, 71, 0.16);
-              box-shadow: 0 0 16px rgba(255, 140, 0, 0.35);
             }
             .text-glow { text-shadow: 0 0 8px currentColor; }
             ::-webkit-scrollbar { width: 3px; height: 3px; }
@@ -1727,212 +1798,200 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             </div>
           )}
 
-          {/* TOP HEADER PULITO */}
-          <header className="relative z-30 flex items-center justify-between px-4 py-2 border-b border-cyan-500/20 bg-[#05090f]/75 backdrop-blur-md shrink-0">
+          {/* TOP HEADER SOTTILE */}
+          <header className="relative z-30 flex items-center justify-between px-4 py-1.5 border-b border-cyan-500/20 bg-[#05090f]/75 backdrop-blur-md shrink-0">
             <div className="flex items-center gap-2.5">
               <div
-                className={`h-2.5 w-2.5 rounded-full animate-pulse ${
+                className={`h-2 w-2 rounded-full animate-pulse ${
                   listening || thinking
                     ? "bg-[#ffb347] shadow-[0_0_12px_#ffb347]"
                     : "bg-[#00f3ff] shadow-[0_0_10px_#00f3ff]"
                 }`}
               />
-              <span className="font-display-jarvis text-base sm:text-lg font-bold tracking-[0.4em] text-white text-glow">
+              <span className="font-display-jarvis text-sm sm:text-base font-bold tracking-[0.4em] text-white text-glow">
                 J·A·R·V·I·S
               </span>
             </div>
 
-            <div className="hidden md:flex items-center gap-3 text-[11px] text-cyan-300/80">
+            <div className="hidden md:flex items-center gap-3 text-[10px] text-cyan-300/80">
               <span>
                 <ItalianClock />
               </span>
-              <span className="px-2 py-0.5 border border-cyan-500/30 bg-cyan-950/30 text-[#00f3ff] font-mono text-[10px]">
+              <span className="px-2 py-0.5 border border-cyan-500/30 bg-cyan-950/30 text-[#00f3ff] font-mono text-[9px]">
                 {activeCategory}
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 onClick={() => {
                   setTempKeyInput(apiKey);
                   setShowKeyModal(true);
                 }}
-                className={`px-2 py-1 border text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2 py-0.5 border text-[9px] flex items-center gap-1 transition-all cursor-pointer ${
                   apiKey
                     ? "border-emerald-500/40 bg-emerald-950/30 text-emerald-300"
                     : "border-amber-500/60 bg-amber-950/40 text-[#ffb347]"
                 }`}
               >
-                <Key className="w-3 h-3" />
+                <Key className="w-2.5 h-2.5" />
                 <span>{apiKey ? "AI ON" : "API KEY"}</span>
               </button>
 
               <button
                 onClick={toggleSfx}
-                className={`px-2 py-1 border text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2 py-0.5 border text-[9px] flex items-center gap-1 transition-all cursor-pointer ${
                   sfxEnabled
                     ? "border-cyan-500/35 bg-cyan-950/35 text-cyan-300"
                     : "border-cyan-900/50 bg-black/40 text-cyan-600"
                 }`}
               >
-                {sfxEnabled ? <Bell className="w-3 h-3 text-[#00f3ff]" /> : <BellOff className="w-3 h-3" />}
+                {sfxEnabled ? <Bell className="w-2.5 h-2.5 text-[#00f3ff]" /> : <BellOff className="w-2.5 h-2.5" />}
               </button>
 
               <button
                 onClick={toggleMute}
-                className={`px-2 py-1 border text-[10px] flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2 py-0.5 border text-[9px] flex items-center gap-1 transition-all cursor-pointer ${
                   muted
                     ? "border-orange-500/60 bg-orange-950/40 text-orange-400"
                     : "border-cyan-500/35 bg-cyan-950/35 text-cyan-300"
                 }`}
               >
-                {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3 text-[#00f3ff]" />}
+                {muted ? <VolumeX className="w-2.5 h-2.5" /> : <Volume2 className="w-2.5 h-2.5 text-[#00f3ff]" />}
               </button>
             </div>
           </header>
 
-          {/* MAIN WORKSPACE ARIOSO */}
-          <div className="relative z-20 flex-1 grid grid-cols-1 lg:grid-cols-[265px_1fr_285px] gap-3 p-3 min-h-0 overflow-hidden pointer-events-none">
-            {/* COLONNA SINISTRA: METEO & SERVIZI */}
-            <aside className="hidden lg:flex flex-col gap-3 min-h-0 overflow-y-auto pointer-events-auto">
-              {renderLeftRealPanels()}
+          {/* MAIN WORKSPACE */}
+          <div className="relative z-20 flex-1 grid grid-cols-1 lg:grid-cols-[250px_1fr_275px] gap-2.5 p-2.5 min-h-0 overflow-hidden pointer-events-none">
+            {/* COLONNA SINISTRA */}
+            <aside className="hidden lg:flex flex-col gap-2.5 min-h-0 overflow-y-auto pointer-events-auto">
+              {renderLeftPanels()}
             </aside>
 
-            {/* CENTRO: SFERA 3D LIBERA + CONSOLE IN BASSO */}
+            {/* CENTRO: SFERA 3D + CONSOLE MINIMAL COMPATTA */}
             <section className="relative flex flex-col justify-end min-h-0 h-full overflow-hidden">
               {mobileTab !== "CORE" && (
-                <div className="lg:hidden pointer-events-auto flex-1 overflow-y-auto space-y-2.5 pb-2">
-                  {mobileTab === "INFO" && renderLeftRealPanels()}
-                  {mobileTab === "FEED" && renderRightRealPanels()}
+                <div className="lg:hidden pointer-events-auto flex-1 overflow-y-auto space-y-2 pb-2">
+                  {mobileTab === "INFO" && renderLeftPanels()}
+                  {mobileTab === "FEED" && renderRightPanels()}
                 </div>
               )}
 
               <div
-                className={`pointer-events-auto mx-auto w-full max-w-2xl flex flex-col items-center gap-1.5 shrink-0 ${
+                className={`pointer-events-auto mx-auto w-full max-w-xl flex flex-col items-center shrink-0 ${
                   mobileTab !== "CORE" ? "hidden lg:flex" : "flex"
                 }`}
               >
-                <div className="hud-panel w-full text-center">
-                  <div className="min-h-[2.4rem] flex items-center justify-center px-2">
-                    <p className="font-display-jarvis text-xs sm:text-base font-medium leading-snug text-white text-glow">
+                <div className="hud-panel w-full !py-2 !px-3 text-center">
+                  {/* SOTTOTITOLO COMPATTATO */}
+                  <div className="min-h-[1.6rem] flex items-center justify-center px-1">
+                    <p className="font-display-jarvis text-[11px] sm:text-xs font-medium leading-snug text-white text-glow">
                       {typedSubtitle}
                       <span className="inline-block ml-1 text-[#00f3ff] animate-pulse">_</span>
                     </p>
                   </div>
 
-                  <div className="my-1.5 flex h-6 items-center justify-center gap-[2px] px-2">
+                  {/* EQUALIZZATORE SOTTILE */}
+                  <div className="my-1 flex h-3 items-center justify-center gap-[2px] px-4">
                     {waveBars.map((w, i) => {
                       const isAmber = overrideActive || listening || thinking || w > 0.78;
                       return (
                         <div
                           key={i}
-                          className={`w-1 transition-all duration-75 ${
+                          className={`w-[3px] transition-all duration-75 ${
                             isAmber
-                              ? "bg-[#ffb347] shadow-[0_0_6px_#ff8c00]"
-                              : "bg-[#00f3ff] shadow-[0_0_6px_#00f3ff]"
+                              ? "bg-[#ffb347] shadow-[0_0_4px_#ff8c00]"
+                              : "bg-[#00f3ff] shadow-[0_0_4px_#00f3ff]"
                           }`}
-                          style={{ height: `${Math.max(12, Math.min(100, 8 + w * 92))}%` }}
+                          style={{ height: `${Math.max(15, Math.min(100, 10 + w * 90))}%` }}
                         />
                       );
                     })}
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1.5 border-t border-cyan-500/20">
+                  {/* UNICA BARRA COMANDI MINIMAL (PLAY + MIC + INPUT + INVIA + OVR) */}
+                  <form onSubmit={handleCommandSubmit} className="mt-1 pt-1.5 border-t border-cyan-500/15 flex items-center gap-1.5">
                     <button
+                      type="button"
                       onClick={toggleBriefing}
-                      className={`hud-button w-full sm:w-auto flex items-center justify-center gap-2 ${
-                        active && speaking ? "hud-button-active" : ""
+                      title={active && speaking ? "Interrompi Briefing" : "Avvia Briefing"}
+                      className={`px-2.5 py-1 border text-[9px] font-bold flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
+                        active && speaking
+                          ? "border-[#ffb347] bg-[#ffb347]/20 text-[#ffb347]"
+                          : "border-[#00f3ff] bg-[#00f3ff]/15 text-[#00f3ff] hover:bg-[#00f3ff] hover:text-black"
                       }`}
                     >
                       {active && speaking ? (
                         <>
-                          <Square className="w-3.5 h-3.5 fill-current" />
-                          <span>Interrompi</span>
+                          <Square className="w-3 h-3 fill-current" />
+                          <span>STOP</span>
                         </>
                       ) : (
                         <>
-                          <Play className="w-3.5 h-3.5 fill-current" />
-                          <span>Attiva J.A.R.V.I.S.</span>
+                          <Play className="w-3 h-3 fill-current" />
+                          <span>PLAY</span>
                         </>
                       )}
                     </button>
 
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => processCommandText("Leggi le note")}
-                        className="px-3 py-1 rounded-full border border-cyan-500/40 bg-cyan-950/40 text-[10px] font-bold text-cyan-300 hover:bg-[#00f3ff] hover:text-black transition-all cursor-pointer"
-                      >
-                        NOTE ({notesList.length})
-                      </button>
+                    <button
+                      type="button"
+                      onClick={toggleVoiceInput}
+                      title={listening ? "Spegni Microfono" : "Attiva Microfono"}
+                      className={`px-2.5 py-1 border text-[9px] font-bold flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
+                        listening
+                          ? "border-[#ff8c00] bg-[#ff8c00] text-black shadow-[0_0_10px_#ff8c00]"
+                          : "border-cyan-500/40 bg-cyan-950/40 text-[#00f3ff] hover:bg-cyan-500 hover:text-black"
+                      }`}
+                    >
+                      {listening ? <MicOff className="w-3 h-3" /> : <Mic className="w-3 h-3" />}
+                      <span className="hidden sm:inline">{listening ? "ON" : "MIC"}</span>
+                    </button>
 
-                      <button
-                        onClick={toggleOverride}
-                        className={`px-3 py-1 rounded-full border text-[10px] font-bold transition-all cursor-pointer ${
-                          overrideActive
-                            ? "border-[#ff8c00] bg-[#ff8c00] text-black"
-                            : "border-cyan-500/40 bg-cyan-950/40 text-cyan-300 hover:border-[#ffb347] hover:text-[#ffb347]"
-                        }`}
-                      >
-                        OVERRIDE
-                      </button>
-                    </div>
-                  </div>
+                    <input
+                      type="text"
+                      value={customCmd}
+                      onChange={(e) => setCustomCmd(e.target.value)}
+                      placeholder="Chiedi qualcosa o 'Ricordami di...'"
+                      className="flex-1 min-w-0 bg-[#03070c]/80 border border-cyan-500/35 px-2.5 py-1 text-[11px] text-white placeholder-cyan-500/45 focus:outline-none focus:border-[#00f3ff]"
+                    />
 
-                  <div className="mt-2 pt-1.5 border-t border-cyan-500/15">
-                    <form onSubmit={handleCommandSubmit} className="flex gap-1.5">
-                      <button
-                        type="button"
-                        onClick={toggleVoiceInput}
-                        className={`px-3 py-1 border text-[10px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
-                          listening
-                            ? "border-[#ff8c00] bg-[#ff8c00] text-black shadow-[0_0_12px_#ff8c00]"
-                            : "border-cyan-500/40 bg-cyan-950/40 text-[#00f3ff] hover:bg-cyan-500 hover:text-black"
-                        }`}
-                      >
-                        {listening ? (
-                          <>
-                            <MicOff className="w-3.5 h-3.5" />
-                            <span>STOP MIC</span>
-                          </>
-                        ) : (
-                          <>
-                            <Mic className="w-3.5 h-3.5" />
-                            <span>MIC</span>
-                          </>
-                        )}
-                      </button>
+                    <button
+                      type="submit"
+                      className="px-2.5 py-1 bg-cyan-500/20 border border-[#00f3ff] text-[#00f3ff] hover:bg-[#00f3ff] hover:text-black transition-colors text-[9px] font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                    >
+                      <Send className="w-3 h-3" />
+                    </button>
 
-                      <input
-                        type="text"
-                        value={customCmd}
-                        onChange={(e) => setCustomCmd(e.target.value)}
-                        placeholder="Chiedi 'Cosa è successo oggi in Italia?' o 'Ricordami di...'"
-                        className="flex-1 bg-[#03070c]/80 border border-cyan-500/35 px-2.5 py-1 text-xs text-white placeholder-cyan-500/50 focus:outline-none focus:border-[#00f3ff]"
-                      />
-                      <button
-                        type="submit"
-                        className="px-3 py-1 bg-cyan-500/20 border border-[#00f3ff] text-[#00f3ff] hover:bg-[#00f3ff] hover:text-black transition-colors text-[10px] font-bold flex items-center gap-1 cursor-pointer"
-                      >
-                        <Send className="w-3 h-3" />
-                        <span className="hidden sm:inline">INVIA</span>
-                      </button>
-                    </form>
-                  </div>
+                    <button
+                      type="button"
+                      onClick={toggleOverride}
+                      title="Cambia tema sfera (Ciano/Ambra)"
+                      className={`px-2 py-1 border text-[8px] font-bold transition-all cursor-pointer shrink-0 ${
+                        overrideActive
+                          ? "border-[#ff8c00] bg-[#ff8c00] text-black"
+                          : "border-cyan-500/35 bg-cyan-950/30 text-cyan-400 hover:border-[#ffb347] hover:text-[#ffb347]"
+                      }`}
+                    >
+                      OVR
+                    </button>
+                  </form>
                 </div>
               </div>
             </section>
 
-            {/* COLONNA DESTRA: BRIEFING & NOTE */}
-            <aside className="hidden lg:flex flex-col gap-3 min-h-0 overflow-y-auto pointer-events-auto">
-              {renderRightRealPanels()}
+            {/* COLONNA DESTRA */}
+            <aside className="hidden lg:flex flex-col gap-2.5 min-h-0 overflow-y-auto pointer-events-auto">
+              {renderRightPanels()}
             </aside>
           </div>
 
-          {/* MOBILE BOTTOM DOCK (3 SCHEDE ESSENZIALI) */}
-          <nav className="lg:hidden relative z-30 grid grid-cols-3 gap-1 px-2 py-1.5 border-t border-cyan-500/30 bg-[#05090f]/95 backdrop-blur-md shrink-0">
+          {/* MOBILE BOTTOM DOCK */}
+          <nav className="lg:hidden relative z-30 grid grid-cols-3 gap-1 px-2 py-1 border-t border-cyan-500/30 bg-[#05090f]/95 backdrop-blur-md shrink-0">
             {[
               { id: "CORE", label: "CORE 3D", icon: Sparkles },
-              { id: "INFO", label: "METEO & STATO", icon: CloudSun },
+              { id: "INFO", label: "METEO & SYS", icon: Activity },
               { id: "FEED", label: "BRIEFING & NOTE", icon: Radio },
             ].map((tab) => {
               const IconComp = tab.icon;
@@ -1951,7 +2010,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                   }`}
                 >
                   <IconComp className={`w-3.5 h-3.5 ${isCurrent ? "text-[#00f3ff]" : ""}`} />
-                  <span className="text-[9px] font-bold tracking-wider mt-0.5">{tab.label}</span>
+                  <span className="text-[8px] font-bold tracking-wider mt-0.5">{tab.label}</span>
                 </button>
               );
             })}
