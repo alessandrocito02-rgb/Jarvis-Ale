@@ -64,41 +64,59 @@ def decodifica_testo(header_val):
             testo += part
     return testo
 
-def controlla_gmail(max_email=12):
+def controlla_gmail():
     if not GMAIL_INDIRIZZO or not GMAIL_PASSWORD_APP:
-        return ""
+        with open("emails.json", "w", encoding="utf-8") as f:
+            json.dump([], f)
+        return "Controllo Gmail non configurato."
+
     try:
         mail = imaplib.IMAP4_SSL("imap.gmail.com")
         mail.login(GMAIL_INDIRIZZO, GMAIL_PASSWORD_APP)
         mail.select("inbox")
-        
-        status, messages = mail.search(None, "UNSEEN")
-        if status != "OK" or not messages[0]:
+
+        status, messaggi = mail.search(None, "UNSEEN")
+        id_lista = messaggi[0].split()
+        if not id_lista:
             mail.logout()
+            with open("emails.json", "w", encoding="utf-8") as f:
+                json.dump([], f)
             return "Nessuna nuova email non letta."
 
-        email_ids = messages[0].split()[-max_email:]
-        riassunto_email = []
+        email_rilevanti = []
+        email_json = []
 
-        for e_id in reversed(email_ids):
-            _, msg_data = mail.fetch(e_id, "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
-            for response_part in msg_data:
-                if isinstance(response_part, tuple):
-                    msg = email.message_from_bytes(response_part[1])
-                    mittente = decodifica_testo(msg.get("From", ""))
-                    oggetto = decodifica_testo(msg.get("Subject", "(Nessun oggetto)"))
-                    
-                    if any(escl in mittente.lower() for escl in EMAIL_ESCLUDI):
-                        continue
-                    riassunto_email.append(f"- Da: {mittente} | Oggetto: {oggetto}")
+        for num in reversed(id_lista[-15:]):
+            status, dati = mail.fetch(num, "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
+            msg = email.message_from_bytes(dati[0][1])
+
+            mittente = decodifica_testo(msg.get("From", ""))
+            oggetto = decodifica_testo(msg.get("Subject", "(Nessun oggetto)"))
+            data_str = msg.get("Date", "")
+
+            mittente_low = mittente.lower()
+            if any(escl in mittente_low for escl in EMAIL_ESCLUDI):
+                continue
+
+            email_rilevanti.append(f"- Da: {mittente} | Oggetto: {oggetto}")
+            email_json.append({
+                "mittente": mittente,
+                "oggetto": oggetto,
+                "data": data_str[:16]
+            })
+            if len(email_rilevanti) >= 6:
+                break
 
         mail.logout()
-        if not riassunto_email:
-            return "Nessuna email rilevante (solo newsletter o mittenti filtrati)."
-        return "\n".join(riassunto_email)
+
+        with open("emails.json", "w", encoding="utf-8") as f:
+            json.dump(email_json, f, ensure_ascii=False, indent=2)
+
+        if not email_rilevanti:
+            return "Nessuna email importante (solo newsletter/notifiche filtrate)."
+        return "\n".join(email_rilevanti)
     except Exception as e:
-        print(f"Errore Gmail: {e}")
-        return ""
+        return f"Errore lettura Gmail: {e}"
 
 
 # --- 3. CERVELLO & APPUNTI SEMANTICI ---
