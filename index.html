@@ -818,16 +818,27 @@
     // ============================================================================
     // AI BRAIN HELPER (GROQ / GEMINI 4 HYDROGEN)
     // ============================================================================
-    async function askJarvisBrain(userQuestion, apiKey, briefingContext, notesContext, emailsContext) {
-      const systemPrompt = `Sei J.A.R.V.I.S., assistente personale intelligente in italiano, ispirato a Iron Man.
-Rispondi in modo naturale, conciso (massimo 2-3 frasi chiare e pronunciabili ad alta voce, senza markdown, asterischi o emoji), chiamando l'utente "Signore".
-Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
-- BRIEFING DEL GIORNO: ${briefingContext}
-- EMAIL NON LETTE: ${emailsContext || "Nessuna nuova email importante."}
-- APPUNTI DELL'UTENTE: ${notesContext || "Nessun appunto salvato."}`;
-
+    async function askJarvisBrain(
+      userQuestion,
+      apiKey,
+      briefingContext,
+      notesContext,
+      emailsContext,
+      selectedModel = "auto"
+    ) {
+      const shortBriefing = (briefingContext || "").slice(0, 600);
+      const shortNotes = (notesContext || "").slice(0, 300);
+      const shortEmails = (emailsContext || "").slice(0, 300);
+    
+      const systemPrompt = `Sei J.A.R.V.I.S., assistente personale in italiano.
+    Rispondi in modo naturale e conciso (massimo 2 frasi brevi, senza markdown, asterischi o emoji), chiamando l'utente "Signore".
+    Contesto rapido:
+    - Briefing: ${shortBriefing}
+    - Mail: ${shortEmails || "Nessuna"}
+    - Note: ${shortNotes || "Nessuna"}`;
+    
       const cleanKey = apiKey.trim();
-
+    
       if (cleanKey.startsWith("gsk_")) {
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
@@ -842,35 +853,67 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
               { role: "user", content: userQuestion },
             ],
             temperature: 0.6,
-            max_tokens: 220,
+            max_tokens: 180,
           }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error?.message || "Errore Groq API");
         return data.choices[0].message.content.trim();
       }
-
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(cleanKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: "user", parts: [{ text: userQuestion }] }],
-            generationConfig: { temperature: 0.6, maxOutputTokens: 220 },
-          }),
+    
+      const candidateModels =
+        selectedModel === "hydrogen"
+          ? ["gemini-4-hydrogen"]
+          : selectedModel === "flash35"
+          ? ["gemini-3.5-flash-lite"]
+          : ["gemini-4-hydrogen", "gemini-3.5-flash-lite"];
+    
+      const payload = {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: "user", parts: [{ text: userQuestion }] }],
+        generationConfig: { temperature: 0.6, maxOutputTokens: 180 },
+      };
+    
+      let lastError = "Errore Gemini API";
+    
+      for (let i = 0; i < candidateModels.length; i++) {
+        const modelId = candidateModels[i];
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+    
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+    
+          if (res.ok) {
+            const answer = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            if (answer) return answer;
+          }
+    
+          lastError =
+            res.status === 429
+              ? "Limite richieste raggiunto (429)."
+              : data.error?.message || `Errore ${modelId}`;
+    
+          if (res.status === 429 && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 2500));
+            continue;
+          }
+          break;
         }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || "Errore Gemini API");
-      return data.candidates[0].content.parts[0].text.trim();
+      }
+    
+      throw new Error(lastError);
     }
 
     // ============================================================================
     // MAIN UNIFIED APPLICATION
     // ============================================================================
     function App() {
+      const [aiModel, setAiModel] = useState(() => localStorage.getItem("jarvis_ai_model") || "auto");
       const [active, setActive] = useState(false);
       const [speaking, setSpeaking] = useState(false);
       const [listening, setListening] = useState(false);
@@ -1375,7 +1418,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
               const notesText = notesList.join("; ");
               const emailsText = emailsList.map((e) => `${e.mittente}: ${e.oggetto}`).join("; ");
 
-              const aiAnswer = await askJarvisBrain(q, apiKey, briefingText, notesText, emailsText);
+              const aiAnswer = await askJarvisBrain(q, apiKey, briefingText, notesText, emailsText, aiModel);
 
               setThinking(false);
               voice.thinking = false;
