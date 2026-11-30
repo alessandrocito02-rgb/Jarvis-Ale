@@ -1,27 +1,38 @@
 [
   {
-    "testo": "Buongiorno Signore. Per quanto riguarda il Napoli, registriamo il pareggio per due a due con il Manchester City e lo zero a zero a Sassuolo. Purtroppo si segnala il lutto per l'addio a Juary.",
-    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9oZ0ZwOEJrNmltdjQwd19vY2VXcXM2TjV3ZDJVY0JiZnZDLV9OYUdkZTU2UHhwTXdZUTFzRGlMcGdxTzdaaW9KeUNSNFBLX1RVRy1ucm5UYWxqMHROa3VTSGQxQU80eE52anQ4?oc=5",
+    "categoria": "Meteo & Posta",
+    "testo": "Buongiorno Signore. Fuori fanno sei gradi e mezzo ma se ne percepiscono appena due, con rischio pioggia quasi nullo. Nessuna email urgente in arrivo, quindi passiamo subito alle notizie.",
+    "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
-    "testo": "Passando alla cronaca in Italia, spazio alla finale di Coppa Davis tra Italia e Spagna. In primo piano sui quotidiani anche le notizie legate agli allarmi bomba nelle scuole.",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcDEzNjg4bDhTZ2F3eUE0SU9jVXUwWlBJVmowcmVjZmNEM2dZV3pGSzR1T3g3YUpFdnZ4RmhmcXBEN3JRZENJZWhqcng4M2FGaWYzLThMVE1ESFRtMWc3T2xqWnpuVzBGalNyY1J6R2JwTEh0YUp5V1dlTHBjYWY5c3hsOFNQcUo0dl9DSzdQWUs3RnRXYVNBTTFxeGN3M2JhZlktSHBXNmdIbDQ3SjNz?oc=5",
+    "categoria": "Napoli Calcio",
+    "testo": "Partendo dal Napoli Calcio, si analizza il match contro il Sassuolo mentre tiene banco il futuro di De Bruyne, con De Laurentiis che chiede fino a cinque milioni al PSV.",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0wbFlHWXN3eU9UbEtGTTRXQlpQZ2d4bTVTbTVRX05XUTMtNXVPUExRSF9CcWo0alhfU1lsQnVKV2ZpdTBCWkpWVFd0X0ZfNUFORjdMZXpudVdyR0dMMEZURjJxeEpTc0gyekpGSmo1RG11aFNESHlfYmRTYw?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
-    "testo": "Sul fronte della tecnologia, gli smartphone Android hanno rilevato in anticipo un terremoto in Venezuela. Si riflette inoltre sui vent'anni di innovazione delle TV Samsung e sul futuro dei cellulari.",
-    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNVEYwQ0Y0aS1EbEU0Y3NPMG9IRV9XVnFvV1dodVZEOEw4T3BnMmtLZXhzaXZSVlU4TU52Smpva0pNVkNicDJTNkp6b2x4LUtNRE1YVkNTNWF3YU0wa1VtcXJtWGRvakc3bkEyYjBGUGlzNlhoSGFEQmt5VWt6al9WaVc3SmU5NU9RRS1JNmZWbnFMTElnX1ZzLUJnaU5NLTN4dFE2X1BnS0xnaUh1ZGJJWTg4Z0liZUU5bU1BYUZPeGFyRm10S3dEV1pjSlU?oc=5",
+    "categoria": "Italia",
+    "testo": "Spostandoci sulla cronaca italiana, preoccupa il bilancio delle valanghe dell'ultima stagione invernale con quaranta vittime, mentre per il caso Garlasco risultano indagati Andrea Sempio, il padre e tre ex avvocati.",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPWFFqQklGVlFBZmpEV2lzM29SVGxSSHRZZGJ6M3R5Q25sQ2hjV011bVp4amFxajJ3LXJWZG5SZWFCMHNwNVk5RXFPZlNHZUt4bjNTUWdfQjlzdEM0M3N2NExpWkxSYndkcWVQcDM1ZGZpRmVTMDdNNzFwc0JEMDNlcVdwLVNCazlUb1RVcUJ1bzNZdG05SWlpalZ2NzctYWhKdG5UOUZRRG5YeDRnc0lSN0xwalhxbVRGQWI3Q2VCaENoSnB5TXBFTkFHeENTYkZIbmhEZ2RzYk9xTVVN0gHiAUFVX3lxTE1QbGxHQkVRSnpSTzBCY2l6VER6SnhSeVNtaWJvalZNSE00VmgtOWppSUJqZXBlWm1zWEVOVW9UaU5iWjVtNnZtRlVpODBxY3BiSVZaVENZOXVoMml0QVFJMFBHbDVqWnpMc2xVSG16OFNtdG50SDhIbUlHbmV3NGFkMENQS0w0SEFpYVJFTHJPdWF3bEZZNURrSkRzYXZ6WExFSjNnMG5fS3dURzN0Y0ZqTngzdzdHeFNYUGpsYnFCeFJSalV2NjVNMGZkVmRpdUhFNjFzYTJHenFFc2lQSkZaWHc?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
-    "testo": "Nel campo dell'intelligenza artificiale, OpenAI propone di fissare dei limiti allo sviluppo. Nel frattempo i grandi gruppi informatici promettono maggiori tutele per i contenuti degli editori.",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdUdpQ1hTTy1MeFFUTlRmamlhdWdHSWFnRFFHbXNqYmhrM0RldXJkZHdBMXRtd0dodXRrUEJpLWo5V0Z5NGlIUnNtNS1YTHgzTHRHak9JR2NkV2pSWUFzT2RtSDcwc2pBcmJYUXFBUjBTS3YwakRLTzFzOVNmdUNJUVVKR0tLSml1T1pxZ0RZVERENk1TdFphMGtOOW5BWDV3QlFQMlgwOVAyTjZGcWtXR3NnYmR3V3ZoRDJyVWwyaw?oc=5",
+    "categoria": "Tecnologia",
+    "testo": "Passando invece al settore della tecnologia generale, non si registrano al momento nuove segnalazioni di rilievo dai nostri flussi informativi, perciò procediamo direttamente con gli aggiornamenti sull'intelligenza artificiale.",
+    "url": "",
     "audio": "audio/audio_3.mp3"
   },
   {
-    "testo": "Infine, per il settore auto e motori, la Ferrari Purosangue di Charles Leclerc è stata messa in vendita. Cresce intanto l'attesa per i nuovi modelli in arrivo entro la fine dell'anno.",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNY1JxeEVzQWR5YjRDSlBtSXdOSnlIajlvLUVqRVV4UkpLY0RycHM1d0xSTWVHRlJFLVloRUVuYWRiWkxCQWNCTnJaN3dBZ1V0VjVhQnVWX0FOUlNoeUJKT2VDVVlVbVk5MldjczlEcXkwLXUtcVpKclRMRUNjbGFPZTJLaHF2MlZuWUZoUS1uMGJMdUwyMHNCbFpoejNxZUZHNFFLSGYxclQyS2ItMWt1YWZ2TG4tcEFjZ0ZZTU1CV2VqUHdCX3c?oc=5",
+    "categoria": "Intelligenza Artificiale",
+    "testo": "Proprio in questo ambito, Kavukcuoglu di DeepMind ha rivelato che un sistema di intelligenza artificiale capace di auto migliorarsi ha guidato direttamente lo sviluppo del nuovo modello Gemini 4.",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcWhrMXFuc2VWS2pEUi13QTZaOFlXZ1BuSmtfWHF1UEx3akxiTl8yOVZkMC11NzdOODRqS1g1OUJGWThzQnVpeXNxRUFnZTFYZm1vR3FuRmFVMEtZV2I5czl1akpZbHU5bjBhTnZEQWJKei1aUzljam5sV25JTDVqSGdJVXpSZHhqcG5TSTktazRFendkZGRLaw?oc=5",
     "audio": "audio/audio_4.mp3"
+  },
+  {
+    "categoria": "Auto & Motori",
+    "testo": "Infine, per quanto riguarda il mondo di auto e motori, non ci sono novità rilevanti da segnalare oggi. Resto a sua completa disposizione, Signore.",
+    "url": "",
+    "audio": "audio/audio_5.mp3"
   }
 ]
