@@ -45,6 +45,7 @@
       ExternalLink,
       Server,
       FileText,
+      Mail,
     } from "lucide-react";
 
     // ============================================================================
@@ -817,11 +818,12 @@
     // ============================================================================
     // AI BRAIN HELPER (GROQ / GEMINI 4 HYDROGEN)
     // ============================================================================
-    async function askJarvisBrain(userQuestion, apiKey, briefingContext, notesContext) {
+    async function askJarvisBrain(userQuestion, apiKey, briefingContext, notesContext, emailsContext) {
       const systemPrompt = `Sei J.A.R.V.I.S., assistente personale intelligente in italiano, ispirato a Iron Man.
 Rispondi in modo naturale, conciso (massimo 2-3 frasi chiare e pronunciabili ad alta voce, senza markdown, asterischi o emoji), chiamando l'utente "Signore".
 Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
-- BRIEFING DEL GIORNO (Meteo, Posta, Notizie): ${briefingContext}
+- BRIEFING DEL GIORNO: ${briefingContext}
+- EMAIL NON LETTE: ${emailsContext || "Nessuna nuova email importante."}
 - APPUNTI DELL'UTENTE: ${notesContext || "Nessun appunto salvato."}`;
 
       const cleanKey = apiKey.trim();
@@ -866,7 +868,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
     }
 
     // ============================================================================
-    // MAIN UNIFIED APPLICATION (MINIMAL CONSOLE + COMPACT TELEMETRY)
+    // MAIN UNIFIED APPLICATION
     // ============================================================================
     function App() {
       const [active, setActive] = useState(false);
@@ -881,6 +883,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       const [customCmd, setCustomCmd] = useState("");
       const [briefingList, setBriefingList] = useState(DEFAULT_BRIEFING);
       const [briefingLoaded, setBriefingLoaded] = useState(false);
+      const [emailsList, setEmailsList] = useState([]);
 
       const [weather, setWeather] = useState({
         temp: "--",
@@ -913,7 +916,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
         "Sistema in standby. Premi MIC per parlare o PLAY per il briefing."
       );
       const [typedSubtitle, setTypedSubtitle] = useState("");
-      const [rightTab, setRightTab] = useState("BRIEFING");
+      const [rightTab, setRightTab] = useState("MAIL");
       const [waveBars, setWaveBars] = useState(() => Array.from({ length: 36 }, () => 0.08));
       const [eventLog, setEventLog] = useState([
         { time: "SYS.INIT", text: "Core 3D WebGL e audio neurale online.", isAlert: false },
@@ -947,7 +950,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
           .catch(() => {});
       }, []);
 
-      // Carica briefing.json e appunti.json
+      // Carica briefing.json, emails.json e appunti.json
       useEffect(() => {
         const ts = new Date().getTime();
         fetch("briefing.json?t=" + ts)
@@ -962,6 +965,15 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
               }));
               setBriefingList(formatted);
               setBriefingLoaded(true);
+            }
+          })
+          .catch(() => {});
+
+        fetch("emails.json?t=" + ts)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (Array.isArray(data)) {
+              setEmailsList(data);
             }
           })
           .catch(() => {});
@@ -1301,6 +1313,32 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             return;
           }
 
+          if (low.includes("leggi le mail") || low.includes("ci sono mail") || low.includes("ci sono email") || low === "posta" || low === "mail") {
+            setRightTab("MAIL");
+            if (emailsList.length === 0) {
+              triggerSingleResponse(
+                "Non risultano nuove email importanti nell'ultimo aggiornamento delle 8, Signore.",
+                "Nessuna email non letta in elenco.",
+                false,
+                0.4,
+                "GMAIL"
+              );
+            } else {
+              const riassuntoMail = emailsList
+                .slice(0, 3)
+                .map((m) => `Da ${m.mittente.split("<")[0].trim()}: ${m.oggetto}`)
+                .join(". ");
+              triggerSingleResponse(
+                `Hai ${emailsList.length} email rilevanti non lette. ${riassuntoMail}.`,
+                `Lette ${emailsList.length} email.`,
+                false,
+                0.5,
+                "GMAIL"
+              );
+            }
+            return;
+          }
+
           if (low.includes("avvia rassegna") || low.includes("leggi tutto") || low === "briefing") {
             toggleBriefing();
             return;
@@ -1318,8 +1356,9 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                 .map((b) => `[${b.categoria}]: ${b.testo}`)
                 .join("\n");
               const notesText = notesList.join("; ");
+              const emailsText = emailsList.map((e) => `${e.mittente}: ${e.oggetto}`).join("; ");
 
-              const aiAnswer = await askJarvisBrain(q, apiKey, briefingText, notesText);
+              const aiAnswer = await askJarvisBrain(q, apiKey, briefingText, notesText, emailsText);
 
               setThinking(false);
               voice.thinking = false;
@@ -1360,7 +1399,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             "CONFIG"
           );
         },
-        [apiKey, briefingList, notesList, pushLog, saveNewNote, triggerSingleResponse, weather]
+        [apiKey, briefingList, emailsList, notesList, pushLog, saveNewNote, triggerSingleResponse, weather]
       );
 
       useEffect(() => {
@@ -1521,7 +1560,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             </div>
           </HudPanel>
 
-          <HudPanel title="Stato Servizi" code="ONLINE" icon={Server}>
+          <HudPanel title="Stato Servizi" code="SYNC 08:00" icon={Server}>
             <div className="space-y-1.5 text-[9px]">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-cyan-200/85">
@@ -1530,6 +1569,16 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                 </span>
                 <span className={apiKey ? "text-emerald-300" : "text-amber-300"}>
                   {apiKey ? (apiKey.startsWith("gsk_") ? "Groq LLM" : "Gemini 4") : "mancante"}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1.5 text-cyan-200/85">
+                  <span className={`h-1.5 w-1.5 rounded-full ${emailsList.length > 0 ? "bg-[#ffb347] shadow-[0_0_6px_#ffb347]" : "bg-emerald-400"}`} />
+                  Posta Gmail
+                </span>
+                <span className={emailsList.length > 0 ? "text-[#ffb347] font-bold" : "text-cyan-300"}>
+                  {emailsList.length > 0 ? `${emailsList.length} non lette` : "nessuna urgente"}
                 </span>
               </div>
 
@@ -1553,7 +1602,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             </div>
           </HudPanel>
 
-          {/* MINI SYSTEM STATUS COMPACT (ESTETICA NERD LEGGERA) */}
+          {/* MINI SYSTEM STATUS COMPACT */}
           <HudPanel title="System Telemetry" code="SYS-01" icon={Activity}>
             <div className="mb-2 bg-[#03070c]/55 px-1.5 py-1 border border-cyan-500/15">
               <div className="flex justify-between text-[7px] text-cyan-400/70 mb-0.5">
@@ -1572,7 +1621,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
       );
 
       // ========================================================================
-      // COLONNA DESTRA: BRIEFING CLICCABILE + NOTE & LOG
+      // COLONNA DESTRA: BRIEFING + SPECCHIETTO MAIL / NOTE / LOG
       // ========================================================================
       const renderRightPanels = () => (
         <>
@@ -1616,14 +1665,15 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
           </HudPanel>
 
           <HudPanel
-            title="Note & Registro"
-            code={`${notesList.length} NOTE`}
+            title="Posta, Note & Log"
+            code={`${emailsList.length} MAIL · ${notesList.length} NOTE`}
             icon={FileText}
-            className="flex-1 flex flex-col min-h-[190px]"
+            className="flex-1 flex flex-col min-h-[195px]"
           >
             <div className="flex gap-1 mb-1.5">
               {[
-                { id: "BRIEFING", label: `NOTE (${notesList.length})` },
+                { id: "MAIL", label: `MAIL (${emailsList.length})` },
+                { id: "NOTES", label: `NOTE (${notesList.length})` },
                 { id: "LOG", label: `LOG (${eventLog.length})` },
               ].map((t) => (
                 <button
@@ -1644,7 +1694,53 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             </div>
 
             <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
-              {rightTab === "BRIEFING" ? (
+              {rightTab === "MAIL" && (
+                <>
+                  <div className="flex justify-between items-center text-[8px] text-cyan-400/75 px-0.5 mb-1">
+                    <span>SYNC AUTOMATICO: 08:00</span>
+                    <a
+                      href="https://mail.google.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#ffb347] hover:underline flex items-center gap-0.5 font-bold"
+                    >
+                      APRI GMAIL <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                  </div>
+                  {emailsList.length === 0 ? (
+                    <div className="text-[9px] text-cyan-400/65 p-2 border border-cyan-500/20 bg-black/25">
+                      Nessuna email importante non letta. Lancia <em>Run workflow</em> su GitHub per forzare un controllo immediato.
+                    </div>
+                  ) : (
+                    emailsList.map((mail, idx) => (
+                      <div
+                        key={idx}
+                        onClick={() =>
+                          triggerSingleResponse(
+                            `Email da ${mail.mittente.split("<")[0].trim()}: ${mail.oggetto}`,
+                            `Mail: ${mail.oggetto}`,
+                            false,
+                            0.4,
+                            "GMAIL"
+                          )
+                        }
+                        className="p-2 border-l-2 border-[#ffb347] bg-amber-950/15 hover:bg-amber-950/30 cursor-pointer transition-colors"
+                      >
+                        <div className="flex items-center justify-between text-[9px] font-bold text-[#ffb347] mb-0.5">
+                          <span className="truncate flex items-center gap-1">
+                            <Mail className="w-2.5 h-2.5 shrink-0" />
+                            {mail.mittente.split("<")[0].trim()}
+                          </span>
+                          <span className="text-[7px] text-cyan-400/60 shrink-0 ml-1">{mail.data}</span>
+                        </div>
+                        <div className="text-[10px] text-cyan-100 leading-tight">{mail.oggetto}</div>
+                      </div>
+                    ))
+                  )}
+                </>
+              )}
+
+              {rightTab === "NOTES" && (
                 <>
                   {notesList.length > 0 && (
                     <div className="flex justify-end mb-1">
@@ -1683,7 +1779,9 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                     ))
                   )}
                 </>
-              ) : (
+              )}
+
+              {rightTab === "LOG" &&
                 eventLog.map((item, idx) => (
                   <div
                     key={idx}
@@ -1696,8 +1794,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                     <span className="opacity-60 mr-1.5">[{item.time}]</span>
                     <span>{item.text}</span>
                   </div>
-                ))
-              )}
+                ))}
             </div>
           </HudPanel>
         </>
@@ -1884,7 +1981,6 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                 }`}
               >
                 <div className="hud-panel w-full !py-2 !px-3 text-center">
-                  {/* SOTTOTITOLO COMPATTATO */}
                   <div className="min-h-[1.6rem] flex items-center justify-center px-1">
                     <p className="font-display-jarvis text-[11px] sm:text-xs font-medium leading-snug text-white text-glow">
                       {typedSubtitle}
@@ -1892,7 +1988,6 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                     </p>
                   </div>
 
-                  {/* EQUALIZZATORE SOTTILE */}
                   <div className="my-1 flex h-3 items-center justify-center gap-[2px] px-4">
                     {waveBars.map((w, i) => {
                       const isAmber = overrideActive || listening || thinking || w > 0.78;
@@ -1910,7 +2005,6 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                     })}
                   </div>
 
-                  {/* UNICA BARRA COMANDI MINIMAL (PLAY + MIC + INPUT + INVIA + OVR) */}
                   <form onSubmit={handleCommandSubmit} className="mt-1 pt-1.5 border-t border-cyan-500/15 flex items-center gap-1.5">
                     <button
                       type="button"
@@ -1953,7 +2047,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
                       type="text"
                       value={customCmd}
                       onChange={(e) => setCustomCmd(e.target.value)}
-                      placeholder="Chiedi qualcosa o 'Ricordami di...'"
+                      placeholder="Chiedi qualcosa, 'Leggi le mail' o 'Ricordami di...'"
                       className="flex-1 min-w-0 bg-[#03070c]/80 border border-cyan-500/35 px-2.5 py-1 text-[11px] text-white placeholder-cyan-500/45 focus:outline-none focus:border-[#00f3ff]"
                     />
 
@@ -1992,7 +2086,7 @@ Usa queste informazioni aggiornate dal sistema se pertinenti alla domanda:
             {[
               { id: "CORE", label: "CORE 3D", icon: Sparkles },
               { id: "INFO", label: "METEO & SYS", icon: Activity },
-              { id: "FEED", label: "BRIEFING & NOTE", icon: Radio },
+              { id: "FEED", label: "MAIL & NOTE", icon: Radio },
             ].map((tab) => {
               const IconComp = tab.icon;
               const isCurrent = mobileTab === tab.id;
