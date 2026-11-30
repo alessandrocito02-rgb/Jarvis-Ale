@@ -147,11 +147,11 @@ def gestisci_appunti_e_domande():
 # --- 4. NOTIZIE RSS ---
 def scarica_notizie():
     argomenti = {
-        "⚽ Napoli Calcio": "https://news.google.com/rss/search?q=SSC+Napoli+calcio&hl=it&gl=IT&ceid=IT:it",
-        "📰 Italia": "https://news.google.com/rss/search?q=Italia+cronaca+notizie+oggi&hl=it&gl=IT&ceid=IT:it",
-        "📱 Tecnologia": "https://news.google.com/rss/search?q=Tecnologia+innovazione+smartphones&hl=it&gl=IT&ceid=IT:it",
-        "🤖 Intelligenza Artificiale": "https://news.google.com/rss/search?q=Intelligenza+Artificiale+OpenAI+Google&hl=it&gl=IT&ceid=IT:it",
-        "🚗 Auto & Motori": "https://news.google.com/rss/search?q=Auto+novita+mercato+Ferrari+BMW+Audi&hl=it&gl=IT&ceid=IT:it"
+        "⚽ Napoli Calcio": "https://news.google.com/rss/search?q=SSC+Napoli+calcio+when:1d&hl=it&gl=IT&ceid=IT:it",
+        "📰 Italia": "https://news.google.com/rss/search?q=Italia+cronaca+notizie+when:1d&hl=it&gl=IT&ceid=IT:it",
+        "📱 Tecnologia": "https://news.google.com/rss/search?q=Tecnologia+innovazione+hardware+when:1d&hl=it&gl=IT&ceid=IT:it",
+        "🤖 Intelligenza Artificiale": "https://news.google.com/rss/search?q=Intelligenza+Artificiale+OpenAI+Google+when:1d&hl=it&gl=IT&ceid=IT:it",
+        "🚗 Auto & Motori": "https://news.google.com/rss/search?q=Auto+novita+mercato+Ferrari+BMW+Audi+when:1d&hl=it&gl=IT&ceid=IT:it"
     }
     
     testo_notizie = ""
