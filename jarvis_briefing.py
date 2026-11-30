@@ -8,6 +8,8 @@ import requests
 import asyncio
 import edge_tts
 import numpy as np
+import time
+from datetime import datetime, timezone, timedelta
 from google import genai
 from google.genai import types
 
@@ -146,6 +148,14 @@ def gestisci_appunti_e_domande():
 
 # --- 4. NOTIZIE RSS ---
 def scarica_notizie():
+    storico_file = "storico_notizie.json"
+    if os.path.exists(storico_file):
+        with open(storico_file, "r", encoding="utf-8") as f:
+            gia_viste = set(json.load(f))
+    else:
+        gia_viste = set()
+
+    nuove_viste = list(gia_viste)
     argomenti = {
         "⚽ Napoli Calcio": "https://news.google.com/rss/search?q=SSC+Napoli+calcio+when:1d&hl=it&gl=IT&ceid=IT:it",
         "📰 Italia": "https://news.google.com/rss/search?q=Italia+cronaca+notizie+when:1d&hl=it&gl=IT&ceid=IT:it",
@@ -153,12 +163,15 @@ def scarica_notizie():
         "🤖 Intelligenza Artificiale": "https://news.google.com/rss/search?q=Intelligenza+Artificiale+OpenAI+Google+when:1d&hl=it&gl=IT&ceid=IT:it",
         "🚗 Auto & Motori": "https://news.google.com/rss/search?q=Auto+novita+mercato+Ferrari+BMW+Audi+when:1d&hl=it&gl=IT&ceid=IT:it"
     }
-    
+
     testo_notizie = ""
     headers_rss = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
     }
-    
+
+    # Soglia: accetta solo notizie delle ultime 24 ore
+    limite_tempo = datetime.now(timezone.utc) - timedelta(hours=24)
+
     for categoria, url in argomenti.items():
         try:
             resp = requests.get(url, headers=headers_rss, timeout=10)
@@ -166,25 +179,43 @@ def scarica_notizie():
         except Exception as e:
             print(f"Errore download {categoria}: {e}")
             continue
-            
+
+        # 1. Filtra per data reale (ultime 24 ore)
+        entries_recenti = []
+        for entry in feed.entries:
+            pub = getattr(entry, "published_parsed", None)
+            if pub:
+                data_pub = datetime.fromtimestamp(time.mktime(pub), tz=timezone.utc)
+                if data_pub >= limite_tempo:
+                    entries_recenti.append((data_pub, entry))
+
+        # 2. Ordina dalla più recente alla più vecchia
+        entries_recenti.sort(key=lambda x: x[0], reverse=True)
+
         testo_temp = f"\n=== CATEGORIA: {categoria} ===\n"
         notizie_trovate = 0
-        
-        for entry in feed.entries[:10]:
-            link = getattr(entry, 'link', '')
-            titolo = getattr(entry, 'title', '')
-            if not titolo or not link:
+
+        for data_pub, entry in entries_recenti:
+            link = getattr(entry, "link", "")
+            titolo = getattr(entry, "title", "")
+            if not titolo or not link or titolo in gia_viste:
                 continue
             if any(ban in titolo.lower() for ban in ["oroscopo", "lotto", "superenalotto", "meteo"]):
                 continue
 
-            testo_temp += f"- TITOLO: {titolo}\n  URL: {link}\n"
+            ora_str = data_pub.strftime("%d/%m %H:%M")
+            testo_temp += f"- [{ora_str}] TITOLO: {titolo}\n  URL: {link}\n"
+            nuove_viste.append(titolo)
             notizie_trovate += 1
             if notizie_trovate >= 3:
                 break
-                
+
         if notizie_trovate > 0:
             testo_notizie += testo_temp
+
+    with open(storico_file, "w", encoding="utf-8") as f:
+        json.dump(nuove_viste[-100:], f, ensure_ascii=False, indent=2)
+
     return testo_notizie
 
 
@@ -271,6 +302,7 @@ def send_notification(messaggio):
 # --- MAIN ---
 def main():
     print("1. Raccolta dati (Meteo, Gmail, Appunti, Notizie)...")
+    oggi_str = datetime.now().strftime("%A %d %B %Y, ore %H:%M")
     meteo = ottieni_meteo()
     email_info = controlla_gmail()
     extra_info = gestisci_appunti_e_domande()
@@ -281,8 +313,8 @@ def main():
         return
 
     prompt = f"""
-    Sei J.A.R.V.I.S., il maggiordomo digitale personale. Analizza tutti i dati raccolti:
-
+    Sei J.A.R.V.I.S., il maggiordomo digitale personale. Oggi è il {oggi_str}.
+    Analizza tutti i dati raccolti:
     === METEO LOCALE ===
     {meteo}
 
