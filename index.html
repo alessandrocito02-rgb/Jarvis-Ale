@@ -819,7 +819,7 @@
     }
 
     // ============================================================================
-    // AI BRAIN HELPER (GROQ / GEMINI)
+    // AI BRAIN HELPER (GEMINI 3.5 / 3.8 / 4 & GROQ)
     // ============================================================================
     async function askJarvisBrain(
       userQuestion,
@@ -840,10 +840,6 @@ Regole ferree:
 - Massimo 1 o 2 frasi brevi e dirette, pronte per essere lette ad alta voce.
 - Zero emoji, zero elenchi puntati, zero asterischi o markdown.
 - Non dire mai "Come intelligenza artificiale" o "Posso aiutarti in altro modo?" alla fine: chiudi in modo asciutto e operativo.
-Esempi di stile:
-- "Tutti i sistemi sono operativi, Signore. La temperatura esterna è di 14 gradi."
-- "Ho annotato l'impegno nel registro locale, Signore."
-- "Non rilevo anomalie critiche al momento, Signore."
 
 Dati aggiornati dal sistema (usali solo se pertinenti):
 - Briefing: ${shortBriefing}
@@ -888,9 +884,9 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
       const candidateModels =
         selectedModel === "hydrogen"
           ? ["gemini-4-hydrogen"]
-          : selectedModel === "flash35"
-          ? ["gemini-3.5-flash-lite"]
-          : ["gemini-3.5-flash-lite", "gemini-4-hydrogen"];
+          : selectedModel === "flash38"
+          ? ["gemini-3.8-flash"]
+          : ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen"];
 
       const payload = {
         systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -935,7 +931,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
     }
 
     // ============================================================================
-    // GEMINI TTS AUDIO GENERATOR (FUNZIONA ANCHE CON IPHONE IN SILENZIOSO)
+    // GEMINI 3.8 TTS AUDIO GENERATOR (SUONA ANCHE CON IPHONE IN SILENZIOSO)
     // ============================================================================
     function pcm16ToWavBlobUrl(base64Pcm, sampleRate = 24000) {
       const binary = atob(base64Pcm);
@@ -966,54 +962,67 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
       return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
     }
 
-    async function fetchGeminiTtsUrl(text, apiKey) {
+    async function fetchGeminiTtsUrl(text, apiKey, onDebugLog) {
       const cleanKey = (apiKey || "").trim();
       if (!cleanKey || !cleanKey.startsWith("AIza")) return null;
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 7500);
+      const ttsModels = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"];
 
-      try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(cleanKey)}`;
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: controller.signal,
-          body: JSON.stringify({
-            contents: [
-              {
-                role: "user",
-                parts: [
-                  {
-                    text: `Leggi in italiano con tono elegante, calmo e britannico da maggiordomo tecnologico: ${text}`,
+      for (const modelName of ttsModels) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify({
+              contents: [
+                {
+                  role: "user",
+                  parts: [
+                    {
+                      text: `Leggi in italiano con tono elegante, calmo e britannico da maggiordomo tecnologico: ${text}`,
+                    },
+                  ],
+                },
+              ],
+              generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: {
+                  voiceConfig: {
+                    prebuiltVoiceConfig: { voiceName: "Charon" },
                   },
-                ],
-              },
-            ],
-            generationConfig: {
-              responseModalities: ["AUDIO"],
-              speechConfig: {
-                voiceConfig: {
-                  prebuiltVoiceConfig: { voiceName: "Charon" },
                 },
               },
-            },
-          }),
-        });
+            }),
+          });
 
-        if (!res.ok) return null;
-        const data = await res.json();
-        const inlineData = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-        if (!inlineData?.data) return null;
+          const data = await res.json();
+          if (!res.ok) {
+            if (onDebugLog) onDebugLog(`TTS ${modelName}: ${data.error?.message || res.status}`, true);
+            continue;
+          }
 
-        const rateMatch = (inlineData.mimeType || "").match(/rate=(\d+)/);
-        const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-        return pcm16ToWavBlobUrl(inlineData.data, sampleRate);
-      } catch {
-        return null;
-      } finally {
-        clearTimeout(timer);
+          const inlineData = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+          if (!inlineData?.data) {
+            if (onDebugLog) onDebugLog(`TTS ${modelName}: risposta senza audio.`, true);
+            continue;
+          }
+
+          const rateMatch = (inlineData.mimeType || "").match(/rate=(\d+)/);
+          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+          return pcm16ToWavBlobUrl(inlineData.data, sampleRate);
+        } catch (err) {
+          if (onDebugLog) onDebugLog(`TTS ${modelName} fail: ${err.message}`, true);
+        } finally {
+          clearTimeout(timer);
+        }
       }
+
+      return null;
     }
 
     // ============================================================================
@@ -1069,27 +1078,41 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
       const [rightTab, setRightTab] = useState("MAIL");
       const [waveBars, setWaveBars] = useState(() => Array.from({ length: 36 }, () => 0.08));
       const [eventLog, setEventLog] = useState([
-        { time: "SYS.INIT", text: "Core 3D WebGL e audio neurale online.", isAlert: false },
+        { time: "SYS.INIT", text: "Core 3D WebGL e Gemini 3.8 TTS online.", isAlert: false },
       ]);
 
       const runIdRef = useRef(0);
       const typewriterRef = useRef(null);
-      const audioPlayerRef = useRef(new Audio());
+      const audioPlayerRef = useRef(null);
       const recognitionRef = useRef(null);
       const wantListeningRef = useRef(false);
       const processCommandRef = useRef(null);
 
-      // Sblocca <audio> su iOS/Safari al tocco utente (suona anche in modalità Silenzioso)
+      // Sblocca <audio> reale nel DOM su iOS/Safari al primo tocco (bypass Silenzioso)
       const unlockIosMediaAudio = useCallback(() => {
         if (muted || !audioPlayerRef.current) return;
         try {
           const player = audioPlayerRef.current;
-          player.setAttribute("playsinline", "true");
+          if (!player.paused && player.currentTime > 0 && !player.ended) return;
           player.src =
             "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
           player.play().catch(() => {});
         } catch {}
       }, [muted]);
+
+      useEffect(() => {
+        const unlockOnce = () => {
+          unlockIosMediaAudio();
+          window.removeEventListener("touchstart", unlockOnce);
+          window.removeEventListener("click", unlockOnce);
+        };
+        window.addEventListener("touchstart", unlockOnce, { passive: true });
+        window.addEventListener("click", unlockOnce, { passive: true });
+        return () => {
+          window.removeEventListener("touchstart", unlockOnce);
+          window.removeEventListener("click", unlockOnce);
+        };
+      }, [unlockIosMediaAudio]);
 
       // Mic visibility cleanup
       useEffect(() => {
@@ -1209,7 +1232,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
         return () => {
           wantListeningRef.current = false;
           window.speechSynthesis?.cancel();
-          audioPlayerRef.current.pause();
+          audioPlayerRef.current?.pause();
           recognitionRef.current?.stop();
         };
       }, []);
@@ -1219,7 +1242,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
         setEventLog((prev) => [{ time: now, text, isAlert }, ...prev.slice(0, 29)]);
       }, []);
 
-      // Voce primaria tramite Gemini Native TTS su <audio> (bypass silenzioso iPhone) + fallback browser
+      // Voce primaria: Gemini 3.8 TTS su <audio playsInline> (suona anche con iPhone in Silenzioso)
       const speakItalian = useCallback(
         async (text) => {
           if (muted) {
@@ -1227,8 +1250,8 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
             return;
           }
 
-          if (apiKey && apiKey.trim().startsWith("AIza")) {
-            const wavUrl = await fetchGeminiTtsUrl(text, apiKey);
+          if (apiKey && apiKey.trim().startsWith("AIza") && audioPlayerRef.current) {
+            const wavUrl = await fetchGeminiTtsUrl(text, apiKey, pushLog);
             if (wavUrl) {
               const played = await new Promise((resolve) => {
                 const player = audioPlayerRef.current;
@@ -1256,7 +1279,8 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                   resolve(false);
                 };
 
-                player.play().catch(() => {
+                player.play().catch((err) => {
+                  pushLog(`Audio play bloccato: ${err.message}`, true);
                   cleanup();
                   resolve(false);
                 });
@@ -1266,6 +1290,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
             }
           }
 
+          // Fallback browser
           await new Promise((resolve) => {
             const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
             const estDuration = Math.min(7500, 1200 + text.length * 42);
@@ -1321,7 +1346,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
             }
           });
         },
-        [apiKey, muted]
+        [apiKey, muted, pushLog]
       );
 
       const playAudioOrSpeak = useCallback(
@@ -1331,7 +1356,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
               setTimeout(resolve, 1500);
               return;
             }
-            if (!fileAudio) {
+            if (!fileAudio || !audioPlayerRef.current) {
               speakItalian(testo).then(resolve);
               return;
             }
@@ -1371,7 +1396,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
       const triggerSingleResponse = useCallback(
         async (speechText, logText, isAlert = false, boost = 0.5, cat = "ATTIVO") => {
           const id = ++runIdRef.current;
-          audioPlayerRef.current.pause();
+          audioPlayerRef.current?.pause();
 
           voice.active = true;
           voice.speaking = true;
@@ -1408,7 +1433,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
         const id = ++runIdRef.current;
         if (active && speaking) {
           window.speechSynthesis?.cancel();
-          audioPlayerRef.current.pause();
+          audioPlayerRef.current?.pause();
           voice.active = false;
           voice.speaking = false;
           setActive(false);
@@ -1421,7 +1446,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
         voice.active = true;
         setActive(true);
         window.speechSynthesis?.cancel();
-        audioPlayerRef.current.pause();
+        audioPlayerRef.current?.pause();
 
         let items = briefingList;
         try {
@@ -1640,7 +1665,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
 
           setShowKeyModal(true);
           triggerSingleResponse(
-            "Per rispondere a domande libere inserisci prima la tua chiave gratuita Groq o Gemini cliccando su API KEY in alto.",
+            "Per rispondere a domande libere inserisci prima la tua chiave gratuita Gemini o Groq cliccando su API KEY in alto.",
             "Chiave API mancante.",
             true,
             0.4,
@@ -1763,7 +1788,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
         sfx.protocol(false);
         unlockIosMediaAudio();
         triggerSingleResponse(
-          k ? "Chiave API salvata. Cervello AI attivo." : "Chiave API rimossa.",
+          k ? "Chiave API salvata. Gemini 3.8 e voce neurale attivi." : "Chiave API rimossa.",
           k ? "Chiave AI configurata." : "Chiave AI rimossa.",
           false,
           0.5,
@@ -1778,7 +1803,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
           voice.muted = next;
           if (next) {
             window.speechSynthesis?.cancel();
-            audioPlayerRef.current.pause();
+            audioPlayerRef.current?.pause();
           }
           return next;
         });
@@ -1820,7 +1845,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                   Cervello AI
                 </span>
                 <span className={apiKey ? "text-emerald-300" : "text-amber-300"}>
-                  {apiKey ? (apiKey.startsWith("gsk_") ? "Groq LLM" : "Gemini + TTS") : "mancante"}
+                  {apiKey ? (apiKey.startsWith("gsk_") ? "Groq LLM" : "Gemini 3.8 + TTS") : "mancante"}
                 </span>
               </div>
 
@@ -2060,6 +2085,9 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
 
       return (
         <div className="hud-root relative h-[100dvh] w-full max-w-full overflow-hidden select-none text-[#e2f8ff] flex flex-col">
+          {/* Elemento audio reale nel DOM con playsInline per sblocco iOS in Silenzioso */}
+          <audio ref={audioPlayerRef} playsInline preload="auto" className="hidden" />
+
           <style>{`
             @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap');
 
@@ -2125,7 +2153,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                   </button>
                 </div>
                 <p className="text-[11px] text-cyan-200/80 leading-relaxed">
-                  Incolla la tua chiave gratuita di <strong>Google Gemini</strong> (<code>AIza...</code>) oppure <strong>Groq</strong> (<code>gsk_...</code>). Con Gemini viene attivata anche la voce neurale che funziona con l'iPhone in Silenzioso.
+                  Incolla la tua chiave gratuita di <strong>Google Gemini</strong> (<code>AIza...</code>) oppure <strong>Groq</strong> (<code>gsk_...</code>). Con Gemini 3.8 viene attivata anche la voce neurale che funziona con l'iPhone in Silenzioso.
                 </p>
                 <input
                   type="password"
