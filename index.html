@@ -179,6 +179,66 @@
     }
 
     // ============================================================================
+    // DISCOVERY AUTOMATICA MODELLI GEMINI 3.5 & 3.8 SULLA CHIAVE API
+    // ============================================================================
+    let cachedGemini3Models = null;
+
+    async function getAvailableGemini3Models(apiKey) {
+      if (cachedGemini3Models && cachedGemini3Models.length > 0) {
+        return cachedGemini3Models;
+      }
+
+      const fallbackModels = [
+        "gemini-3.8-flash",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-pro",
+        "gemini-3.5-pro",
+      ];
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
+        );
+        if (!res.ok) return fallbackModels;
+
+        const data = await res.json();
+        const models = (data.models || [])
+          .filter(
+            (m) =>
+              Array.isArray(m.supportedGenerationMethods) &&
+              m.supportedGenerationMethods.includes("generateContent")
+          )
+          .map((m) => m.name.replace(/^models\//, ""))
+          .filter(
+            (id) =>
+              (id.includes("3.5") || id.includes("3.8")) &&
+              !id.includes("embedding") &&
+              !id.includes("imagen") &&
+              !id.includes("veo")
+          );
+
+        if (models.length > 0) {
+          models.sort((a, b) => {
+            const score = (id) => {
+              let s = 0;
+              if (id.includes("flash")) s += 20;
+              if (id.includes("3.8")) s += 10;
+              if (id.includes("3.5")) s += 8;
+              if (id.includes("tts")) s -= 15;
+              return s;
+            };
+            return score(b) - score(a);
+          });
+          cachedGemini3Models = models;
+          return models;
+        }
+      } catch {}
+
+      return fallbackModels;
+    }
+
+    // ============================================================================
     // SHARED VOICE & NEURAL REACTIVITY STORE
     // ============================================================================
     const voice = {
@@ -835,15 +895,14 @@
     }
 
     // ============================================================================
-    // AI BRAIN HELPER (SOLO GEMINI 3.5 / 3.8 / 4 HYDROGEN & GROQ)
+    // AI BRAIN HELPER (SOLO GEMINI 3.5 & 3.8 + GROQ)
     // ============================================================================
     async function askJarvisBrain(
       userQuestion,
       apiKey,
       briefingContext,
       notesContext,
-      emailsContext,
-      selectedModel = "auto"
+      emailsContext
     ) {
       const shortBriefing = (briefingContext || "").slice(0, 600);
       const shortNotes = (notesContext || "").slice(0, 300);
@@ -865,7 +924,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
       const cleanKey = (apiKey || "").trim();
       if (!cleanKey) throw new Error("Chiave API mancante.");
 
-      const fetchWithTimeout = async (url, options, ms = 8000) => {
+      const fetchWithTimeout = async (url, options, ms = 15000) => {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), ms);
         try {
@@ -889,7 +948,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
               { role: "user", content: userQuestion },
             ],
             temperature: 0.6,
-            max_tokens: 180,
+            max_tokens: 220,
           }),
         });
         const data = await res.json();
@@ -897,17 +956,15 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
         return data.choices[0].message.content.trim();
       }
 
-      const candidateModels =
-        selectedModel === "hydrogen"
-          ? ["gemini-4-hydrogen"]
-          : selectedModel === "flash38"
-          ? ["gemini-3.8-flash"]
-          : ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-4-hydrogen"];
+      const candidateModels = await getAvailableGemini3Models(cleanKey);
 
       const payload = {
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: "user", parts: [{ text: userQuestion }] }],
-        generationConfig: { temperature: 0.6, maxOutputTokens: 180 },
+        generationConfig: {
+          temperature: 0.6,
+          maxOutputTokens: 1024,
+        },
       };
 
       let lastError = "Errore Gemini API";
@@ -921,7 +978,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
-          }, 8000);
+          }, 15000);
 
           const data = await res.json();
 
@@ -938,7 +995,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
         } catch (err) {
           lastError =
             err.name === "AbortError"
-              ? `Timeout su ${modelId} (oltre 8s).`
+              ? `Timeout su ${modelId} (oltre 15s).`
               : err.message || `Errore di rete su ${modelId}.`;
         }
       }
@@ -947,23 +1004,24 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
     }
 
     // ============================================================================
-    // GEMINI TTS VIA WEB AUDIO API (SOLO 3.5 / 3.8 / 4 HYDROGEN · FUNZIONA IN SILENZIOSO)
+    // GEMINI TTS VIA WEB AUDIO API (SOLO GEMINI 3.5 & 3.8 · FUNZIONA IN SILENZIOSO)
     // ============================================================================
     async function fetchGeminiPcmBuffer(text, apiKey, onDebugLog) {
       const cleanKey = (apiKey || "").trim();
       if (!cleanKey || !cleanKey.startsWith("AIza")) return null;
 
-      const ttsModels = [
-        "gemini-3.5-flash-tts",
-        "gemini-3.8-flash-tts",
-        "gemini-3.5-flash",
-        "gemini-3.8-flash",
-        "gemini-4-hydrogen",
-      ];
+      const discovered = await getAvailableGemini3Models(cleanKey);
+      const ttsModels = Array.from(
+        new Set([
+          "gemini-3.8-flash-tts",
+          "gemini-3.5-flash-tts",
+          ...discovered.slice(0, 2),
+        ])
+      );
 
       for (const modelName of ttsModels) {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 7000);
+        const timer = setTimeout(() => controller.abort(), 9000);
 
         try {
           const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(cleanKey)}`;
@@ -1038,7 +1096,6 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
     // MAIN UNIFIED APPLICATION
     // ============================================================================
     function App() {
-      const [aiModel, setAiModel] = useState(() => localStorage.getItem("jarvis_ai_model") || "auto");
       const [active, setActive] = useState(false);
       const [speaking, setSpeaking] = useState(false);
       const [listening, setListening] = useState(false);
@@ -1087,7 +1144,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
       const [rightTab, setRightTab] = useState("MAIL");
       const [waveBars, setWaveBars] = useState(() => Array.from({ length: 36 }, () => 0.08));
       const [eventLog, setEventLog] = useState([
-        { time: "SYS.INIT", text: "Core 3D WebGL e Gemini 3.5/3.8/4 Hydrogen online.", isAlert: false },
+        { time: "SYS.INIT", text: "Core 3D WebGL e Gemini 3.5/3.8 online.", isAlert: false },
       ]);
 
       const runIdRef = useRef(0);
@@ -1266,7 +1323,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
         setEventLog((prev) => [{ time: now, text, isAlert }, ...prev.slice(0, 29)]);
       }, []);
 
-      // Voce primaria: Gemini 3.5/3.8/4 Hydrogen via Web Audio API (funziona anche in Silenzioso)
+      // Voce primaria: Gemini 3.5 / 3.8 via Web Audio API (funziona anche in Silenzioso)
       const speakItalian = useCallback(
         async (text) => {
           if (muted) {
@@ -1669,7 +1726,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
               const notesText = notesList.join("; ");
               const emailsText = emailsList.map((e) => `${e.mittente}: ${e.oggetto}`).join("; ");
 
-              const aiAnswer = await askJarvisBrain(q, apiKey, briefingText, notesText, emailsText, aiModel);
+              const aiAnswer = await askJarvisBrain(q, apiKey, briefingText, notesText, emailsText);
 
               setThinking(false);
               voice.thinking = false;
@@ -1699,7 +1756,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
             "CONFIG"
           );
         },
-        [aiModel, apiKey, briefingList, emailsList, notesList, pushLog, saveNewNote, triggerSingleResponse, unlockIosMediaAudio, weather]
+        [apiKey, briefingList, emailsList, notesList, pushLog, saveNewNote, triggerSingleResponse, unlockIosMediaAudio, weather]
       );
 
       useEffect(() => {
@@ -1809,13 +1866,14 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
       const saveApiKey = (e) => {
         e.preventDefault();
         const k = tempKeyInput.trim();
+        cachedGemini3Models = null;
         setApiKey(k);
         localStorage.setItem("jarvis_ai_key", k);
         setShowKeyModal(false);
         sfx.protocol(false);
         unlockIosMediaAudio();
         triggerSingleResponse(
-          k ? "Chiave API salvata. Gemini 3.5, 3.8 e 4 Hydrogen attivi." : "Chiave API rimossa.",
+          k ? "Chiave API salvata. Modelli Gemini 3.5 e 3.8 sincronizzati." : "Chiave API rimossa.",
           k ? "Chiave AI configurata." : "Chiave AI rimossa.",
           false,
           0.5,
@@ -1869,7 +1927,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                   Cervello AI
                 </span>
                 <span className={apiKey ? "text-emerald-300" : "text-amber-300"}>
-                  {apiKey ? (apiKey.startsWith("gsk_") ? "Groq LLM" : "Gemini 3.5/3.8/4H") : "mancante"}
+                  {apiKey ? (apiKey.startsWith("gsk_") ? "Groq LLM" : "Gemini 3.5 / 3.8") : "mancante"}
                 </span>
               </div>
 
@@ -2176,7 +2234,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                   </button>
                 </div>
                 <p className="text-[11px] text-cyan-200/80 leading-relaxed">
-                  Incolla la tua chiave di <strong>Google Gemini</strong> (<code>AIza...</code>) oppure <strong>Groq</strong> (<code>gsk_...</code>). Usa i motori Gemini 3.5, 3.8 e 4 Hydrogen con audio WebAudio compatibile anche con iPhone in Silenzioso.
+                  Incolla la tua chiave di <strong>Google Gemini</strong> (<code>AIza...</code>) oppure <strong>Groq</strong> (<code>gsk_...</code>). Rileva automaticamente i modelli Gemini 3.5 e 3.8 attivi sulla chiave con audio WebAudio compatibile anche con iPhone in Silenzioso.
                 </p>
                 <input
                   type="password"
