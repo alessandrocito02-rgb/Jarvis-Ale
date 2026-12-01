@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>J.A.R.V.I.S. — Unified Neural HUD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />  <title>J.A.R.V.I.S. — Unified Neural HUD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script type="importmap">
@@ -1862,7 +1861,7 @@
       );
 
       return (
-        <div className="hud-root relative h-[100dvh] w-screen overflow-hidden select-none text-[#e2f8ff] flex flex-col">
+        <div className="hud-root relative h-[100dvh] w-full max-w-full overflow-hidden select-none text-[#e2f8ff] flex flex-col">
           <style>{`
             @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap');
 
@@ -1957,7 +1956,7 @@
           )}
 
           {/* TOP HEADER SOTTILE */}
-          <header className="relative z-30 flex items-center justify-between gap-2 px-2.5 sm:px-4 py-1.5 border-b border-cyan-500/20 bg-[#05090f]/75 backdrop-blur-md shrink-0">
+         <header className="relative z-30 flex items-center justify-between gap-2 px-2.5 sm:px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-1.5 border-b border-cyan-500/20 bg-[#05090f]/75 backdrop-blur-md shrink-0">
             <div className="flex items-center gap-2 min-w-0">
               <div
                 className={`h-2 w-2 rounded-full shrink-0 animate-pulse ${
@@ -2143,7 +2142,7 @@
           </div>
 
           {/* MOBILE BOTTOM DOCK */}
-          <nav className="lg:hidden relative z-30 grid grid-cols-3 gap-1 px-2 py-1.5 border-t border-cyan-500/30 bg-[#05090f]/95 backdrop-blur-md shrink-0">
+          <nav className="lg:hidden relative z-30 grid grid-cols-3 gap-1 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t border-cyan-500/30 bg-[#05090f]/95 backdrop-blur-md shrink-0">
             {[
               { id: "CORE", label: "CORE 3D", icon: Sparkles },
               { id: "INFO", label: "METEO & SYS", icon: Activity },
