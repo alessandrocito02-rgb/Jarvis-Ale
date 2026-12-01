@@ -829,28 +829,40 @@
       const shortBriefing = (briefingContext || "").slice(0, 600);
       const shortNotes = (notesContext || "").slice(0, 300);
       const shortEmails = (emailsContext || "").slice(0, 300);
-    
+
       const systemPrompt = `Sei J.A.R.V.I.S., l'intelligenza artificiale personale di bordo in stile Iron Man.
-    Parla in italiano con tono elegante, calmo, efficiente e leggermente britannico.
-    Regole ferree:
-    - Rivolgiti sempre all'utente chiamandolo "Signore".
-    - Massimo 1 o 2 frasi brevi e dirette, pronte per essere lette ad alta voce.
-    - Zero emoji, zero elenchi puntati, zero asterischi o markdown.
-    - Non dire mai "Come intelligenza artificiale" o "Posso aiutarti in altro modo?" alla fine: chiudi in modo asciutto e operativo.
-    Esempi di stile:
-    - "Tutti i sistemi sono operativi, Signore. La temperatura esterna è di 14 gradi."
-    - "Ho annotato l'impegno nel registro locale, Signore."
-    - "Non rilevo anomalie critiche al momento, Signore."
-    
-    Dati aggiornati dal sistema (usali solo se pertinenti):
-    - Briefing: ${shortBriefing}
-    - Mail: ${shortEmails || "Nessuna"}
-    - Note: ${shortNotes || "Nessuna"}`;
-    
-      const cleanKey = apiKey.trim();
-    
+Parla in italiano con tono elegante, calmo, efficiente e leggermente britannico.
+Regole ferree:
+- Rivolgiti sempre all'utente chiamandolo "Signore".
+- Massimo 1 o 2 frasi brevi e dirette, pronte per essere lette ad alta voce.
+- Zero emoji, zero elenchi puntati, zero asterischi o markdown.
+- Non dire mai "Come intelligenza artificiale" o "Posso aiutarti in altro modo?" alla fine: chiudi in modo asciutto e operativo.
+Esempi di stile:
+- "Tutti i sistemi sono operativi, Signore. La temperatura esterna è di 14 gradi."
+- "Ho annotato l'impegno nel registro locale, Signore."
+- "Non rilevo anomalie critiche al momento, Signore."
+
+Dati aggiornati dal sistema (usali solo se pertinenti):
+- Briefing: ${shortBriefing}
+- Mail: ${shortEmails || "Nessuna"}
+- Note: ${shortNotes || "Nessuna"}`;
+
+      const cleanKey = (apiKey || "").trim();
+      if (!cleanKey) throw new Error("Chiave API mancante.");
+
+      // Timeout reale di 8 secondi per non restare mai bloccati su "Elaborazione in corso"
+      const fetchWithTimeout = async (url, options, ms = 8000) => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), ms);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      };
+
       if (cleanKey.startsWith("gsk_")) {
-        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        const res = await fetchWithTimeout("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
           headers: {
             "Authorization": `Bearer ${cleanKey}`,
@@ -870,52 +882,54 @@
         if (!res.ok) throw new Error(data.error?.message || "Errore Groq API");
         return data.choices[0].message.content.trim();
       }
-    
+
+      // Ordine modelli: prima il più rapido (flash-lite), poi l'altro
       const candidateModels =
         selectedModel === "hydrogen"
           ? ["gemini-4-hydrogen"]
           : selectedModel === "flash35"
           ? ["gemini-3.5-flash-lite"]
-          : ["gemini-4-hydrogen", "gemini-3.5-flash-lite"];
-    
+          : ["gemini-3.5-flash-lite", "gemini-4-hydrogen"];
+
       const payload = {
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: "user", parts: [{ text: userQuestion }] }],
         generationConfig: { temperature: 0.6, maxOutputTokens: 180 },
       };
-    
+
       let lastError = "Errore Gemini API";
-    
+
       for (let i = 0; i < candidateModels.length; i++) {
         const modelId = candidateModels[i];
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${encodeURIComponent(cleanKey)}`;
-    
-        for (let attempt = 0; attempt < 2; attempt++) {
-          const res = await fetch(endpoint, {
+
+        try {
+          const res = await fetchWithTimeout(endpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
-          });
+          }, 8000);
+
           const data = await res.json();
-    
+
           if (res.ok) {
             const answer = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
             if (answer) return answer;
+            lastError = `Risposta vuota da ${modelId}.`;
+          } else {
+            lastError =
+              res.status === 429
+                ? `Limite richieste raggiunto su ${modelId} (429).`
+                : data.error?.message || `Errore ${modelId} (${res.status})`;
           }
-    
+        } catch (err) {
           lastError =
-            res.status === 429
-              ? "Limite richieste raggiunto (429)."
-              : data.error?.message || `Errore ${modelId}`;
-    
-          if (res.status === 429 && attempt === 0) {
-            await new Promise((r) => setTimeout(r, 2500));
-            continue;
-          }
-          break;
+            err.name === "AbortError"
+              ? `Timeout su ${modelId} (oltre 8s).`
+              : err.message || `Errore di rete su ${modelId}.`;
         }
       }
-    
+
       throw new Error(lastError);
     }
 
@@ -1414,8 +1428,39 @@
             return;
           }
 
+          if (low.includes("meteo") || low.includes("tempo fa")) {
+            triggerSingleResponse(
+              `A Osimo ci sono attualmente ${weather.temp} gradi, ${weather.desc.toLowerCase()}, con massima di ${weather.max} gradi e probabilità di pioggia al ${weather.rain} percento.`,
+              "Meteo locale letto.",
+              false,
+              0.4,
+              "METEO"
+            );
+            return;
+          }
+
+          if (low.includes("che ore sono") || low.includes("che ora è") || low === "ora") {
+            const ora = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+            triggerSingleResponse(
+              `Sono le ${ora}, Signore.`,
+              `Ora attuale: ${ora}`,
+              false,
+              0.4,
+              "ORARIO"
+            );
+            return;
+          }
+
           if (apiKey) {
             try {
+              // Sblocca l'audio su iPhone prima dell'attesa di rete
+              if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+                const unlock = new SpeechSynthesisUtterance("");
+                unlock.volume = 0;
+                window.speechSynthesis.speak(unlock);
+              }
+
               setThinking(true);
               voice.thinking = true;
               setActiveCategory("ELABORAZIONE AI");
@@ -1449,17 +1494,6 @@
             }
           }
 
-          if (low.includes("meteo")) {
-            triggerSingleResponse(
-              `A Osimo ci sono attualmente ${weather.temp} gradi, ${weather.desc.toLowerCase()}, con massima di ${weather.max} gradi e probabilità di pioggia al ${weather.rain} percento.`,
-              "Meteo locale letto.",
-              false,
-              0.4,
-              "METEO"
-            );
-            return;
-          }
-
           setShowKeyModal(true);
           triggerSingleResponse(
             "Per rispondere a domande libere inserisci prima la tua chiave gratuita Groq o Gemini cliccando su API KEY in alto.",
@@ -1469,7 +1503,7 @@
             "CONFIG"
           );
         },
-        [apiKey, briefingList, emailsList, notesList, pushLog, saveNewNote, triggerSingleResponse, weather]
+        [aiModel, apiKey, briefingList, emailsList, notesList, pushLog, saveNewNote, triggerSingleResponse, weather]
       );
 
       useEffect(() => {
