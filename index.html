@@ -5,7 +5,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />  <title>J.A.R.V.I.S. — Unified Neural HUD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>J.A.R.V.I.S. — Unified Neural HUD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script type="importmap">
@@ -818,7 +819,7 @@
     }
 
     // ============================================================================
-    // AI BRAIN HELPER (GROQ / GEMINI 4 HYDROGEN)
+    // AI BRAIN HELPER (GROQ / GEMINI)
     // ============================================================================
     async function askJarvisBrain(
       userQuestion,
@@ -852,7 +853,6 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
       const cleanKey = (apiKey || "").trim();
       if (!cleanKey) throw new Error("Chiave API mancante.");
 
-      // Timeout reale di 8 secondi per non restare mai bloccati su "Elaborazione in corso"
       const fetchWithTimeout = async (url, options, ms = 8000) => {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), ms);
@@ -885,7 +885,6 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
         return data.choices[0].message.content.trim();
       }
 
-      // Ordine modelli: prima il più rapido (flash-lite), poi l'altro
       const candidateModels =
         selectedModel === "hydrogen"
           ? ["gemini-4-hydrogen"]
@@ -998,7 +997,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
       const wantListeningRef = useRef(false);
       const processCommandRef = useRef(null);
 
-      //Mic
+      // Mic visibility cleanup
       useEffect(() => {
         const onVisibilityChange = () => {
           if (document.hidden && wantListeningRef.current) {
@@ -1014,7 +1013,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
         document.addEventListener("visibilitychange", onVisibilityChange);
         return () => document.removeEventListener("visibilitychange", onVisibilityChange);
       }, []);
-      
+
       // Meteo Reale (Osimo)
       useEffect(() => {
         fetch(
@@ -1151,14 +1150,22 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
             }
 
             try {
-              synth.cancel();
+              if (synth.speaking || synth.pending) {
+                synth.cancel();
+              }
+              if (synth.paused) {
+                synth.resume();
+              }
+
               const u = new SpeechSynthesisUtterance(text);
               u.lang = "it-IT";
-              u.rate = 0.98;   // leggermente più posata
-              u.pitch = 0.92;  // leggermente più grave e autorevole
+              u.volume = 1;
+              u.rate = 0.98;
+              u.pitch = 0.92;
+
               const voices = synth.getVoices();
               const itVoice =
-                voices.find((v) => v.lang.startsWith("it") && (v.name.includes("Giuseppe") || v.name.includes("Natural") || v.name.includes("Google"))) ||
+                voices.find((v) => v.lang.startsWith("it") && (v.name.includes("Luca") || v.name.includes("Giuseppe") || v.name.includes("Natural") || v.name.includes("Google"))) ||
                 voices.find((v) => v.lang.startsWith("it"));
               if (itVoice) u.voice = itVoice;
 
@@ -1224,7 +1231,6 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
       const triggerSingleResponse = useCallback(
         async (speechText, logText, isAlert = false, boost = 0.5, cat = "ATTIVO") => {
           const id = ++runIdRef.current;
-          window.speechSynthesis?.cancel();
           audioPlayerRef.current.pause();
 
           voice.active = true;
@@ -1455,11 +1461,12 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
 
           if (apiKey) {
             try {
-              // Sblocca l'audio su iPhone prima dell'attesa di rete
-              if ("speechSynthesis" in window) {
-                window.speechSynthesis.cancel();
-                const unlock = new SpeechSynthesisUtterance("");
-                unlock.volume = 0;
+              // Sblocca realmente il canale vocale su iOS prima dell'attesa di rete
+              if ("speechSynthesis" in window && !muted) {
+                const unlock = new SpeechSynthesisUtterance(".");
+                unlock.lang = "it-IT";
+                unlock.volume = 0.01;
+                unlock.rate = 2;
                 window.speechSynthesis.speak(unlock);
               }
 
@@ -1505,7 +1512,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
             "CONFIG"
           );
         },
-        [aiModel, apiKey, briefingList, emailsList, notesList, pushLog, saveNewNote, triggerSingleResponse, weather]
+        [aiModel, apiKey, briefingList, emailsList, muted, notesList, pushLog, saveNewNote, triggerSingleResponse, weather]
       );
 
       useEffect(() => {
@@ -1674,7 +1681,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                   Cervello AI
                 </span>
                 <span className={apiKey ? "text-emerald-300" : "text-amber-300"}>
-                  {apiKey ? (apiKey.startsWith("gsk_") ? "Groq LLM" : "Gemini 4") : "mancante"}
+                  {apiKey ? (apiKey.startsWith("gsk_") ? "Groq LLM" : "Gemini") : "mancante"}
                 </span>
               </div>
 
@@ -1958,7 +1965,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
               <form
                 onSubmit={saveApiKey}
-                className="hud-panel w-full max-w-md space-y-3 border border-[#00f3ff] bg-[#061622] p-5"
+                className="w-full max-w-md space-y-3 rounded-3xl border border-[#00f3ff]/60 bg-[#061622]/95 p-5 shadow-[0_8px_32px_rgba(0,243,255,0.2)]"
               >
                 <div className="flex items-center justify-between border-b border-cyan-500/30 pb-2">
                   <span className="font-display-jarvis text-sm font-bold text-[#00f3ff] flex items-center gap-2">
@@ -1980,19 +1987,19 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                   value={tempKeyInput}
                   onChange={(e) => setTempKeyInput(e.target.value)}
                   placeholder="gsk_... oppure AIza..."
-                  className="w-full bg-[#03070c] border border-cyan-500/50 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#00f3ff]"
+                  className="w-full rounded-full bg-[#03070c] border border-cyan-500/50 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#00f3ff]"
                 />
                 <div className="flex justify-end gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setShowKeyModal(false)}
-                    className="px-3 py-1.5 border border-cyan-700 text-xs text-cyan-400 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-full border border-cyan-700 text-xs text-cyan-400 cursor-pointer"
                   >
                     Annulla
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 bg-[#00f3ff] text-black font-bold text-xs cursor-pointer"
+                    className="px-4 py-1.5 rounded-full bg-[#00f3ff] text-black font-bold text-xs cursor-pointer"
                   >
                     Salva
                   </button>
@@ -2001,13 +2008,12 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
             </div>
           )}
 
-          {/* TOP HEADER SOTTILE */}
-         <header
+          {/* TOP HEADER A PILLOLA */}
+          <header
             style={{ paddingTop: "calc(env(safe-area-inset-top, 44px) + 10px)" }}
             className="relative z-30 px-3 pb-1.5 shrink-0 pointer-events-none"
           >
             <div className="pointer-events-auto mx-auto max-w-4xl flex items-center justify-between gap-2 px-3.5 py-2 rounded-full border border-cyan-500/30 bg-[#07101d]/85 backdrop-blur-md shadow-[0_4px_24px_rgba(0,243,255,0.12)]">
-              {/* Sinistra: LED + Titolo */}
               <div className="flex items-center gap-2 min-w-0">
                 <div
                   className={`h-2 w-2 rounded-full shrink-0 animate-pulse ${
@@ -2021,7 +2027,6 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                 </span>
               </div>
 
-              {/* Centro (solo desktop/iPad): Orologio e Categoria */}
               <div className="hidden md:flex items-center gap-3 text-[10px] text-cyan-300/80">
                 <span>
                   <ItalianClock />
@@ -2031,7 +2036,6 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                 </span>
               </div>
 
-              {/* Destra: Pulsanti AI, Campanella e Audio */}
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   onClick={() => {
@@ -2080,7 +2084,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
               {renderLeftPanels()}
             </aside>
 
-            {/* CENTRO: SFERA 3D + CONSOLE MINIMAL COMPATTA */}
+            {/* CENTRO: SFERA 3D + CONSOLE ARROTONDATA */}
             <section className="relative flex flex-col justify-end min-h-0 h-full overflow-hidden">
               {mobileTab !== "CORE" && (
                 <div className="lg:hidden pointer-events-auto flex-1 overflow-y-auto space-y-2 pb-2">
@@ -2094,7 +2098,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                   mobileTab !== "CORE" ? "hidden lg:flex" : "flex"
                 }`}
               >
-                <div className="hud-panel w-full !py-2 !px-3 text-center">
+                <div className="w-full rounded-3xl border border-cyan-500/30 bg-[#07101d]/85 backdrop-blur-md shadow-[0_4px_24px_rgba(0,243,255,0.12)] py-2.5 px-3.5 text-center">
                   <div className="min-h-[1.6rem] flex items-center justify-center px-1">
                     <p className="font-display-jarvis text-[11px] sm:text-xs font-medium leading-snug text-white text-glow">
                       {typedSubtitle}
@@ -2102,13 +2106,13 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                     </p>
                   </div>
 
-                  <div className="my-1 flex h-3 items-center justify-center gap-[2px] px-4">
+                  <div className="my-1.5 flex h-3 items-center justify-center gap-[2px] px-4">
                     {waveBars.map((w, i) => {
                       const isAmber = overrideActive || listening || thinking || w > 0.78;
                       return (
                         <div
                           key={i}
-                          className={`w-[3px] transition-all duration-75 ${
+                          className={`w-[3px] rounded-full transition-all duration-75 ${
                             isAmber
                               ? "bg-[#ffb347] shadow-[0_0_4px_#ff8c00]"
                               : "bg-[#00f3ff] shadow-[0_0_4px_#00f3ff]"
@@ -2119,12 +2123,12 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                     })}
                   </div>
 
-                  <form onSubmit={handleCommandSubmit} className="mt-1 pt-1.5 border-t border-cyan-500/15 flex items-center gap-1.5">
+                  <form onSubmit={handleCommandSubmit} className="mt-1.5 pt-2 border-t border-cyan-500/15 flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={toggleBriefing}
                       title={active && speaking ? "Interrompi Briefing" : "Avvia Briefing"}
-                      className={`px-2.5 py-1 border text-[9px] font-bold flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
+                      className={`px-2.5 py-1 rounded-full border text-[9px] font-bold flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
                         active && speaking
                           ? "border-[#ffb347] bg-[#ffb347]/20 text-[#ffb347]"
                           : "border-[#00f3ff] bg-[#00f3ff]/15 text-[#00f3ff] hover:bg-[#00f3ff] hover:text-black"
@@ -2147,7 +2151,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                       type="button"
                       onClick={toggleVoiceInput}
                       title={listening ? "Spegni Microfono" : "Attiva Microfono"}
-                      className={`px-2.5 py-1 border text-[9px] font-bold flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
+                      className={`px-2.5 py-1 rounded-full border text-[9px] font-bold flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
                         listening
                           ? "border-[#ff8c00] bg-[#ff8c00] text-black shadow-[0_0_10px_#ff8c00]"
                           : "border-cyan-500/40 bg-cyan-950/40 text-[#00f3ff] hover:bg-cyan-500 hover:text-black"
@@ -2162,12 +2166,12 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                       value={customCmd}
                       onChange={(e) => setCustomCmd(e.target.value)}
                       placeholder="Chiedi o 'Ricordami di...'"
-                      className="flex-1 min-w-0 bg-[#03070c]/80 border border-cyan-500/35 px-2 py-1 text-[11px] text-white placeholder-cyan-500/50 focus:outline-none focus:border-[#00f3ff]"
+                      className="flex-1 min-w-0 rounded-full bg-[#03070c]/85 border border-cyan-500/35 px-3 py-1 text-[11px] text-white placeholder-cyan-500/50 focus:outline-none focus:border-[#00f3ff]"
                     />
 
                     <button
                       type="submit"
-                      className="px-2.5 py-1 bg-cyan-500/20 border border-[#00f3ff] text-[#00f3ff] hover:bg-[#00f3ff] hover:text-black transition-colors text-[9px] font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                      className="p-1.5 rounded-full bg-cyan-500/20 border border-[#00f3ff] text-[#00f3ff] hover:bg-[#00f3ff] hover:text-black transition-colors text-[9px] font-bold flex items-center justify-center cursor-pointer shrink-0"
                     >
                       <Send className="w-3 h-3" />
                     </button>
@@ -2176,7 +2180,7 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
                       type="button"
                       onClick={toggleOverride}
                       title="Cambia tema sfera (Ciano/Ambra)"
-                      className={`px-2 py-1 border text-[8px] font-bold transition-all cursor-pointer shrink-0 ${
+                      className={`px-2.5 py-1 rounded-full border text-[8px] font-bold transition-all cursor-pointer shrink-0 ${
                         overrideActive
                           ? "border-[#ff8c00] bg-[#ff8c00] text-black"
                           : "border-cyan-500/35 bg-cyan-950/30 text-cyan-400 hover:border-[#ffb347] hover:text-[#ffb347]"
@@ -2195,33 +2199,38 @@ Dati aggiornati dal sistema (usali solo se pertinenti):
             </aside>
           </div>
 
-          {/* MOBILE BOTTOM DOCK */}
-          <nav className="lg:hidden relative z-30 grid grid-cols-3 gap-1 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t border-cyan-500/30 bg-[#05090f]/95 backdrop-blur-md shrink-0">
-            {[
-              { id: "CORE", label: "CORE 3D", icon: Sparkles },
-              { id: "INFO", label: "METEO & SYS", icon: Activity },
-              { id: "FEED", label: "MAIL & NOTE", icon: Radio },
-            ].map((tab) => {
-              const IconComp = tab.icon;
-              const isCurrent = mobileTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => {
-                    sfx.click(1240);
-                    setMobileTab(tab.id);
-                  }}
-                  className={`flex flex-col items-center justify-center py-1 px-1 border transition-all cursor-pointer ${
-                    isCurrent
-                      ? "border-[#00f3ff] bg-cyan-950/70 text-white"
-                      : "border-cyan-500/20 bg-black/40 text-cyan-400/70"
-                  }`}
-                >
-                  <IconComp className={`w-3.5 h-3.5 ${isCurrent ? "text-[#00f3ff]" : ""}`} />
-                  <span className="text-[8px] font-bold tracking-wider mt-0.5">{tab.label}</span>
-                </button>
-              );
-            })}
+          {/* MOBILE BOTTOM DOCK A PILLOLA */}
+          <nav
+            style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 12px) + 6px)" }}
+            className="lg:hidden relative z-30 px-3 pt-1 shrink-0"
+          >
+            <div className="mx-auto max-w-md grid grid-cols-3 gap-1.5 p-1 rounded-full border border-cyan-500/30 bg-[#07101d]/90 backdrop-blur-md shadow-[0_4px_24px_rgba(0,243,255,0.12)]">
+              {[
+                { id: "CORE", label: "CORE 3D", icon: Sparkles },
+                { id: "INFO", label: "METEO & SYS", icon: Activity },
+                { id: "FEED", label: "MAIL & NOTE", icon: Radio },
+              ].map((tab) => {
+                const IconComp = tab.icon;
+                const isCurrent = mobileTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => {
+                      sfx.click(1240);
+                      setMobileTab(tab.id);
+                    }}
+                    className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-full transition-all cursor-pointer ${
+                      isCurrent
+                        ? "bg-cyan-500/20 border border-[#00f3ff]/60 text-white shadow-[0_0_12px_rgba(0,243,255,0.2)]"
+                        : "border border-transparent text-cyan-400/70 hover:text-cyan-200"
+                    }`}
+                  >
+                    <IconComp className={`w-3.5 h-3.5 ${isCurrent ? "text-[#00f3ff]" : ""}`} />
+                    <span className="text-[8px] font-bold tracking-wider mt-0.5">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </nav>
         </div>
       );
