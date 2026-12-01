@@ -763,15 +763,15 @@
 
     function MiniBar({ label, v, unit = "%", amber = false }) {
       return (
-        ="mb-1.5 last:mb-0">
-          ="flex justify-between font-mono text-[9px]">
+        <div className="mb-1.5 last:mb-0">
+          <div className="flex justify-between font-mono text-[9px]">
             <span className="text-cyan-200/70">{label}</span>
             <span className={amber ? "text-[#ffb347] font-bold" : "text-cyan-100"}>
               {v.toFixed(1)}
               {unit}
             </span>
           </div>
-          ="mt-0.5 h-1 overflow-hidden bg-cyan-950/70">
+          <div className="mt-0.5 h-1 overflow-hidden bg-cyan-950/70">
             <div
               className={`h-full transition-all duration-150 ${
                 amber ? "bg-[#ff8c00] shadow-[0_0_6px_#ff8c00]" : "bg-[#00f3ff] shadow-[0_0_6px_#00f3ff]"
