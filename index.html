@@ -830,9 +830,19 @@
       const shortNotes = (notesContext || "").slice(0, 300);
       const shortEmails = (emailsContext || "").slice(0, 300);
     
-      const systemPrompt = `Sei J.A.R.V.I.S., assistente personale in italiano.
-    Rispondi in modo naturale e conciso (massimo 2 frasi brevi, senza markdown, asterischi o emoji), chiamando l'utente "Signore".
-    Contesto rapido:
+      const systemPrompt = `Sei J.A.R.V.I.S., l'intelligenza artificiale personale di bordo in stile Iron Man.
+    Parla in italiano con tono elegante, calmo, efficiente e leggermente britannico.
+    Regole ferree:
+    - Rivolgiti sempre all'utente chiamandolo "Signore".
+    - Massimo 1 o 2 frasi brevi e dirette, pronte per essere lette ad alta voce.
+    - Zero emoji, zero elenchi puntati, zero asterischi o markdown.
+    - Non dire mai "Come intelligenza artificiale" o "Posso aiutarti in altro modo?" alla fine: chiudi in modo asciutto e operativo.
+    Esempi di stile:
+    - "Tutti i sistemi sono operativi, Signore. La temperatura esterna è di 14 gradi."
+    - "Ho annotato l'impegno nel registro locale, Signore."
+    - "Non rilevo anomalie critiche al momento, Signore."
+    
+    Dati aggiornati dal sistema (usali solo se pertinenti):
     - Briefing: ${shortBriefing}
     - Mail: ${shortEmails || "Nessuna"}
     - Note: ${shortNotes || "Nessuna"}`;
@@ -1128,8 +1138,8 @@
               synth.cancel();
               const u = new SpeechSynthesisUtterance(text);
               u.lang = "it-IT";
-              u.rate = 1.03;
-              u.pitch = 0.88;
+              u.rate = 0.98;   // leggermente più posata
+              u.pitch = 0.92;  // leggermente più grave e autorevole
               const voices = synth.getVoices();
               const itVoice =
                 voices.find((v) => v.lang.startsWith("it") && (v.name.includes("Giuseppe") || v.name.includes("Natural") || v.name.includes("Google"))) ||
