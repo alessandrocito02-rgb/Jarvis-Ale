@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. A quest'ora ci sono 0,4 gradi, percepiti meno 2,6, con zero probabilità di pioggia e massima prevista di 6,7 gradi. Nella sua posta non ci sono email importanti.",
+    "testo": "Buongiorno Signore. Fuori ci sono sei gradi, con una percepita di tre, e bassa probabilità di pioggia. Nessuna nuova email in casella. Passiamo alle notizie del giorno.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Passiamo al Napoli Calcio. Sabato sera contro il Lecce arbitrerà Zufferli con Pairetto al VAR, mentre in casa azzurra fanno discutere le critiche di Del Genio ad Allegri.",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOX2hEN0VfY0U2Rm8yeFpvMTdOS2FEZXdXQ2s2clFaTTNQb1EtNWhub0hGaE00TXNEdjN2R01XVGItejhmLVdTVmxFTVZLYzJrQXNtN01KaW9pZFhYZmNfTi1lN3hCTHN3ZkZxRFdiYV9MSXNVVWFudXVoalprWG9McXF1T0JaeWtEUkd2LURINVVKUWVHUnZSQWx0aFFpSng1VHNkZWJwcEtzeXM?oc=5",
+    "testo": "Partiamo dal Napoli Calcio, dove crescono le critiche per le scelte di Allegri, mentre Auriemma punge De Laurentiis sullo stadio con la squadra a meno quattordici dal quarto posto.",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYzhpT3M2UWZvcjVZWlAyNWh3MkhFZ19DcDVKSVBZdXp2clZ5Ty05TXpfekJKQW5XbWVYRENWUVBsSmNwaEQyN0R5ZTNQajY4N21vRjNIUEFSbnp1aUZDd1lwLU1USDNoc1U0TkVzM2dXUkxSZWJCdloycElpUGRSN0lDUG9aVnNFbjRmbDZwYWXSAZYBQVVfeXFMT1JWZDlJWXItMHU0SnlrR2Y2bWIzYjU4RW0wRlZOOUdvV2RwUVYyeEFyUnJ3bXZ6cHBjdWVDSDNBWmJ4SFEtOE43LWhKaDNWdURQUlZtOXJrS1RXeGFDY25sMDlMeTF5RmoteUx4bGQ2Ql9VM2NfVHNuWm1oMHRINEdWYVRQVVdXQmNvY1R4VzkzbFlMM2hn?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Spostandoci alle notizie dall'Italia, arrivano le nuove classifiche Eduscopio sulle migliori scuole a Genova e in provincia di Perugia. Sul fronte culturale invece, Hugo Russo sorprende interpretando i brani dei CCCP in francese.",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQVDRZc19oNXVtbm04VzJJazJDdTI0bTZMSnhONmo3NjU5TWlaV0t0RXBsUEpZMkpFdmZFR0dCTGgtNFJ3OFFCN2x0UDc0cGlZZWNOa2N3c2lYZDJXZksyandPbnZySUpySDBsbkd0NHRWZUdaRl9SVUxPZng0VUxjUktKNlRlaVlHaVE?oc=5",
+    "testo": "Spostandoci sulle notizie dall'Italia, paura a Prato Nevoso in provincia di Cuneo per un incendio divampato in uno chalet vicino alle piste da sci.",
+    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOaWZsbWZadEEtbkcxUk9rMTByQW9zRmxvcWJlWTBnS09NQnhZVGlNeWRQY1c4Wk9KMEJzOXB4dkpJVy1aMV9YS3k3a1cyTnpuaHRZRnIwQ21USEx3VDc5ckc1UFpzNTVsZlBkZ2t2VVY5OU5tLXY1aU9CR01sMVl0ZEJtTG9Zc0hjY2dmS2psOUxjQmpvVnpkdjJJWnJTNktpRmhSVTJicTBLSDRvcDM0TGlkbWU4SzQ5aW5fVTNGeE9ES1RTRHpscUJibUp0N202Yk9PNlc4SzFGbkVkRTQ2SzNhWGcwMU5IZFd0TE9pZWk4cmV2WENvZFRIS21iTlk?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Per la tecnologia, spiccano gli occhiali innovativi che permettono di scrivere al computer senza tastiera né dettatura. Inoltre, lo spin-off pisano Planckian ha appena ottenuto un importante finanziamento da dieci milioni.",
-    "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPYWlPdVgwSE80cW9GZlFIUThtcDM4d3FaVk4wMGxzbHBkb3VYckJJRFYwMll6SHFROW0zZnliUTlQT0FNcWJvYmtnOURZWmhRNzY1MUdMejkzUEZ5VEVFRGpoQTl0U1k4SHdIMUxoZXRUVDJBNkQ4ai15MVUtY04zeEVSUG1jOV9aSGFXWjMwWUViaDhoUkJ2Tk03VVFBRlYxQU1KXzQzcDdkSjlDWXRvTVg2bnBDaDQ1WjQ5U1R6akZFX2NqNnp2MGVVMEljTllnU3RTbHFueDdJSGVOaTNIei14TWxBdXpoSmItb2JIeVB0bF9zaDFLMGdxRTljaVRyNXVTNUpyRm9JNzQ4WWM2cGtjMTTSAZoCQVVfeXFMTldfXzVhdXNmYkcwSVJTT2xNUDNYMlZ3QVR6cjBuaXlxOUdneEQyVDFuaGI4S1k3RFB5U0NteWRuTGlleDhRRVFlbTNvR01UcGlTTFdOTkZkeXk1Nm9rTTV0ZjVlVjRBNFdKRFJEeWFKWjJQbzUzbjM1a09rNlVZVzJqZUk3THhubEtoeGRHLUF5X2p5endpNklzWWNnZHN3SUpWS29CVzJ4b0JIcXI2d0ZJSmg0Z1hXRVRiNjRDdm12WTNpZmFzYUpBeGcyOGphMHJXS3dfcUtINndTNmdRQzhHTl9BbkNHOFNYQWo5SGFUczhxMDQ1XzdVeEc3VE1UWmE2Tlh4OVM3djB4Y1ppTVdBQnB6U3BQZ2V3?oc=5",
+    "testo": "Sul fronte tecnologia, si spinge sull'innovazione delle reti cinque G, mentre arriva Ultramarine quarantacinque che dice addio a Budgie per adottare Plasma sei punto otto e niri.",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNckZoazFzLXIzWGc5OEtzdE1FNUJBMG1zX0lpZkRkZl91VmdidXZMeUpuczNveEU2T2lWcGdjQ0c5TEN1SGJBUFBMNmVEU3ZOMHA0Q0ZLclh0VHBUX0xCbTVQbUpJMWFSc0xyYUViWU1UcnVZUXdxNWNSNFJqa3YtdHRXRUhUanFzQnJ0VVg5d0dqTUU?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Per quanto riguarda il mondo dell'intelligenza artificiale, al momento non ci sono nuove segnalazioni o aggiornamenti rilevanti nel notiziario di questa mattina.",
-    "url": "",
+    "testo": "Per l'intelligenza artificiale, OpenAI e Anthropic accelerano sulla sicurezza crittografica, mentre Bitcoin scende sotto quarantunomila dollari per i timori legati proprio all'impatto dell'IA sulla rete.",
+    "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQREI4Z2dXTERHdmo3MHZSbTJlS3hHQ2ZBZzlkUlVNYlZkZXNxemFfN0lWUG94dGtwRDAtY0lNSFV4MDdSNjRIRUFCYmlBOFZwQ3hINmRnZWFJNkM2MF9uSDlXNUpfNjM2cXhTVE1iZkptNllBZ2Z2S1NaMDNjc2JJOEFrZW92cVJWUF9uWHhybE4zR3RiNlFhbHpZSzUxY0dRWFB4bnBnRE9pMmdJdXlfM1FkQTV1VXBtZkhBaFdxTGZFNGh1U2tqN2FGZVhsVzhISWZrcVJQUWN6LTZUeUx6OEZSN0FZYzdZMGprT0htb1YzWWgyaVQxSmNrUlM1dmdD?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Infine, sul fronte auto e motori non emergono novità di rilievo nelle rassegne odierne. È tutto per ora Signore, le auguro una splendida giornata.",
-    "url": "",
+    "testo": "Infine, per la sezione Auto e Motori non risultano aggiornamenti rilevanti nella giornata di oggi. Resto a sua completa disposizione per qualsiasi altra necessità, Signore.",
+    "url": "https://news.google.com",
     "audio": "audio/audio_5.mp3"
   }
 ]
