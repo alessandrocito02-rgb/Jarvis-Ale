@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. Fuori ci sono sei gradi, con una percepita di tre, e bassa probabilità di pioggia. Nessuna nuova email in casella. Passiamo alle notizie del giorno.",
+    "testo": "Buongiorno Signore. La temperatura esterna è di due virgola sette gradi, con una percepita sottozero e nessuna pioggia prevista. Non ci sono nuove email importanti in casella.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Partiamo dal Napoli Calcio, dove crescono le critiche per le scelte di Allegri, mentre Auriemma punge De Laurentiis sullo stadio con la squadra a meno quattordici dal quarto posto.",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYzhpT3M2UWZvcjVZWlAyNWh3MkhFZ19DcDVKSVBZdXp2clZ5Ty05TXpfekJKQW5XbWVYRENWUVBsSmNwaEQyN0R5ZTNQajY4N21vRjNIUEFSbnp1aUZDd1lwLU1USDNoc1U0TkVzM2dXUkxSZWJCdloycElpUGRSN0lDUG9aVnNFbjRmbDZwYWXSAZYBQVVfeXFMT1JWZDlJWXItMHU0SnlrR2Y2bWIzYjU4RW0wRlZOOUdvV2RwUVYyeEFyUnJ3bXZ6cHBjdWVDSDNBWmJ4SFEtOE43LWhKaDNWdURQUlZtOXJrS1RXeGFDY25sMDlMeTF5RmoteUx4bGQ2Ql9VM2NfVHNuWm1oMHRINEdWYVRQVVdXQmNvY1R4VzkzbFlMM2hn?oc=5",
+    "testo": "Passando al Napoli Calcio, la società ha smentito un incontro tra De Laurentiis e Allegri, mentre il Corinthians rifiuta la prima offerta per André. Intanto cresce l'attesa per la sfida contro il Club Brugge.",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQV1FhWU02Q19vTDNBMnMzUWhMazB0SldZM29NNHRWR0F6SENvZnhkbGF3VWRtY2RuQkU5bHN3ekVOV3ZnSmV6dkpiMjVvNTZUeWNNbWNtR01iTHpuR1F1WTFoU3VwdnJocm9MNmdsN05LakFEZjZwc1dDUENXWTZacGVoRW94djlNVnl1UE5sWWdxdDJJR0JEMEQ1NzRMdWl6SUZoZmFncmk1bWtQTlhUQ1hRc05pOXk3VEotZXZKVUpHelRFUmZRRklPbkRqWDjSAdQBQVVfeXFMUGdJOGJublFxLWJUVjZCUkRFWmd3QUh6azl2OFY5TFNxbW8yRTNYV29tVUdnWDdyN3NlN2FmRmdITXJCVjhPdEdhanBkZ1FOeXdZdEkzdVB0WmJuNUQ2Q0Q4SGdyRVp0SzQxUnNuX0xYLVhqMlZJOWFXeEZVYWpzMmtFazA1eDltU1JMWXJKZ1Jzc0VkRWJtTlZ6SUxEZGhneTB2X1k1ZmQ2RHFMdnFNcjV5V1JoYWxhbWMzVldMUGdnQW1pZW11eGIxaW9oXzZUbDM5Zms?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Spostandoci sulle notizie dall'Italia, paura a Prato Nevoso in provincia di Cuneo per un incendio divampato in uno chalet vicino alle piste da sci.",
-    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOaWZsbWZadEEtbkcxUk9rMTByQW9zRmxvcWJlWTBnS09NQnhZVGlNeWRQY1c4Wk9KMEJzOXB4dkpJVy1aMV9YS3k3a1cyTnpuaHRZRnIwQ21USEx3VDc5ckc1UFpzNTVsZlBkZ2t2VVY5OU5tLXY1aU9CR01sMVl0ZEJtTG9Zc0hjY2dmS2psOUxjQmpvVnpkdjJJWnJTNktpRmhSVTJicTBLSDRvcDM0TGlkbWU4SzQ5aW5fVTNGeE9ES1RTRHpscUJibUp0N202Yk9PNlc4SzFGbkVkRTQ2SzNhWGcwMU5IZFd0TE9pZWk4cmV2WENvZFRIS21iTlk?oc=5",
+    "testo": "Sul fronte italiano, Roberto Bolle celebra la Prima della Scala dedicata all'Otello. A Bari spuntano invece nuove griglie antibivacco per la sicurezza, mentre in Alto Adige si registrano oltre ventiduemila diabetici.",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOU0thMTNOUmE3M0ZJc2NlY2Z1RHJVaUl1clZoSlhIX1BOZklTNWlWOWFWSG94TFJSb29YYV90bldSN0pCY2xBcHdtWkNmSHdpMkIxTEI5eWd3bWw1N3Njem41UmJjYlVqejl0REQ3cHNnb1otVERZUVU5a2lQM3NWY2s2YlJrMlI3RGtVYUxOTTBwODNEU0NJQjBGa193TnFXYm04ODRaTmhnWXh6SXl2UFlET3NpSmR3cHN0cUl5cw?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Sul fronte tecnologia, si spinge sull'innovazione delle reti cinque G, mentre arriva Ultramarine quarantacinque che dice addio a Budgie per adottare Plasma sei punto otto e niri.",
-    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNckZoazFzLXIzWGc5OEtzdE1FNUJBMG1zX0lpZkRkZl91VmdidXZMeUpuczNveEU2T2lWcGdjQ0c5TEN1SGJBUFBMNmVEU3ZOMHA0Q0ZLclh0VHBUX0xCbTVQbUpJMWFSc0xyYUViWU1UcnVZUXdxNWNSNFJqa3YtdHRXRUhUanFzQnJ0VVg5d0dqTUU?oc=5",
+    "testo": "Per la tecnologia, preoccupa il caro prezzi con memorie aumentate dell'ottantaquattro percento e computer del venticinque. Nel frattempo a Scampia arrivano quaranta nuovi computer per abbattere il divario digitale.",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQX21kNHdWRFB4Z1dtZXdhLXdlZlFrNktnS09BSDBVbC1rdUtranE2Zm1ZRTNaSk1jQ2tQVDVoS2RNSDJLUUpXSFEyOENueC1qeTZJcGxVdFhpdlpQbnNlS09BQ1QyYlZrTi0tYm1FZ3lmVUxEbXByMWwwV3FGMmNNdjVxUFpmQkdNWmlIbW9PakVhS1hKOWdiaUZVdHVuS3paZWFZZkE3cnA3RmsxVFpiZmVtTGlJOFVPOFE?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Per l'intelligenza artificiale, OpenAI e Anthropic accelerano sulla sicurezza crittografica, mentre Bitcoin scende sotto quarantunomila dollari per i timori legati proprio all'impatto dell'IA sulla rete.",
-    "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQREI4Z2dXTERHdmo3MHZSbTJlS3hHQ2ZBZzlkUlVNYlZkZXNxemFfN0lWUG94dGtwRDAtY0lNSFV4MDdSNjRIRUFCYmlBOFZwQ3hINmRnZWFJNkM2MF9uSDlXNUpfNjM2cXhTVE1iZkptNllBZ2Z2S1NaMDNjc2JJOEFrZW92cVJWUF9uWHhybE4zR3RiNlFhbHpZSzUxY0dRWFB4bnBnRE9pMmdJdXlfM1FkQTV1VXBtZkhBaFdxTGZFNGh1U2tqN2FGZVhsVzhISWZrcVJQUWN6LTZUeUx6OEZSN0FZYzdZMGprT0htb1YzWWgyaVQxSmNrUlM1dmdD?oc=5",
+    "testo": "Passando all'intelligenza artificiale, Google, OpenAI e Anthropic hanno sospeso le ricerche sulla crittografia IA alimentando il caso NSA. Sui mercati finanziari calano intanto oltre il cinque percento Intel e AMD.",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNT1RCWnRjQkFoaUd3VDF4US1LeFF5MnFnbXZndnE3RFd1alZrajhpRGhfUC1ILWpKQnc1MVhwamloZ3dlYUNSQ1dIYmowdUItYU40S011MzFYeE5lNjdzcy1jZkprUEc0QXFTdTBpQk1pZ0JZOElwOVp3TmNGcTd0NTFyaG5ndmhKdkI5WnFkWUctYUtw?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Infine, per la sezione Auto e Motori non risultano aggiornamenti rilevanti nella giornata di oggi. Resto a sua completa disposizione per qualsiasi altra necessità, Signore.",
-    "url": "https://news.google.com",
+    "testo": "Chiudiamo con i motori e una curiosità esclusiva, su AutoScout24 è apparsa in vendita LaFerrari Aperta appartenuta a Montezemolo. Per il momento è tutto, Signore.",
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWjZLVVNqRzE4SFplVlpfTzV1RVp3aUx4TkhOYl9yU3NjcHRoOTZBa3BrU0QyM1VwZE1kbERUUzRHZjRYWHNPSW9jRnFaNFJFVXl1V0xZdXg0VU5NY3dCNGRDNGVIY2ZoQ0tERzhlVDJqYzFxQ3dTMFZRc3JRSjNVZjhvV1JlZTkza3pVY3lUQW1LeHVJaUtFZzVXODZsejZiVjRqLUF5V3lDMWJzdm9vSW9mU2VfMENjVGwxZ2FfNklKS3hqMUlqWndkTFhzWkRBWXNORUhMQXJTdXZRTFhZRA?oc=5",
     "audio": "audio/audio_5.mp3"
   }
 ]
