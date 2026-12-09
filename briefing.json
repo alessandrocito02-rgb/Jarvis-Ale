@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. La temperatura esterna è di due virgola sette gradi, con una percepita sottozero e nessuna pioggia prevista. Non ci sono nuove email importanti in casella.",
+    "testo": "Buongiorno Signore. Attualmente ci sono 4,3 gradi con massima prevista di 10,6 e minima di meno 0,1, probabilità di pioggia al 3 per cento. Nessuna email importante in arrivo.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Passando al Napoli Calcio, la società ha smentito un incontro tra De Laurentiis e Allegri, mentre il Corinthians rifiuta la prima offerta per André. Intanto cresce l'attesa per la sfida contro il Club Brugge.",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQV1FhWU02Q19vTDNBMnMzUWhMazB0SldZM29NNHRWR0F6SENvZnhkbGF3VWRtY2RuQkU5bHN3ekVOV3ZnSmV6dkpiMjVvNTZUeWNNbWNtR01iTHpuR1F1WTFoU3VwdnJocm9MNmdsN05LakFEZjZwc1dDUENXWTZacGVoRW94djlNVnl1UE5sWWdxdDJJR0JEMEQ1NzRMdWl6SUZoZmFncmk1bWtQTlhUQ1hRc05pOXk3VEotZXZKVUpHelRFUmZRRklPbkRqWDjSAdQBQVVfeXFMUGdJOGJublFxLWJUVjZCUkRFWmd3QUh6azl2OFY5TFNxbW8yRTNYV29tVUdnWDdyN3NlN2FmRmdITXJCVjhPdEdhanBkZ1FOeXdZdEkzdVB0WmJuNUQ2Q0Q4SGdyRVp0SzQxUnNuX0xYLVhqMlZJOWFXeEZVYWpzMmtFazA1eDltU1JMWXJKZ1Jzc0VkRWJtTlZ6SUxEZGhneTB2X1k1ZmQ2RHFMdnFNcjV5V1JoYWxhbWMzVldMUGdnQW1pZW11eGIxaW9oXzZUbDM5Zms?oc=5",
+    "testo": "Passiamo allo sport e al Napoli. Si discute del doppio volto azzurro tra Champions e piccole squadre, mentre il Corinthians nega offerte ufficiali per André e si riflette su Noa Lang.",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZ2otYmRJVllrZVUyR3V1czM4aVFjUzhId0t5TWxZaGFZTXNWcGVfWTcyeHUzMDJsSWhiYXNrdktQRHFiYkxRc0drT21wS29GdlNMcEs4U3lBYjctMlRFWmtoVGpnWWFyT29jQlJRM0RwVFU3WkI1Um80T3NzR1N0WkdvSlNlQThzUjFlbmlkWkdLUdIBlwFBVV95cUxNVUhTTFVpSWpzbXY2b2JLcUgzOU1ER0FRTmdDWUpPb3lybHFIWnFSSDB2REJuWUp3LXExd3YxVnBWdGNwUmJDT250bXBUbFRqb2h4bXZnUGpGSUNZN0ZwS3ZwU09QOEczN3QzQUpBT2xsTi1OekpTZUhnQVBKQnpoOHg1QVZQM01sN1B5SklJdElSMnVDZjNz?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Sul fronte italiano, Roberto Bolle celebra la Prima della Scala dedicata all'Otello. A Bari spuntano invece nuove griglie antibivacco per la sicurezza, mentre in Alto Adige si registrano oltre ventiduemila diabetici.",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOU0thMTNOUmE3M0ZJc2NlY2Z1RHJVaUl1clZoSlhIX1BOZklTNWlWOWFWSG94TFJSb29YYV90bldSN0pCY2xBcHdtWkNmSHdpMkIxTEI5eWd3bWw1N3Njem41UmJjYlVqejl0REQ3cHNnb1otVERZUVU5a2lQM3NWY2s2YlJrMlI3RGtVYUxOTTBwODNEU0NJQjBGa193TnFXYm04ODRaTmhnWXh6SXl2UFlET3NpSmR3cHN0cUl5cw?oc=5",
+    "testo": "Dalle notizie italiane arriva l'attacco di Bersani a Meloni e ai sovranisti, mentre ad Atreju Carfagna definisce il Sud locomotiva del Paese. In Coppa Italia Eccellenza il Quincitava elimina il Casale.",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUlJnSDd4bW1ubDJBNHJTeFhUWTR6cnpCd3B2WVFtT01JeDgtS3lheVIzZ0x1TUp2WUl4SjJhZEhldlNLSUlWSFpmOTJMZjJTSTVyQlRWMFBZZ3Zzb0ZFVmdTeDlvNGVxa3ZKcU4tdEo1Y0hYenRWb0dnelJNcHU3YWF4c2xrZU1EOTU5QlRDZ1NoT091bi1LczNTMjJ3WWxmS09oWnM2VVJGS2FmX3lPRGNaTGg3dDQwZDU0c0F2NTQ2XzNHa3k4d3NCZnVyUVNES201eNIB2gFBVV95cUxObTlZamhNbjBpYktvMWhsZ3p3VWJ3Uk8tdTQzaThVT3F3SFRhc1JTSGJ4Rks4aUdta0ZuTXRqSE94NmpMdGJlOVpLa1B1cWNJbEpoOE9LajVab2ZqUGNVdUNqQ0lfbjQyUzhPWmZ3OXc0UXByNklXTDNKaVFfblZ3bGJ4Q1hsT2s0eGtYQWlWN3U2YkdSMHdSOGZ3OU41RjRMY0xxOXNDTktveXBmekw2elFQNV9wSnUyU1QxTTRkSG1teUg3ZkNERVphaEdCQ0JoVUJCUEtMVnM0dw?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Per la tecnologia, preoccupa il caro prezzi con memorie aumentate dell'ottantaquattro percento e computer del venticinque. Nel frattempo a Scampia arrivano quaranta nuovi computer per abbattere il divario digitale.",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQX21kNHdWRFB4Z1dtZXdhLXdlZlFrNktnS09BSDBVbC1rdUtranE2Zm1ZRTNaSk1jQ2tQVDVoS2RNSDJLUUpXSFEyOENueC1qeTZJcGxVdFhpdlpQbnNlS09BQ1QyYlZrTi0tYm1FZ3lmVUxEbXByMWwwV3FGMmNNdjVxUFpmQkdNWmlIbW9PakVhS1hKOWdiaUZVdHVuS3paZWFZZkE3cnA3RmsxVFpiZmVtTGlJOFVPOFE?oc=5",
+    "testo": "Per quanto riguarda la tecnologia generale non risultano aggiornamenti specifici oggi nei nostri flussi informativi. Ci spostiamo quindi direttamente sulle novità legate all'intelligenza artificiale.",
+    "url": "",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Passando all'intelligenza artificiale, Google, OpenAI e Anthropic hanno sospeso le ricerche sulla crittografia IA alimentando il caso NSA. Sui mercati finanziari calano intanto oltre il cinque percento Intel e AMD.",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNT1RCWnRjQkFoaUd3VDF4US1LeFF5MnFnbXZndnE3RFd1alZrajhpRGhfUC1ILWpKQnc1MVhwamloZ3dlYUNSQ1dIYmowdUItYU40S011MzFYeE5lNjdzcy1jZkprUEc0QXFTdTBpQk1pZ0JZOElwOVp3TmNGcTd0NTFyaG5ndmhKdkI5WnFkWUctYUtw?oc=5",
+    "testo": "Nel settore dell'intelligenza artificiale Microsoft lancia l'allarme sul rischio di perdere il controllo. Intanto Google Workspace introduce l'agente Gemini e Minis, mentre emergono indiscrezioni su CIA, OpenAI e Google.",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdlZmTnVZOHkyX3lxVU92OHYxbkU4ZFBaR0VBWlVLdHdnWU1NUXVoNHJLdzUyU0d0N0JNQ18zOEk3T2xibXRFYlZYSWlnbUliaDN2em9iRjBTMl9YRFNuNTJtOEZIWjRvOXM2WVh5U01UdXZOemFWLWl5SFZxVzBnaTRyMzVyd2xCWXdteGNrX3hqcWhVaXVkaUxR?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Chiudiamo con i motori e una curiosità esclusiva, su AutoScout24 è apparsa in vendita LaFerrari Aperta appartenuta a Montezemolo. Per il momento è tutto, Signore.",
-    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWjZLVVNqRzE4SFplVlpfTzV1RVp3aUx4TkhOYl9yU3NjcHRoOTZBa3BrU0QyM1VwZE1kbERUUzRHZjRYWHNPSW9jRnFaNFJFVXl1V0xZdXg0VU5NY3dCNGRDNGVIY2ZoQ0tERzhlVDJqYzFxQ3dTMFZRc3JRSjNVZjhvV1JlZTkza3pVY3lUQW1LeHVJaUtFZzVXODZsejZiVjRqLUF5V3lDMWJzdm9vSW9mU2VfMENjVGwxZ2FfNklKS3hqMUlqWndkTFhzWkRBWXNORUhMQXJTdXZRTFhZRA?oc=5",
+    "testo": "Chiudiamo con i motori. AutoScout24 pubblica una panoramica sui nuovi modelli previsti per il 2027 marca per marca, affiancata da una guida completa di Motor1 sui gruppi automobilistici e i loro brand.",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZ3FYbkVXTHlxdDVCSVUtXzlzLVJGekZlbGtqWlhRcVZldmgxVXIwZHRCQkV4ZnY0TGtXdm82SGVQcU1SXzk3RkRDaXF3ZWZCQWgzcXc0WFVpWkllY0ktOXNZMk0wVG5VSXpaUVF0dzZNRER5TkFMaFdfNWtoM0lfZkpDOFMtb3NxRnpvSW91RUZZaVhISjF4UTRvYTZJNDlobXQ5Vk5DQXBXd3k4VFZWbldOMExGR2x4azl1NURB?oc=5",
     "audio": "audio/audio_5.mp3"
   }
 ]
