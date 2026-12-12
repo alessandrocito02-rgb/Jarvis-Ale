@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. Fuori ci sono 2,3 gradi, con una massima prevista di 12,9 e probabilità di pioggia al 58 per cento. Nessuna email urgente in arrivo, passiamo quindi alle notizie sportive.",
+    "testo": "Buongiorno Signore. Oggi ci attendono sei gradi, con una massima di nove virgola cinque e il venti per cento di probabilità di pioggia. Nessuna nuova email urgente nella sua casella di posta.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Per il Napoli Calcio, sale l'attesa per la sfida contro il Milan di venerdì. Sul mercato, De Laurentiis e Manna valutano le strategie per gennaio con quattro giocatori in bilico.",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObElrRDNDN1N4MzNfX2pNTThjSlBNMzdiVDlHek5kbkRCa0pSQTJFYzRBVkhyc3k1dFhXa2Z5QU1BZ2hPREZMYTVWRUdaeU5TM3pQeTdHbUlrTzR0WTdudDBDVG1DY0FGd2J0d0NsWXhMMWhCNmQtZ2QxZnhJQkJZdEprWFZxUENURXpBRnBUcDhveF9ZTHJJODZYSDk5NnBqSEQ4aGwtR3RWNEFrbExIeWtaMjFzQUZaY0RhRkpUbjdoQVlJMG9R?oc=5",
+    "testo": "Passiamo al Napoli Calcio. Tiene banco il mercato con De Bruyne che vorrebbe la cessione già a gennaio, mentre cresce l'attesa per le probabili formazioni della sfida contro il Milan.",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWGI5WHRxZURWVElDVXgwTl94NEs0YnBGdDlpVnVLX1k4c3VDUzdEdVBVdHhNSTEySjJZT0M5Rks2LXlLTkJyV3pDMHlWMzNIeGs5Nk9YTHN1RENPQlg4OFh5S2FWUWFGczNlaXhQRFo3ZlA5anNCRHVKVFlBVXBxWWhFOFZQWk52TFEzRlgzVHVJRWpwWnN5SjBqREpfRWN1cWdaanhJWnMweVNmTloxY2hOZHpvaS1Fb2p5NkViZWxJNkJyT3JuRXlR0gHCAUFVX3lxTE16amNUTXJKdFNuVlNreW1VMmpKMm5TVFpGY3VHRWRjRGZXWE1ERlNoYm1ZVkJfQjBZejJsbEJZbXJPQ3JMZ1lnUGtVLTVjTng4X1dWbnZqeW4zN2I1UFAzVkQtZUhxYmRSSk1GcmlzenZtanhpbUJQMzJPMG5IcmlOZE1ESTM1Q29WVXZPTUVyWnhPc3p4eVZLZ1VISjlJVFB0azY3RVBQQ0xaUElmNkFpQlNkSFBJdUNKUHpHdDdqTUxR?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Spostandoci alle notizie italiane, arrivano tutti i dettagli sulla nuova Manovra con le misure previste per pensioni, sanità, scuola e imprese. Da segnalare inoltre l'annuncio del nuovo tour nei palazzetti di Max Pezzali.",
-    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOTzZvWWhHYzNOS0ZBX3M3TElaRi1SNlQ5Y0JTdDJ1NlV3UUtocGc1QzZFaHFFVHpmWlpSdmRsckc2M0ZlT3EzdDJiRHdpOGdHd09FYlpKdTh3MzgzT2c2dVQ5M29ZOXJucVJMTDYxUDRMXzRuZkJKVDVQVWkwS0ZqSE5jU2J2RGZWWlBlTHRHdEdDelBfN1ZPYjJQUXc1c0pONHFIQXJSbTZfdjdMN2xIM0JRYURCRHQyeEFYYlFCZ0ctNENHRDBodzdtT2J4WWZFVGpPSTVWMDVDbUll?oc=5",
+    "testo": "Sul fronte italiano, Meta lancia Muse, il nuovo agente su WhatsApp per gestire email e viaggi. Intanto l'enoturismo registra oltre tredici milioni di visitatori, mentre proseguono le ricerche di una sedicenne scomparsa.",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNcDNuVE5hZ2NhLVpFTXlKLTROX0sxYXRNc3F1azFXeWZLNVBrWWtzRkZEaUI2dVlXdi1aZ1gtOTViRVlPU3FuS3hNTjNmckhJMGJDd0JlOVRVLXJBWjZzRU5GZnBRYlpoV2lCb0JFUjdmZlhCVXhQMl80WlhhMlZESlRabUVVdE04ZzRsVnYzdVpPMmNxNjRZSWFjaTdnTy13NFJTMThPRGhQOEVYTXhScDQ5cHM5MHExRnVLZ3M4MHB0WHFyODNwUllEQ1ZZZ2d4QlNRZzJCZ1dUZTBUa3fSAeMBQVVfeXFMUHk1d1h4dmhaQ1cyM0JLeFVPM3NzV3RURGJsb25VbDJucEZCZjduU1RSZWs2bWw2YlhCWDVuajFhbzY3VkxrVFZDX0lKcFNiYmJoUFZPM0lyQzZHdmRhYWdsc1I1LUNrUGdYcGRrbjBrVE1rR3FqYmd4VTlhclFRWFpNaDJTRjNFT0lPZ2lEbEpWY25yTGh2aE5PYkN3ZzJMalFfcXFRT2FpcGhXV0ZITFpadmlrYXZuaFI5UW5VcnBBelY1Tnc4UnV5UEJNOXVNYlV1cUc4ajVfRHpaSEpmMzg0ZFk?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Passando al settore della tecnologia, al momento non si registrano aggiornamenti o novità di rilievo nelle ultime ore. Ci spostiamo dunque direttamente sulle notizie dedicate all'intelligenza artificiale.",
-    "url": "",
+    "testo": "Per la tecnologia, un approfondimento svela come sono costruiti i moderni computer quantistici. Nel settore gaming scatta invece l'allarme costi per la nuova Xbox Helix, con il progettista che punta tutto sull'innovazione.",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWDBGSEY4S2NtU2Q0eDFPS3R5NWF3U3YwX24wYlh1c054SlNHeUlIRmRtakFKR0dzQVI2TDU4Zjh6WW1zLTNHdUNubS12NUs0X2wwcl9Eenlwc3k4bUJvWFNNdVZaUmx5MFFpdHppaXprbWJDNEhSUl9CQm5GbVJJNUhoSnJ4YnRJaEJXaXEweEtQbHZ3NmFRZjJ4QnlOaDlLdDJwRlNIN3A?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "In questo ambito, la rivista Time ha nominato Dario Amodei come persona dell'anno 2026 per il suo impatto sul settore. Inoltre, nuovi dati di OpenAI rivelano esattamente quanta energia consuma ChatGPT.",
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBVWk9fMVVZaWtQWWVoLUVXRExadGdRSEVnM3lXYzhtamRWVHFSankxX3VKeWJWUWtmOWVtRlpWVjY4Yno0WkU1TTdGNWdBSThMUUl0Ql9oWHNEandIVER3eFlQUzNOSU9zZGxIMkdIRHBRTDhzb2ZCR2w0djlwZU0?oc=5",
+    "testo": "Riguardo all'intelligenza artificiale, spicca il confronto sui costi tra GPT sei punto tre Astra, Opus cinque punto cinque, Fable cinque punto due e Gemini quattro Neon. Inoltre arriva in Italia YouTube Health.",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQelBsaHNvaE15aklfTFlVdjVHcHRxZ1B6Tm1YZThlUFpfMlBEXzNXNGRqcHN4Z2ZBZkpaQUl3WjJ3bmdXM05XR0tyUUJiZ2RGVnZDTk50dktuMmppUHBveWdRLVFabFIzekg1SU5jYk5NdDFyNnl5dGUzVlVUZmU4YWJTUUJfa0Vr?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Infine, per la sezione auto e motori non ci sono nuove notizie di rilievo da segnalare per oggi. L'aggiornamento è completo, resto a sua disposizione Signore.",
-    "url": "",
+    "testo": "Infine, per la sezione Auto e Motori non risultano aggiornamenti di rilievo in questa edizione. Le auguro una splendida giornata, Signore, resto a sua completa disposizione.",
+    "url": "https://news.google.com",
     "audio": "audio/audio_5.mp3"
   }
 ]
