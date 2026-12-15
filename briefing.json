@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. La temperatura attuale è di uno virgola sei gradi, percepita meno uno virgola quattro, con massima a dieci gradi e nessuna pioggia prevista. Nessuna nuova email non letta.",
+    "testo": "Buongiorno Signore. Stamattina siamo sotto zero, ma la giornata sarà asciutta fino a dieci gradi di massima. Nella posta le segnalo solo l'avviso di Apple per l'addebito iCloud tra sette giorni.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Passando allo sport, il Napoli pareggia uno a uno contro il Milan. Hojlund ha commentato la gara sottolineando la necessità di migliorare ancora il proprio rendimento.",
-    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4zV3ZEMmlZYnJRX1RzTWxVVUdieFJSdnFyZHJhOGNENk9ONWdrWklwYmw0MEg5bFVsblJOV1pWMHpvMVJ1dTRXdnpheDFvQVRFSkNnbmxodGZJRHlmel95S2YzM1k?oc=5",
+    "testo": "Passiamo allo sport. Per il Napoli arrivano buone notizie sul post partita contro la Fiorentina, mentre Gila difende la squadra ricordando che la classifica non rispecchia il reale valore azzurro.",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQaUZsUG9TalNvQktTSGxoVVMxS0N3NVJVMU1oVTVKRGN3WW00ajY5MmdnU2dWREFyVWlVWjlKTmpST2NmQzlHdmZfNlljWDZhNFZyelYzOVlmVUp0SkJIU0xsRlVhVlUyaEZXaTBEMmw4M0ZlUDhhQXlQUTNEQ2RjQjJmcVRlb25uendhVHNfSzlTU29aU054eVFBSU5tNDh0MFdYdEs0OFJJdnpt?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Per la cronaca italiana, emergono novità sull'eredità Agnelli con un giallo sui quadri e indagini sui fratelli Elkann. Intanto Sara Curtis risponde agli insulti razzisti ricevuti sui social.",
-    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOclpRQmVHaV9paC1pTlFUMEdDSWRZaHdyeHZ0ei1qTTkxNXRWcHYtOWJjQ3dWOWt1S2lhUUQtX0FUang0SlVKcXJTNDcxMVZuQXJ1a0FzbVZWalViblpfV1hxelJ5bDFlSFk2b1QxSllTUlZuY2NDTVppRnNoSHctZUFQcmZuZUVNcHJGUkxjMGRnNF9PRGo5bndzX0hxUlJCako0djVMeHkwNGNZTVdRcXJELXhjMmdzbkIyV2JqVVcwWjN4YUphTmE1cVdXYWdVTktNOTIxZW1DMmFmM3c?oc=5",
+    "testo": "Spostandoci sulle notizie italiane, l'Under diciassette festeggia il trionfo al Mondiale prima della sfida decisiva. Intanto, un nuovo indice delle Nazioni Unite posiziona l'Italia al trentacinquesimo posto nel rapporto con la natura.",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQ2ttWmpYQ0ZsT0tvcmJ0cEFOMnZ6SUxpb2xQVGdkZkxGTU56Y0FZa25nQmc2c25NQy1uWjBiTnpXWEZHWGVqRnpYWkdsOG5zeVM4Z2NLWWdoZXFRVHFkbnEzT2ZnLUI2RVlPSElPNUlLQ1pVVnlCdUZ2NEVCRkpjYlppYV9lSlRlaGc3VVJKMi1ZNk40eGdmM3FTRnE5dlY3dkdYNnE4QmVYeHd5b1JyZmd6ZFQ?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Nel settore tecnologico si fa il punto sui visori per il metaverso nel duemilaventisei. Inoltre emergono dettagli sui futuri Samsung Galaxy S27 e S28, attesi con batterie più capienti.",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBSYXV6QzFyREZfZFZUWEdkbXFfSmRtbTZjRy1BMm1YRlhrRk9rWVZwQTlXd3JTSVVoR0lnYlN0OGN1MmxVZHhVVG82ek53dW50bC16QlJxbEVJN0t3RkdzTFdoVlJNaHQ3T3FLUWhycw?oc=5",
+    "testo": "Sul fronte tecnologico, attenzione ai costi dei computer, i prezzi sono in forte aumento con rincari superiori al tredici percento nell'eurozona. Bene invece l'iniziativa Eniverse per trasformare ricerca e tecnologia in imprese.",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZWFsM2tUNzh2dXQ2UE5Ed0JSRGlxYV9xeU53WHZTbXlrak05TGRuTGJOdXhoQ1BLUjZrQXN5aFJSNjVKQkw3eTI2a1QyUmlHc0o4RE5XUEZHSEZfWERUQWtHOERqQ2J3cVdIaW1tejJRaHJwSldsYVpHalNGZDgyLTRST1NxYnp4bllCRm80azNtZlFjRTZtYTJ5ZUhaZ2ZHZjJGamRsMlZoRFF1MVlIRg?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Sul fronte intelligenza artificiale, OpenAI presenta GPT sei punto tre Astra, capace di superare Fable a costi ridotti, e pubblica dodici articoli di matematica realizzati dal modello.",
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9aaW9wM3BxVC1oeFJHVnVoY3M0LVIzYWZ4WURwUGxqdE1reW5obFdRN0c2ZWthSjJnYWRnMWVpMDNuVDJRMlZ0MHk2MHM0MDNiTUJSd1NDcllRVGRXM2c5b1NnVU4wTXM3Qnd1aDQyczRnM0N0WS1LZFJSVThEOWc?oc=5",
+    "testo": "Per quanto riguarda l'intelligenza artificiale, OpenAI lancia Skydive per far interagire ChatGPT direttamente con il Mac mentre si parla. Al G20 si discute invece di sicurezza informatica, tra reti fragili e nuovi cyberattacchi.",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONTJVSmJmdEhsZWpyLUFNYUE0Sy1TRTZtUUhqb2R4dzludGdwdWZXbzRaQ2hSSmFRTFJQMEFFRjMwLVEyN24wdE50QnpoX2thcFV2M2lqemlSaWdHNWNKNjZ6Ylh0OHdwUk5CRl9seXBKeVQydU9DNk8yN3JobkRJNlEwRmZ0cG5wcE9N?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Chiudiamo con il mondo dei motori. Motor1 ha raccolto in una rassegna le vetture più belle di questo duemilaventisei, celebrando i migliori design automobilistici dell'anno.",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA0bEhnOVA5MEY4cVcwREtSS2ZnWEJnUUFTYTMwdDEzUUo1LU03Wi1qbGVCLVhHLWc3Q1pUYmUxRXdoVkVBYXZQNE42NzF2dHF5Yk5BdlJhVjVnRjZpQUF5eVo3STZ5c2lPdk51YnhhTWFzZE1YcWc?oc=5",
+    "testo": "Concludiamo con il settore auto e motori, dove oggi non si registrano notizie di particolare rilievo. Le auguro un buon proseguimento di giornata, Signore.",
+    "url": "",
     "audio": "audio/audio_5.mp3"
   }
 ]
