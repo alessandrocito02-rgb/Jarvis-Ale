@@ -1,37 +1,37 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. Stamattina siamo sotto zero, ma la giornata sarà asciutta fino a dieci gradi di massima. Nella posta le segnalo solo l'avviso di Apple per l'addebito iCloud tra sette giorni.",
+    "testo": "Buongiorno Signore. Fuori ci sono circa tre gradi con cielo asciutto e nessuna pioggia prevista, fino a dieci gradi di massima. Nessuna email importante nella sua casella di posta.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Passiamo allo sport. Per il Napoli arrivano buone notizie sul post partita contro la Fiorentina, mentre Gila difende la squadra ricordando che la classifica non rispecchia il reale valore azzurro.",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQaUZsUG9TalNvQktTSGxoVVMxS0N3NVJVMU1oVTVKRGN3WW00ajY5MmdnU2dWREFyVWlVWjlKTmpST2NmQzlHdmZfNlljWDZhNFZyelYzOVlmVUp0SkJIU0xsRlVhVlUyaEZXaTBEMmw4M0ZlUDhhQXlQUTNEQ2RjQjJmcVRlb25uendhVHNfSzlTU29aU054eVFBSU5tNDh0MFdYdEs0OFJJdnpt?oc=5",
+    "testo": "Passando al calcio, per il Napoli arrivano informazioni sui biglietti della stagione e si parla di Cajuste in difficoltà in Spagna. Intanto per la sfida contro la Fiorentina spunta l'ipotesi Gnonto.",
+    "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxPbGg5ck5GdWpjcGhwNlZIY3llNkNDZndEOEF4RGVaSGRQSGEtZEJhdW5NSm85OHFMX2JseXdiMExCbXl0WHNfcWxEQlRzcks4VU9XbnBJNmFXbXEtbHg5VGk2eVFLYnNiWVpvSEprTFR2V0ZGSWtIbTlQek02Z2ZLQl9rQUVxa2xEeERzS0tZeXB1R3NtZnd0a0puTjZvbzFWbmk0ZG1UQ2dMN0xFNk5OX2ZudFlST0I0TjIwMkliRXRLcTBfOW1ETFlJNjRQTEF1ekw2dEN3LTRpSUR0TEtyYzg0SV9RdXhNb1I5bkdwbWQ3TGNkQ25TUlBNaTZSZDdFdVRIWHdjbWpTX05MdmtNN2c1OWktcExfaUJnMXlnUVRXUERZSFQ2ag?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Spostandoci sulle notizie italiane, l'Under diciassette festeggia il trionfo al Mondiale prima della sfida decisiva. Intanto, un nuovo indice delle Nazioni Unite posiziona l'Italia al trentacinquesimo posto nel rapporto con la natura.",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQ2ttWmpYQ0ZsT0tvcmJ0cEFOMnZ6SUxpb2xQVGdkZkxGTU56Y0FZa25nQmc2c25NQy1uWjBiTnpXWEZHWGVqRnpYWkdsOG5zeVM4Z2NLWWdoZXFRVHFkbnEzT2ZnLUI2RVlPSElPNUlLQ1pVVnlCdUZ2NEVCRkpjYlppYV9lSlRlaGc3VVJKMi1ZNk40eGdmM3FTRnE5dlY3dkdYNnE4QmVYeHd5b1JyZmd6ZFQ?oc=5",
+    "testo": "Dall'Italia invece arriva il risultato della Coppa Italia, dove il Bologna supera il Palermo ai rigori grazie a uno Skorupski decisivo e conquista i quarti di finale.",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOM3B3eUdzUUhoVGYtNDFqWEhfcjJNcW00VHpIaXFZekdPQXVRRFZ3dXllSW5sTlRqNGt4RjZMRG9kbi04VzFvazJqR3dwRzJ4M2NZVDlrbVE1UW43MXBaam51aURjdDFzSkVjRFlDOUxiNEtkUzNDQTdYb29MdWpJRVU5YlRYTHhuOWx0WGlwY2UyQ01HTV9qRXlmM3dNS3Q1M3FMQ3prR29xTE1fcXphVQ?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Sul fronte tecnologico, attenzione ai costi dei computer, i prezzi sono in forte aumento con rincari superiori al tredici percento nell'eurozona. Bene invece l'iniziativa Eniverse per trasformare ricerca e tecnologia in imprese.",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZWFsM2tUNzh2dXQ2UE5Ed0JSRGlxYV9xeU53WHZTbXlrak05TGRuTGJOdXhoQ1BLUjZrQXN5aFJSNjVKQkw3eTI2a1QyUmlHc0o4RE5XUEZHSEZfWERUQWtHOERqQ2J3cVdIaW1tejJRaHJwSldsYVpHalNGZDgyLTRST1NxYnp4bllCRm80azNtZlFjRTZtYTJ5ZUhaZ2ZHZjJGamRsMlZoRFF1MVlIRg?oc=5",
+    "testo": "Sul fronte tecnologico, mantenere attiva Wikipedia sta diventando sempre più complesso, mentre nella ricerca l'Europa rischia il sorpasso cinese. Rinnovata inoltre la partnership tra Fanatec e Polyphony Digital.",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRmIyVFR4dWJPbTV5VlZraHI4TVRDZ05KejNCaGt2LWpFQldyQUp4RDU3MzY4NTh4cEN4STQ0QnQ2UGM5MF9DSWRteldteXVVSWg2dURPXzNYeW5mblJlaXl1V1BEc1BlNF9GSjJaeUUtOU5DaHJ3WUVmTWw5S19jeGVvUXVUQVRDQlZTMnE3QU44U1N5ZEMzTUhFMlpxaUVLb3BvM3ln?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Per quanto riguarda l'intelligenza artificiale, OpenAI lancia Skydive per far interagire ChatGPT direttamente con il Mac mentre si parla. Al G20 si discute invece di sicurezza informatica, tra reti fragili e nuovi cyberattacchi.",
-    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONTJVSmJmdEhsZWpyLUFNYUE0Sy1TRTZtUUhqb2R4dzludGdwdWZXbzRaQ2hSSmFRTFJQMEFFRjMwLVEyN24wdE50QnpoX2thcFV2M2lqemlSaWdHNWNKNjZ6Ylh0OHdwUk5CRl9seXBKeVQydU9DNk8yN3JobkRJNlEwRmZ0cG5wcE9N?oc=5",
+    "testo": "Per l'intelligenza artificiale, Google e il New York Times stringono un accordo sui contenuti. Al G20 Trump la definisce una sfida tra Stati Uniti e Cina, mentre i colossi del settore fermano una rete russa.",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9hWlJ3SjBkejQyMDVHTHFZcDZXbXJ6aVlobGlWYWkxNklmMmpXbGZVX0N6bkRzMEUxVFhhaUk5Z2k2UExPVUxackE0cUVkckhaZVNuTlhBemh0bGJVbzEzRHZXUlNJeEd5MUFPWF9vSEdlLVU?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Concludiamo con il settore auto e motori, dove oggi non si registrano notizie di particolare rilievo. Le auguro un buon proseguimento di giornata, Signore.",
+    "testo": "Infine, per quanto riguarda il mondo di auto e motori, al momento non ci sono aggiornamenti o notizie di rilievo da segnalare per oggi, Signore.",
     "url": "",
     "audio": "audio/audio_5.mp3"
   }
