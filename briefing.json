@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. Fuori ci sono circa tre gradi con cielo asciutto e nessuna pioggia prevista, fino a dieci gradi di massima. Nessuna email importante nella sua casella di posta.",
+    "testo": "Buongiorno Signore. Oggi la temperatura si attesta sui dodici gradi con una minima intorno a un grado e nessuna pioggia in vista. La posta elettronica non presenta messaggi urgenti.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Passando al calcio, per il Napoli arrivano informazioni sui biglietti della stagione e si parla di Cajuste in difficoltà in Spagna. Intanto per la sfida contro la Fiorentina spunta l'ipotesi Gnonto.",
-    "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxPbGg5ck5GdWpjcGhwNlZIY3llNkNDZndEOEF4RGVaSGRQSGEtZEJhdW5NSm85OHFMX2JseXdiMExCbXl0WHNfcWxEQlRzcks4VU9XbnBJNmFXbXEtbHg5VGk2eVFLYnNiWVpvSEprTFR2V0ZGSWtIbTlQek02Z2ZLQl9rQUVxa2xEeERzS0tZeXB1R3NtZnd0a0puTjZvbzFWbmk0ZG1UQ2dMN0xFNk5OX2ZudFlST0I0TjIwMkliRXRLcTBfOW1ETFlJNjRQTEF1ekw2dEN3LTRpSUR0TEtyYzg0SV9RdXhNb1I5bkdwbWQ3TGNkQ25TUlBNaTZSZDdFdVRIWHdjbWpTX05MdmtNN2c1OWktcExfaUJnMXlnUVRXUERZSFQ2ag?oc=5",
+    "testo": "Passando al calcio, il Napoli esce dalla Coppa Italia ai rigori contro la Fiorentina. Dopo un lungo confronto in lounge, De Laurentiis starebbe valutando l'esonero di Allegri.",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQc1dVcURKMjZSMi03TTJXUk9zYnRjN0VybWRZdU95LUZjZWVZcW93NTZFbWRJc0FIZnVyenQyQUFiSFlpUWFENUJjV2ZfcGhSRUZmbEN0LUkzeTFjWUVsQ0FZeGFOb2hlem1fU3B2N0x3WGZaemJra25PempCdFdIazctSFRDeWVUdTd0WGRIbnhSTzRTN3hoWA?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Dall'Italia invece arriva il risultato della Coppa Italia, dove il Bologna supera il Palermo ai rigori grazie a uno Skorupski decisivo e conquista i quarti di finale.",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOM3B3eUdzUUhoVGYtNDFqWEhfcjJNcW00VHpIaXFZekdPQXVRRFZ3dXllSW5sTlRqNGt4RjZMRG9kbi04VzFvazJqR3dwRzJ4M2NZVDlrbVE1UW43MXBaam51aURjdDFzSkVjRFlDOUxiNEtkUzNDQTdYb29MdWpJRVU5YlRYTHhuOWx0WGlwY2UyQ01HTV9qRXlmM3dNS3Q1M3FMQ3prR29xTE1fcXphVQ?oc=5",
+    "testo": "Sul fronte nazionale, i nuovi dati Istat sul minimo storico delle nascite accendono il dibattito politico. Intanto a Brosso spicca la storia del guardaparco più giovane d'Italia.",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNd3F3ZUczQld0Wkp2amhkSTZaUkRKdzVrNjA3U2RSWDJxc19zaXZQcXptMjVYN3dTYkZGUnFWdHJ2S3R6QjhJeF9HRVIyVzhnQUI0RC11MV93Q2lMaWJSMnRJVzlBNmFKLTVKRHI0aFAzRFNRX0c0SWgwWE9iQURUWXJiNFBOcFJwRzFiWmhDYmZRMGhoU1NxUG9ROThtQklJVC1QYkdBRHQzZE9KcGlNd0VRZUkxRm5LeWVMVVB2WjJJb1lvRkNhVTNFOFdkRnd2dFlnNFdWTWZoSXA5XzVZ0gHkAUFVX3lxTE1OVjlGbVZJTERDSk5yM2FQVjl4X01Ic2pOUVhNR25PQVhzdHcwWFd6OXBJOC1Yd09yVExqQnBPdlhNZktUTFhhWGZaNWp0amNlUlFTQ2tuTk8td2dyNUpxRGh6QXJ4LWNmamJTaFpCdlpSd2RaTGhkeFZ3YkpkY2V1MW5HaU5SRXZrUHQtd1hmc0hmeFhaS05PSWt0R0RQTXptcUZhS2k3ZC1wcDRaSlFTZEI3WkJxT2hrSjc2WlhCVVBvV2tKMVJCaUdDRTUwTUdkSzAwXzVXVmY1RDZiRzBBSmtRQQ?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Sul fronte tecnologico, mantenere attiva Wikipedia sta diventando sempre più complesso, mentre nella ricerca l'Europa rischia il sorpasso cinese. Rinnovata inoltre la partnership tra Fanatec e Polyphony Digital.",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRmIyVFR4dWJPbTV5VlZraHI4TVRDZ05KejNCaGt2LWpFQldyQUp4RDU3MzY4NTh4cEN4STQ0QnQ2UGM5MF9DSWRteldteXVVSWg2dURPXzNYeW5mblJlaXl1V1BEc1BlNF9GSjJaeUUtOU5DaHJ3WUVmTWw5S19jeGVvUXVUQVRDQlZTMnE3QU44U1N5ZEMzTUhFMlpxaUVLb3BvM3ln?oc=5",
+    "testo": "Spostandoci sulla tecnologia, gli esperti riuniti a Lugano invitano a prepararsi fin da ora ai possibili rischi legati alla combinazione tra computer quantistici e intelligenza artificiale.",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMjgwa3BiQUhHY1JKejNHSHZHN1pmVDJqS2UtRFBSbGdPc2t5dnFQWFdUNGpQcHBKanA1Rm9CWTJvekI0dzhXYTRwdVRVX2lOZHVCdjB2ZWk5MWUtLXk3QnhRNG5XVm9EeHh1blN4RDluQkhTNndtbHBqTmFDWlZvT2RKV2VFdlNqaFItX2RSODN2MzNPRVVzczB4YXBOWFRrSkE?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Per l'intelligenza artificiale, Google e il New York Times stringono un accordo sui contenuti. Al G20 Trump la definisce una sfida tra Stati Uniti e Cina, mentre i colossi del settore fermano una rete russa.",
-    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9hWlJ3SjBkejQyMDVHTHFZcDZXbXJ6aVlobGlWYWkxNklmMmpXbGZVX0N6bkRzMEUxVFhhaUk5Z2k2UExPVUxackE0cUVkckhaZVNuTlhBemh0bGJVbzEzRHZXUlNJeEd5MUFPWF9vSEdlLVU?oc=5",
+    "testo": "Proprio nel campo dell'intelligenza artificiale, quattro stati americani hanno fatto causa a OpenAI, Anthropic, Google e Meta chiedendo verifiche sui modelli più rischiosi prima del lancio.",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQX25jUXcteDdwbzVrelNGSlFyTGhBcElZcXlTRFE3WlR0Q3dXQms4cjJxbjB0c0hqaVdJWDdqTXhUV0t1WWVaQndGT2YxdzJOTWVXRE0xTF9UVmFjZTdrcGtkM1d0cUdoX3o3OTVnY2NpeVpaa2hZM1JfZjU0ZE52RkR3?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Infine, per quanto riguarda il mondo di auto e motori, al momento non ci sono aggiornamenti o notizie di rilievo da segnalare per oggi, Signore.",
-    "url": "",
+    "testo": "Chiudiamo con i motori e uno sguardo al futuro, grazie alla panoramica completa su tutte le novità automobilistiche e i nuovi modelli in arrivo nel duemilaventisette.",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE13bGF3ekxwUFhINnhfMzREbUppejJ6MDB0ZVZqbWQ2UE9uZV9FbEtiVTMtVzdDT0lBQ2FOT0RydjlaUUhfQ0FqSTNjOHg4WlBsVVNmU2lQVFhBZGVWVHhkM3licHpFMGY3ZFR6N3VJWk5Ma0k?oc=5",
     "audio": "audio/audio_5.mp3"
   }
 ]
