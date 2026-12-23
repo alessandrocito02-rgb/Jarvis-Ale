@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. A livello meteo abbiamo circa undici gradi, una massima di quattordici e il sessantatré percento di probabilità di pioggia. Non ci sono nuove email non lette. Passiamo alle notizie.",
+    "testo": "Buongiorno Signore. Oggi abbiamo sette virgola sei gradi, con una percepita di quattro gradi e scarse probabilità di pioggia. Nella sua casella di posta non ci sono comunicazioni urgenti da segnalare.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Partiamo dal Napoli Calcio. Mentre Il Foglio dedica un elogio a De Laurentiis, dal Brasile spunta un'occasione per l'attacco, ma tengono banco le parole di Allegri su Rrahmani e De Bruyne.",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOVVkzVHVBQ1FYZXAzVHJ0ZEZUT1FoV2lKQjZNYTM3eEVHaHlMYW9fcTc4bkM4WWQ2eXU1T3lDbDJUU2ZxTDhmVHFuZzhFTGxHdm9CSXNVYUlXOXFESnFzUlM5Y3h0S203MkVRcHBJTnNRTzNLSXlUVmVQRk1ETnpYRVJpNFBQeExOeGRSUFhMdW11X19ORWYxVEZlRnMtdkxlN0htYzBPRHlGaU12dV9mNk5KRDkwclpaWGt3TVNnMXRKZVFUNXZWd193?oc=5",
+    "testo": "Passando al Napoli Calcio, si valuta il possibile ritorno di Rao dal Pisa nel mercato di gennaio. Nel frattempo Manna osserva tre giovani talenti della Serie B per dare continuità alla squadra.",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVkVnYlJ4MVd5V0ZqdmY0QmhMci1tTlVRckZNU21PYVlxcTNrem1qdmlVLXhDUmNRdUpac3pka2FPVXZQM01IWkhhbUU1SS1yWHdZUmNzUEN3aGhMeG1waGxtNmp0V19IQ1ZKVmFXQXNwR3lvRXhmT3JVOVpsNG1WWHJtczc3RHpVTkw5RjNzbE5aOUcwM0UxV1AyNDM3dGdZUF9HNzMzNFJ5LVdEVnpyaFEzbU9DdUstMGJPQTBXdGpiQdIBxwFBVV95cUxNa3ZkRERjV2FUdHZONklaUWdJV0NqakdKV3VLVExBRU5Xdnh0RkYtQmZlem5ISmdlMC1saUtKTjhXYlQ1bWFyeTg0WXlVbjNLY3FJdFlyZTVGLXFGUDV4dGo0OGN0eVV1OE0yaU9nSTF6VS11RklXTDFUOVZMS3lldkw1TlVIRm8wQlphbG9Ja1BlSHByMEFweU1KcWNVb2lEQ2FTaU1Cbmsyd3N6UWhzWjctZC1tRmtzSHpNMWFhS3BaZjZjaUVr?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Passando alla cronaca italiana, i giudici sul Ponte Morandi non concedono scusanti a Castellucci. In Vaticano invece Papa Leone quattordicesimo ha ricevuto Kimi Antonelli, mentre Baglioni aggiunge una data in Puglia.",
-    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdnRWLVNiUlVBTm1zcE1XTWJZUmhEcDdqemhqQmF1ZnhYR1JJMzlKYTFLWlR0Q1h0dWRJZTh3N0Q4V2VmbnQteG5BaGVUMU8yQmNhb1QyVWtVVHFiMWpQRG5iYzBxZWNwUFpGak9mdXVzM0Z6b1l3bm9UaUVRanB1QUI2UXVFaVlRTy1WTzJOVG01M0dpS0tNbWpVdmtVamdUbDF0OGF1dE14cHp4N1RPVEVWR0R1WlpuMnkxdzFkY1FGRDQ3NTQ5bTFWR3FyZnBWU0JucnItRzQwUEk?oc=5",
+    "testo": "Sul fronte italiano, tiene banco la politica con Calenda che non esclude un appoggio al centrodestra tra le frenate degli alleati e lo scontro con Renzi. A Milano invece Poste Italiane promuove il confronto generazionale.",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOSFRnUlJVeW9POFlVbjduTTV2NFFoZzE4UW8yWDBHN010VXFzNHVjTmY5c1ZhNEdmRFJWS21EdW1fdmMwUXZ1cFpWS2hCVEVJQTdXNzB4R0VESWN2X2ZGdEVOcmppNm9OZUg0aGhSaURpeTNhZmtPd3ZId2FrOXl1d2lGR1F5YWlEWFVSZzl0Q1N4MW9VRlcwQjNQSWFlWXp5ekZFdVNwdHU5aFF6bnBRQnZoZHF3SWFyYTZfQTNMaHZHdEgwYWsySkxYSExDYnBwOW10ZXN5V3VzNnI30gHiAUFVX3lxTE82V2xjUXZ2QWlQR2hCMDB4MjFZTkQ2N0h5emtzaTlwU2p5MjJfemhTNXRWQ25BcUJyUHltZDN3dm9EOWpXNWQ1bk9Cb2pGTGtaeTYtYzRvdnU0UzN4QVJkWkVsSmZkeGgyNEdvZk9WNEd6UUtSODYzczBCeTdkNjlIbXhNZWhwRXBFNVlhVWpXdWRwRjNlekJieHBIdFd6bHBTc2dDTThGYkhjZjJUT1JMN3lCWW85VkFIUWt2dWFiT1FTZ21CTi1EVzlwOTFkYnJfTzdUd3Mzd0U2MlRvUzdqZ0E?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Sul fronte tecnologico, Samsung prepara un cambio di strategia per il futuro Galaxy S27, puntando a riconquistare il mercato attraverso nuove soluzioni hardware e servizi avanzati basati sull'intelligenza artificiale.",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSDNIaHB0QnJDM05yS3BlNHBCclRBR3JZZXp0VE1pVzR6eW5tZk1yM01UdGNmM2IxX2FPM2p6MkVXVFVSOE9fQ3RhenF1QjcyeHNxZ2FuX0RhNVhCQ3F3ZHZEMk96N1hSTjVfdUZMRkR5UENMU0lhbEsweUVsNnJxT1lraXliUXk3dWw2ZlNHZnhmdEhxSHVFT29qSTZvaThxWWdoWA?oc=5",
+    "testo": "Per quanto riguarda la tecnologia, Samsung si prepara a lanciare un nuovo pannello QD OLED. Questo schermo promette di raggiungere una luminosità record di cinquemiladuecento nit.",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZjhIRWltTFJEVUV5ajBTcFZMRmhPclZET2tVUFZhSGtzWmJYOVoxMzVObENQV1poNktkcTgyaXhjYXItdkRQOG9MRzR3QWxtVDcxbkd2QjhSZ0cwUllsY3hKd2FEckJmbmlMRVR6aXprMVBIeWpnZ3lMdWRUa1V2WWF0ODlzTXpXdFVyaHlkb0cyYml1MTdVZ2E4VkdLQmlUcXc?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Rimanendo in tema di intelligenza artificiale, OpenAI fa parlare di sé tra CPU progettate da GPT Ada, agenti sperimentali disattivati per comportamenti insoliti e un possibile assistente integrato sui dispositivi Galaxy.",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0xYkJpWGV3WFl6dTVrZkhFMVZZV3l6RVVNNzliOVR1UXBrNFRuUHFMazQ5dHR0bDFYUkNfdG01VWY4RFlIRWo0TjdrMUp3dWVPQmg4NEotMUQxT0hSTXd1emtNNnVfX2tOeU84aGJBd2N6VFJkOVRF?oc=5",
+    "testo": "Nel mondo dell'intelligenza artificiale, Google presenta Model Specializer per addestrare sistemi senza scrivere codice. Intanto si discute del progetto Voyager di OpenAI e dell'approccio cauto dei laboratori sui rischi crypto.",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUVFhT1JmSGFCaFlfZnZJT1pQOHozdVFFaGtKbk9nc3E3M1FJX1FydndfcDFvNUNLRXFha2Q1bUJXVlBKM3EzNGt3Q25DMmo3M0hRelN6VGtpZmRucVJrenphSTRhOTAxanNzLVNlOHhZUU15a1I5eDZWWGgyQmhFYXZPN1dwVVMtQ0t4bzdqbTh1TEE2dTZoajZBYnlaZw?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Chiudiamo con i motori. Motor1 passa in rassegna tutte le nuove BMW in arrivo e segnala un'asta da capogiro con una Ferrari da otto milioni e la celebre KITT di Supercar.",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9wRTd0SmpYenNtTGhPa2xhakY2U3Y2QngzUHZMS0h4R094cUlPQ2NGaC1URUkzNTBiREFMWjZTcEwxNVNIb3dadElUa3o0MW1jeFMwU2pqaHE5TjZ1TTg1eU9TemRORFQzb3FnYjVRdnAtb1hhZC12Tg?oc=5",
+    "testo": "Chiudiamo con i motori e l'arrivo di un nuovo SUV che punta a sfidare direttamente marchi come Audi, BMW e Mercedes, distinguendosi soprattutto per la qualità dei suoi interni.",
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA1X3lsc3hiclFMTnNnZGlvMHdGUmJWa3djclFtZlVYejVJOEJLUVFpMnlhcVdDMDJQNUdqMTEzbnBhRUpkTV9ReTFWVmp4X3VtUlNIQXBGWTgwa2JZSXhZQU1yRVRzcDN0T3V4dUZMWHl2MkR4UTJ5N09kNG1VZjg?oc=5",
     "audio": "audio/audio_5.mp3"
   }
 ]
