@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. Oggi abbiamo sette virgola sei gradi, con una percepita di quattro gradi e scarse probabilità di pioggia. Nella sua casella di posta non ci sono comunicazioni urgenti da segnalare.",
+    "testo": "Buongiorno Signore e buon Natale. Fuori ci sono otto gradi, percepiti cinque e mezzo, con alta probabilità di pioggia. La casella di posta non presenta comunicazioni urgenti.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Passando al Napoli Calcio, si valuta il possibile ritorno di Rao dal Pisa nel mercato di gennaio. Nel frattempo Manna osserva tre giovani talenti della Serie B per dare continuità alla squadra.",
-    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVkVnYlJ4MVd5V0ZqdmY0QmhMci1tTlVRckZNU21PYVlxcTNrem1qdmlVLXhDUmNRdUpac3pka2FPVXZQM01IWkhhbUU1SS1yWHdZUmNzUEN3aGhMeG1waGxtNmp0V19IQ1ZKVmFXQXNwR3lvRXhmT3JVOVpsNG1WWHJtczc3RHpVTkw5RjNzbE5aOUcwM0UxV1AyNDM3dGdZUF9HNzMzNFJ5LVdEVnpyaFEzbU9DdUstMGJPQTBXdGpiQdIBxwFBVV95cUxNa3ZkRERjV2FUdHZONklaUWdJV0NqakdKV3VLVExBRU5Xdnh0RkYtQmZlem5ISmdlMC1saUtKTjhXYlQ1bWFyeTg0WXlVbjNLY3FJdFlyZTVGLXFGUDV4dGo0OGN0eVV1OE0yaU9nSTF6VS11RklXTDFUOVZMS3lldkw1TlVIRm8wQlphbG9Ja1BlSHByMEFweU1KcWNVb2lEQ2FTaU1Cbmsyd3N6UWhzWjctZC1tRmtzSHpNMWFhS3BaZjZjaUVr?oc=5",
+    "testo": "Passando allo sport, il Napoli valuta il sostituto di Meret per giugno. Intanto si parla di una possibile rivoluzione in panchina con Simone Inzaghi nel mirino di De Laurentiis.",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRFZIYmhOWmRUME91ZDRyM2pKSDRSRHpYNzVvazRhMWw4TkNjb21fdEFiVjlmY1pwV0o2aDVPTV9DcnhQb2U1YktiVG1leTczckJXT2R5NmhIMVFVRVd4WEExQWZ3UWZWQmxNYXZCTVBNbkRCTS1WbXlMUDgwOHdqVXdoX0xFdWo3NTRHUjF6MlVIRFRESGhMa192TXByZ1hMNjNjbXZmdVJVMkRrbEdOckV4LUdGb3lrMUx0RFNMQ05ZMTJKUHc?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Sul fronte italiano, tiene banco la politica con Calenda che non esclude un appoggio al centrodestra tra le frenate degli alleati e lo scontro con Renzi. A Milano invece Poste Italiane promuove il confronto generazionale.",
-    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOSFRnUlJVeW9POFlVbjduTTV2NFFoZzE4UW8yWDBHN010VXFzNHVjTmY5c1ZhNEdmRFJWS21EdW1fdmMwUXZ1cFpWS2hCVEVJQTdXNzB4R0VESWN2X2ZGdEVOcmppNm9OZUg0aGhSaURpeTNhZmtPd3ZId2FrOXl1d2lGR1F5YWlEWFVSZzl0Q1N4MW9VRlcwQjNQSWFlWXp5ekZFdVNwdHU5aFF6bnBRQnZoZHF3SWFyYTZfQTNMaHZHdEgwYWsySkxYSExDYnBwOW10ZXN5V3VzNnI30gHiAUFVX3lxTE82V2xjUXZ2QWlQR2hCMDB4MjFZTkQ2N0h5emtzaTlwU2p5MjJfemhTNXRWQ25BcUJyUHltZDN3dm9EOWpXNWQ1bk9Cb2pGTGtaeTYtYzRvdnU0UzN4QVJkWkVsSmZkeGgyNEdvZk9WNEd6UUtSODYzczBCeTdkNjlIbXhNZWhwRXBFNVlhVWpXdWRwRjNlekJieHBIdFd6bHBTc2dDTThGYkhjZjJUT1JMN3lCWW85VkFIUWt2dWFiT1FTZ21CTi1EVzlwOTFkYnJfTzdUd3Mzd0U2MlRvUzdqZ0E?oc=5",
+    "testo": "Spostandoci sulle notizie dall'Italia, è scoppiata una bufera sulle dichiarazioni della guida di Gucci. Dal Vaticano invece Papa Leone quattordicesimo rinnova la speranza per una tregua tra Russia e Ucraina.",
+    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPeHJCN1hLQ3pzRkRRYTM0XzBKNzZTVThOSUVVMlk1NUZQTG4ydERBbDBjY1RFY2o0NS1Vam5YX1NxWGRwQ3VycXl4MUJQXzBKR3hmNEQ4ajRZd1RqczZPOUpZaWRMZVpwRHlHZ00zV1dScGE2WDFWY3pEekZlN3JvbU1kOHk0S1hOdEp5VlNGNTRCS3JFWmRpdXB3QlMyX0drZmZZLW80d3F3YlhrMTNBWEsxeThlZUhEdlJpTlN4R0pKcnN5RmNoM2VxdU4zdTVvMWQ3N293N3RtOEg3MHNLUGxWd3ZQMnRJbm90dVdyN2c4ck5aRDVr?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Per quanto riguarda la tecnologia, Samsung si prepara a lanciare un nuovo pannello QD OLED. Questo schermo promette di raggiungere una luminosità record di cinquemiladuecento nit.",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZjhIRWltTFJEVUV5ajBTcFZMRmhPclZET2tVUFZhSGtzWmJYOVoxMzVObENQV1poNktkcTgyaXhjYXItdkRQOG9MRzR3QWxtVDcxbkd2QjhSZ0cwUllsY3hKd2FEckJmbmlMRVR6aXprMVBIeWpnZ3lMdWRUa1V2WWF0ODlzTXpXdFVyaHlkb0cyYml1MTdVZ2E4VkdLQmlUcXc?oc=5",
+    "testo": "Nel settore tecnologico, cresce l'attenzione verso data center più sostenibili grazie a energie rinnovabili e raffreddamento intelligente. Un altro approfondimento analizza invece quali Paesi guidino la corsa ai computer quantistici.",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOd281b3Q2WW1qUllxUlFXSzJ4Z0lzTnJyVUwtc19oOWk5RHJhTlRrLTRCR01ycE9JY1djU0FoRzViWERTNTU2ekNJaEc3ZFozYjJFX00xelplbnN3a2RwTXpKb29aZGlad01pVXRIb3VVN1Jra0VvWkxOX0E3Rmt5ZXd0QlRUZGVsUEptbFFfcGZyb2h2V05IcmM0UFhIXzlrQ2M0ak1xTUh0ZHVsMWdKbA?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Nel mondo dell'intelligenza artificiale, Google presenta Model Specializer per addestrare sistemi senza scrivere codice. Intanto si discute del progetto Voyager di OpenAI e dell'approccio cauto dei laboratori sui rischi crypto.",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUVFhT1JmSGFCaFlfZnZJT1pQOHozdVFFaGtKbk9nc3E3M1FJX1FydndfcDFvNUNLRXFha2Q1bUJXVlBKM3EzNGt3Q25DMmo3M0hRelN6VGtpZmRucVJrenphSTRhOTAxanNzLVNlOHhZUU15a1I5eDZWWGgyQmhFYXZPN1dwVVMtQ0t4bzdqbTh1TEE2dTZoajZBYnlaZw?oc=5",
+    "testo": "Per quanto riguarda l'intelligenza artificiale, oggi non si segnalano novità di rilievo nei flussi di notizie. Passiamo quindi direttamente alle ultime notizie dal mondo delle quattro ruote.",
+    "url": "https://news.google.com",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Chiudiamo con i motori e l'arrivo di un nuovo SUV che punta a sfidare direttamente marchi come Audi, BMW e Mercedes, distinguendosi soprattutto per la qualità dei suoi interni.",
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA1X3lsc3hiclFMTnNnZGlvMHdGUmJWa3djclFtZlVYejVJOEJLUVFpMnlhcVdDMDJQNUdqMTEzbnBhRUpkTV9ReTFWVmp4X3VtUlNIQXBGWTgwa2JZSXhZQU1yRVRzcDN0T3V4dUZMWHl2MkR4UTJ5N09kNG1VZjg?oc=5",
+    "testo": "Nel comparto automobilistico, la Cina continua a ridefinire il segmento del lusso, mettendo sotto forte pressione marchi storici come BMW e Mercedes. Questo è tutto per ora, Signore.",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAtQVlTNjNmSlJ0SEREX2lyRUNVVlJRR3VIMUl6Y1VFd2E0NXJlYmJrOENycTNkVFNIMkR1SzhLZVUxMkI2T09uQ0MxdFMzeGRKcGNOQVE2RWdid1E5SmlNcktPcEVzVXRnVHI2LUFUdlJGbEFNd1E?oc=5",
     "audio": "audio/audio_5.mp3"
   }
 ]
