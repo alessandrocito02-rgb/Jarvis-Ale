@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore e buon Natale. Fuori ci sono otto gradi, percepiti cinque e mezzo, con alta probabilità di pioggia. La casella di posta non presenta comunicazioni urgenti.",
+    "testo": "Buongiorno Signore. La temperatura è di nove gradi con assenza di pioggia e una massima prevista di undici. Nessuna email urgente in posta, quindi iniziamo subito con le notizie sportive.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Passando allo sport, il Napoli valuta il sostituto di Meret per giugno. Intanto si parla di una possibile rivoluzione in panchina con Simone Inzaghi nel mirino di De Laurentiis.",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRFZIYmhOWmRUME91ZDRyM2pKSDRSRHpYNzVvazRhMWw4TkNjb21fdEFiVjlmY1pwV0o2aDVPTV9DcnhQb2U1YktiVG1leTczckJXT2R5NmhIMVFVRVd4WEExQWZ3UWZWQmxNYXZCTVBNbkRCTS1WbXlMUDgwOHdqVXdoX0xFdWo3NTRHUjF6MlVIRFRESGhMa192TXByZ1hMNjNjbXZmdVJVMkRrbEdOckV4LUdGb3lrMUx0RFNMQ05ZMTJKUHc?oc=5",
+    "testo": "In casa Napoli si avvicina la sfida contro il Parma, mentre sul mercato arrivano proposte per Beukema. La Gazzetta ricorda inoltre l'ultima notte europea di Maradona a Mosca. Dal campo passiamo alla cronaca italiana.",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWXZzazhVekpPeFRhTUdMaWFJLXd4eHpNNHp3VkNEd21rbzhsQkwtZDhNQTNHWGtpM0ZHbjVzQUlKVnFSbDhwSi1lY3QzSWhkMEloOHFYQU5PcHoyM1NFUWRoSERWT1JSZGtVRmlWYmpCbHJGa2ZIVGU4cGFQelBaYXBoRTQ0WHZNVVltQ3hyYTbSAZYBQVVfeXFMUGFhSmdLMFVoT3RLdW8tcjN0M1BUVmR6Zzhvak9vOTdLeFdYSDZKbHV2czVFckU2R1p4ZG1MS0QwaE1GdlM4Q3hFbnlUNGpaWGlQMTE2QVZBdUNkQnFPVnBVUWhRWFRDLUhTOUlqZ3RiUkhEZnBqU09ELU5kX3ozUV9pTUNpNDJUcy1QRExvd3hJQmdROGxR?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Spostandoci sulle notizie dall'Italia, è scoppiata una bufera sulle dichiarazioni della guida di Gucci. Dal Vaticano invece Papa Leone quattordicesimo rinnova la speranza per una tregua tra Russia e Ucraina.",
-    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPeHJCN1hLQ3pzRkRRYTM0XzBKNzZTVThOSUVVMlk1NUZQTG4ydERBbDBjY1RFY2o0NS1Vam5YX1NxWGRwQ3VycXl4MUJQXzBKR3hmNEQ4ajRZd1RqczZPOUpZaWRMZVpwRHlHZ00zV1dScGE2WDFWY3pEekZlN3JvbU1kOHk0S1hOdEp5VlNGNTRCS3JFWmRpdXB3QlMyX0drZmZZLW80d3F3YlhrMTNBWEsxeThlZUhEdlJpTlN4R0pKcnN5RmNoM2VxdU4zdTVvMWQ3N293N3RtOEg3MHNLUGxWd3ZQMnRJbm90dVdyN2c4ck5aRDVr?oc=5",
+    "testo": "Dall'Italia giunge una notizia drammatica: a Maracalagonis un incendio domestico nella notte di Santo Stefano ha ucciso tre familiari, salvandosi solo il figlio maggiore. Spostiamoci ora sul fronte tecnologico.",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQQ3k3ZUhNTk1yNmpGdkZZaFRTakNvRXdlLWozSVJzRDhpTVJsUlhMNHZZMDFGanhWN1hWQnlDZm54Y3FqWFRFRzdZQ2sxdW1mMjBJdDdlVkd4R1VmUkU3cDdEMFVxVG9JNklqYWtXRVYzWGRPSUtZZkJaS3BhQW5lOWpGZk5peGExMWsxWHRQNVVEWjR4Y0hTM25NYXRmYWFGZGlfX0dlbVdIT3VrT1kwanV2TDYtU00wdVE0ZjF2TjBwMmNKUmVZY0xGa1pIZVUyaFBCVERfSkhiTE1jR2taeUZhRFVaRjh6YWc?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Nel settore tecnologico, cresce l'attenzione verso data center più sostenibili grazie a energie rinnovabili e raffreddamento intelligente. Un altro approfondimento analizza invece quali Paesi guidino la corsa ai computer quantistici.",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOd281b3Q2WW1qUllxUlFXSzJ4Z0lzTnJyVUwtc19oOWk5RHJhTlRrLTRCR01ycE9JY1djU0FoRzViWERTNTU2ekNJaEc3ZFozYjJFX00xelplbnN3a2RwTXpKb29aZGlad01pVXRIb3VVN1Jra0VvWkxOX0E3Rmt5ZXd0QlRUZGVsUEptbFFfcGZyb2h2V05IcmM0UFhIXzlrQ2M0ak1xTUh0ZHVsMWdKbA?oc=5",
+    "testo": "Per quanto riguarda la tecnologia in senso stretto non ci sono aggiornamenti rilevanti nelle ultime ore, ma il mondo dell'intelligenza artificiale offre invece spunti molto interessanti.",
+    "url": "",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Per quanto riguarda l'intelligenza artificiale, oggi non si segnalano novità di rilievo nei flussi di notizie. Passiamo quindi direttamente alle ultime notizie dal mondo delle quattro ruote.",
-    "url": "https://news.google.com",
+    "testo": "Nel mondo dell'intelligenza artificiale, OpenAI, Anthropic e DeepMind perdono sedici dipendenti, mentre Amazon apre a sorpresa ai chatbot concorrenti. Re Carlo invita intanto a proteggere l'umanità. Concludiamo con il settore automobilistico.",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSFhiX3BYZUZfUWNoSlZsNVFlX2lOWFpfS0lpUVdNbDJacVd0c1E4M3FyNXlYSXV2VVVGcktsSlhDNUdOY29nOVZ2ejVmeDdTckJneGdiOVdsRS0tckdZMHBjbnlBaEV0SGVURndQUEdodlhhT1pKcTNqYTFTaWp4a1B5NlQwaG8?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Nel comparto automobilistico, la Cina continua a ridefinire il segmento del lusso, mettendo sotto forte pressione marchi storici come BMW e Mercedes. Questo è tutto per ora, Signore.",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAtQVlTNjNmSlJ0SEREX2lyRUNVVlJRR3VIMUl6Y1VFd2E0NXJlYmJrOENycTNkVFNIMkR1SzhLZVUxMkI2T09uQ0MxdFMzeGRKcGNOQVE2RWdid1E5SmlNcktPcEVzVXRnVHI2LUFUdlJGbEFNd1E?oc=5",
+    "testo": "Per il settore auto, alVolante celebra le dieci vetture più importanti dell'anno, dalla Ferrari Luce alla Smart numero due, mentre Motor1 esamina la fedeltà dei clienti americani. Buon proseguimento di giornata, Signore.",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSGVHSE43STM5dmZFdktRT1hHcmtRTzFDNVdmZ2lDSWtwX1NWd0tSd0RaQThNY0NzRkU1VmgwODlhczNER05vUFQ4R1dkaGxwZTVWVUxNZWdXRE1YYi1ibUdmalZGSy1ncDM1TXBPQlhrenpDR3NMeHRGR3VQWk44N0VaZTQ4QlVKME5IalFjWG9UaVBKRDVHdWFoZlFmdm1VM0E?oc=5",
     "audio": "audio/audio_5.mp3"
   }
 ]
