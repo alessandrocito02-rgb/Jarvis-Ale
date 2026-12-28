@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. La temperatura è di nove gradi con assenza di pioggia e una massima prevista di undici. Nessuna email urgente in posta, quindi iniziamo subito con le notizie sportive.",
+    "testo": "Buongiorno Signore. Al momento i dati meteo locali non sono disponibili, mentre nella sua casella di posta non risultano messaggi urgenti o scadenze imminenti. Passiamo subito alle notizie del giorno.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "In casa Napoli si avvicina la sfida contro il Parma, mentre sul mercato arrivano proposte per Beukema. La Gazzetta ricorda inoltre l'ultima notte europea di Maradona a Mosca. Dal campo passiamo alla cronaca italiana.",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWXZzazhVekpPeFRhTUdMaWFJLXd4eHpNNHp3VkNEd21rbzhsQkwtZDhNQTNHWGtpM0ZHbjVzQUlKVnFSbDhwSi1lY3QzSWhkMEloOHFYQU5PcHoyM1NFUWRoSERWT1JSZGtVRmlWYmpCbHJGa2ZIVGU4cGFQelBaYXBoRTQ0WHZNVVltQ3hyYTbSAZYBQVVfeXFMUGFhSmdLMFVoT3RLdW8tcjN0M1BUVmR6Zzhvak9vOTdLeFdYSDZKbHV2czVFckU2R1p4ZG1MS0QwaE1GdlM4Q3hFbnlUNGpaWGlQMTE2QVZBdUNkQnFPVnBVUWhRWFRDLUhTOUlqZ3RiUkhEZnBqU09ELU5kX3ozUV9pTUNpNDJUcy1QRExvd3hJQmdROGxR?oc=5",
+    "testo": "Iniziamo dal calcio e dal mercato del Napoli. L'Atalanta segue Rafa Marin in base al recupero di Hien, mentre dall'Olanda frenano sul ritorno di Lang all'Ajax per le richieste elevate del club.",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVUI1MHdXdlZ4WHpnYng3YjJ2Snc1YUtUWi1qU2JTVFJFb3pXVTZoZU1jUzA0TFNSNEdOaGxTUWRCNU00YkVmNU9OcExrLTRiSEFQVFA4cTVqZE0teFZfemQ0aXNaTHVmSE5fUzU1Mk53QjFlMEVlVUNLV3R6ZUJ0amt4cGpfVlVJN25Bbw?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Dall'Italia giunge una notizia drammatica: a Maracalagonis un incendio domestico nella notte di Santo Stefano ha ucciso tre familiari, salvandosi solo il figlio maggiore. Spostiamoci ora sul fronte tecnologico.",
-    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQQ3k3ZUhNTk1yNmpGdkZZaFRTakNvRXdlLWozSVJzRDhpTVJsUlhMNHZZMDFGanhWN1hWQnlDZm54Y3FqWFRFRzdZQ2sxdW1mMjBJdDdlVkd4R1VmUkU3cDdEMFVxVG9JNklqYWtXRVYzWGRPSUtZZkJaS3BhQW5lOWpGZk5peGExMWsxWHRQNVVEWjR4Y0hTM25NYXRmYWFGZGlfX0dlbVdIT3VrT1kwanV2TDYtU00wdVE0ZjF2TjBwMmNKUmVZY0xGa1pIZVUyaFBCVERfSkhiTE1jR2taeUZhRFVaRjh6YWc?oc=5",
+    "testo": "Passando alle notizie italiane, nello sci alpino Marco Odermatt trionfa nella discesa di Bormio, mentre gli azzurri sorridono con Anna Trocker e Mattia Casse. Intanto fervono i preparativi per Capodanno.",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPUHJmbjlDdHFMQTVUdEdySzlfdDZQOFNyMDNNT3c3LW1tb0pQRHF2OTlPcXR4LXhFZVJLR21DTzdLRDNOaTI1NkljV2dOUktUR2hZdVhvRDJ3bkhmSk1HandQQ3hfTmx0bmwzYUlrdlNRbWxiUXRsUVZhNjdJM0Y2ZG9hMnlTY1ItcWE5RUM2T2R3dmJDazdCVzJzZHk3anhjWURZTXB3R0hieEMyMVRiWHZsekVHWkdXQ25fT1ExLUpnLXplTG1BdDlRWGlDZDhNakNaOUlwVTIxa0dmeklERkdB?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Per quanto riguarda la tecnologia in senso stretto non ci sono aggiornamenti rilevanti nelle ultime ore, ma il mondo dell'intelligenza artificiale offre invece spunti molto interessanti.",
-    "url": "",
+    "testo": "Spostandoci nel mondo della tecnologia, spicca la prova del nuovo Samsung Galaxy Tab S12 Ultra utilizzato come sostituto del computer. Si segnala inoltre l'impegno della FPT University sull'innovazione al CASTID 2026.",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMXRORzJfNnBMbERwdkpEcTRaT004dHRveHFoSV9FdnF5bjk0eVVCNmlVOGMyaEMyWHVjbW5hb0VqbDRDVW44dGNyZlItT0NfRlRRTU0wbF9IdmtiQkV0b290SEtlQTF4U0hCQl93TWFDX3VIU1dvRVY1Uy1CM2UyT2xwcndZQdIBiwFBVV95cUxNc2VuOHFweUlIR1RaaS0xRUpyUVk0R0lmYUF4NnFsOWhha0dVYVhvbkF1Znh2ckhtOWdaN2tSNkVFbTE0WXgzVE5JNEtVWlZlSHlxZFVTTHBlanVPMjBmbWw5MGNpV0ZRcmYxZHpGTTJ0TnViUzk4REhrYXhTYUIwNVNwTUVWdGRmclJR?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Nel mondo dell'intelligenza artificiale, OpenAI, Anthropic e DeepMind perdono sedici dipendenti, mentre Amazon apre a sorpresa ai chatbot concorrenti. Re Carlo invita intanto a proteggere l'umanità. Concludiamo con il settore automobilistico.",
-    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSFhiX3BYZUZfUWNoSlZsNVFlX2lOWFpfS0lpUVdNbDJacVd0c1E4M3FyNXlYSXV2VVVGcktsSlhDNUdOY29nOVZ2ejVmeDdTckJneGdiOVdsRS0tckdZMHBjbnlBaEV0SGVURndQUEdodlhhT1pKcTNqYTFTaWp4a1B5NlQwaG8?oc=5",
+    "testo": "Sul fronte dell'intelligenza artificiale, emergono quasi quattromila skill false per rubare password agli agenti, mentre Google limita la crittoanalisi su Gemini Carbon e Neon. In Cina intanto crescono le microserie AI.",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BSk0xSDdwSEFlTy1DZG5obWUxa3JSZmd4QkFJbHRkcFlOQ0ZCXzhXRXQ4VlhHT0h5dURQQ01GSXQzNmp0b09DWVNyc2wyVjdIcTVUOE5EMXZkZWNaem9WREFESE50aVBOUmZQNEVHWk9NNGc?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Per il settore auto, alVolante celebra le dieci vetture più importanti dell'anno, dalla Ferrari Luce alla Smart numero due, mentre Motor1 esamina la fedeltà dei clienti americani. Buon proseguimento di giornata, Signore.",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSGVHSE43STM5dmZFdktRT1hHcmtRTzFDNVdmZ2lDSWtwX1NWd0tSd0RaQThNY0NzRkU1VmgwODlhczNER05vUFQ4R1dkaGxwZTVWVUxNZWdXRE1YYi1ibUdmalZGSy1ncDM1TXBPQlhrenpDR3NMeHRGR3VQWk44N0VaZTQ4QlVKME5IalFjWG9UaVBKRDVHdWFoZlFmdm1VM0E?oc=5",
+    "testo": "Concludiamo con i motori: analisi sui modelli che usciranno di scena nel 2027 e sulla classifica del valore dei marchi. Spazio infine al confronto tra Ferrari 849 Testarossa e Audi Nuvolari.",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE50Q1ZFc05vYVZ1eEVNLUVsYXNDOXVfR0Y5ZlgwTWRKMDB4Q2hyUjRnVUtzb2FiYTV6QUo1ZnY0MmZ3S3BOb1dkMjYwa1UwU2RXWnN6OVYzSVdCcFRnQjMyVkZHaXUxZw?oc=5",
     "audio": "audio/audio_5.mp3"
   }
 ]
