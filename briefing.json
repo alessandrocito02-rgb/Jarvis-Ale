@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. Al momento i dati meteo locali non sono disponibili, mentre nella sua casella di posta non risultano messaggi urgenti o scadenze imminenti. Passiamo subito alle notizie del giorno.",
+    "testo": "Buongiorno Signore. Fuori ci sono sette gradi e mezzo, con zero per cento di pioggia e una massima prevista di dieci gradi. Nessuna nuova email richiede la sua attenzione al momento.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Iniziamo dal calcio e dal mercato del Napoli. L'Atalanta segue Rafa Marin in base al recupero di Hien, mentre dall'Olanda frenano sul ritorno di Lang all'Ajax per le richieste elevate del club.",
-    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVUI1MHdXdlZ4WHpnYng3YjJ2Snc1YUtUWi1qU2JTVFJFb3pXVTZoZU1jUzA0TFNSNEdOaGxTUWRCNU00YkVmNU9OcExrLTRiSEFQVFA4cTVqZE0teFZfemQ0aXNaTHVmSE5fUzU1Mk53QjFlMEVlVUNLV3R6ZUJ0amt4cGpfVlVJN25Bbw?oc=5",
+    "testo": "Passando al Napoli Calcio, prosegue il conto alla rovescia per il rientro di Buongiorno, atteso da Allegri. Sul fronte mercato si chiude invece l'avventura di Lucca, ormai destinato al Genoa.",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOQjgzMlp6eUZlNXBsTmU3eVBpUGNXMGpnT2ZwbFNLVktsaUhoVjdVY05TNjdvekpUMFZFZHBaWXFiVmFZN1FaV25LMGdXYm41eXhqV2pvOEo5bnhZMXBCSENZSXltZlZjWnJhOVBpVnlPMVV4VmZVSjljRnhzTVpZUV9oWEM5TkZORXJQZ0NEbkkzN0I0SE1PTjd6cW51YlZwRjVJN3JsOTdWTjNpeWNTRy1EVmJvRXhjekRZaXNpTWlENWFpUnJGOUJibFpwdw?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Passando alle notizie italiane, nello sci alpino Marco Odermatt trionfa nella discesa di Bormio, mentre gli azzurri sorridono con Anna Trocker e Mattia Casse. Intanto fervono i preparativi per Capodanno.",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPUHJmbjlDdHFMQTVUdEdySzlfdDZQOFNyMDNNT3c3LW1tb0pQRHF2OTlPcXR4LXhFZVJLR21DTzdLRDNOaTI1NkljV2dOUktUR2hZdVhvRDJ3bkhmSk1HandQQ3hfTmx0bmwzYUlrdlNRbWxiUXRsUVZhNjdJM0Y2ZG9hMnlTY1ItcWE5RUM2T2R3dmJDazdCVzJzZHk3anhjWURZTXB3R0hieEMyMVRiWHZsekVHWkdXQ25fT1ExLUpnLXplTG1BdDlRWGlDZDhNakNaOUlwVTIxa0dmeklERkdB?oc=5",
+    "testo": "Dall'Italia arriva la notizia della scomparsa di Marley, il cane cieco di otto anni che aveva commosso il Paese. Si ricorda inoltre Jolanda Granato, storica voce di telefoni e navigatori.",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRDMtSTdOVlh0Rkt5UVZzUXAxYnhHV3lBeU0yWEJIZ3pqWGRXREpaWnljWTJDTHZtSWNSUXFEcmJiMTk2YThncGVad1ZNMmdjQ3RRazUyV3BqX0JieHRRTTRVSmkyWV9KWkNRU3dPNWRLcmp0QjB2Y19EbXlqdjhsTlhYdXd3SmtpYlNyclhoT08?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Spostandoci nel mondo della tecnologia, spicca la prova del nuovo Samsung Galaxy Tab S12 Ultra utilizzato come sostituto del computer. Si segnala inoltre l'impegno della FPT University sull'innovazione al CASTID 2026.",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMXRORzJfNnBMbERwdkpEcTRaT004dHRveHFoSV9FdnF5bjk0eVVCNmlVOGMyaEMyWHVjbW5hb0VqbDRDVW44dGNyZlItT0NfRlRRTU0wbF9IdmtiQkV0b290SEtlQTF4U0hCQl93TWFDX3VIU1dvRVY1Uy1CM2UyT2xwcndZQdIBiwFBVV95cUxNc2VuOHFweUlIR1RaaS0xRUpyUVk0R0lmYUF4NnFsOWhha0dVYVhvbkF1Znh2ckhtOWdaN2tSNkVFbTE0WXgzVE5JNEtVWlZlSHlxZFVTTHBlanVPMjBmbWw5MGNpV0ZRcmYxZHpGTTJ0TnViUzk4REhrYXhTYUIwNVNwTUVWdGRmclJR?oc=5",
+    "testo": "Nel settore tecnologico spicca l'avanzamento del Vietnam negli indicatori internazionali su scienza e innovazione. Intanto torna d'attualità la riflessione sul paradosso dell'intelligenza artificiale immaginato in Dune.",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMjhkX0pTQ0R3NWdCcndUWEVoNDIwdHdYN0FsVkx0R29PTnI2aVNDTnI5NU8xdi15UUg4WFBrYi16YUhOZmRQWFJpYU51TElOVmp3bEYwekh4LURGY0ZTX3dFVWZWUXcydTN0U2Q3emtjV3ZEVTN6a3poMmZnSTBCVWQ0Si1YeTRkLUtCS29qV2Vkb0lHbXVHeExuTktpUHg1dnREcDdKb0U2Y1JhRWc?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Sul fronte dell'intelligenza artificiale, emergono quasi quattromila skill false per rubare password agli agenti, mentre Google limita la crittoanalisi su Gemini Carbon e Neon. In Cina intanto crescono le microserie AI.",
-    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BSk0xSDdwSEFlTy1DZG5obWUxa3JSZmd4QkFJbHRkcFlOQ0ZCXzhXRXQ4VlhHT0h5dURQQ01GSXQzNmp0b09DWVNyc2wyVjdIcTVUOE5EMXZkZWNaem9WREFESE50aVBOUmZQNEVHWk9NNGc?oc=5",
+    "testo": "Sul fronte dell'intelligenza artificiale, Google conferma il furto del codice di Gemini quattro. Intanto i big del settore cercano manager contro le proteste sui data center e fanno discutere i preparativi di Sam Altman.",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSWtqSzRTTVNGQUFvTFNGT0NITVF1NU1lc1hGVkhNYlp0SDJZNFMxMlg4ZU1oYTJJT2pVbUhzUkozZmFoN3FvOF9hOXFvV0tlR3hYZDBWc3BtcDQwR1QyRE9qNml6c2dvR09oa0E2WE9WWXJHZmx0cUxyQVBtbWlJYklxV3I3eUg0bEJkbTg5Yko1Y05QQWJJaWtrVFN5V2JzV3B5RVZydDlYZk9pVmxNQlRWQmJkekh6?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Concludiamo con i motori: analisi sui modelli che usciranno di scena nel 2027 e sulla classifica del valore dei marchi. Spazio infine al confronto tra Ferrari 849 Testarossa e Audi Nuvolari.",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE50Q1ZFc05vYVZ1eEVNLUVsYXNDOXVfR0Y5ZlgwTWRKMDB4Q2hyUjRnVUtzb2FiYTV6QUo1ZnY0MmZ3S3BOb1dkMjYwa1UwU2RXWnN6OVYzSVdCcFRnQjMyVkZHaXUxZw?oc=5",
+    "testo": "Chiudiamo con i motori e la classifica di Top Gear dedicata alle nove auto più brutte del duemilaventisei. Al primo posto figura la nuova Nissan Juke, ma compare anche la Ferrari Luce.",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNc3pJdmZkUUhmb3pBS1hEbGdzVXowMVk2QTRjajAwN1ljSWNZRUhUREd4VU5fUHB5M0s4UnF5ZHhnSDVwdmljd1JoQkx0RmxsU2NYN0YxdENwR1RrQTJwamNYNVYxRFRXSlgxNHNzOHU2OHVkaEhGZ3BQUXgzQkZkNy1Xc2lYYVV5RHJyTFlpUm9CemJFTFp2YkZqdlB3NWN6MVl1RkhZSkdwZFYzQVN4R09yNXQ0ODA2QTd2OEw5UmR1ZUVxTXMxS2VQdTdUMnFVN2duX0NUVC0xRlZCOUpibVFQOHhzS1ptSVE?oc=5",
     "audio": "audio/audio_5.mp3"
   }
 ]
