@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. Fuori ci sono sette gradi e mezzo, con zero per cento di pioggia e una massima prevista di dieci gradi. Nessuna nuova email richiede la sua attenzione al momento.",
+    "testo": "Buongiorno Signore. Oggi il cielo resta asciutto con circa dodici gradi, anche se stanotte scenderemo sotto zero. Nella posta le segnalo solo una comunicazione della Regione Marche sulle novità giovani di gennaio.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Passando al Napoli Calcio, prosegue il conto alla rovescia per il rientro di Buongiorno, atteso da Allegri. Sul fronte mercato si chiude invece l'avventura di Lucca, ormai destinato al Genoa.",
-    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOQjgzMlp6eUZlNXBsTmU3eVBpUGNXMGpnT2ZwbFNLVktsaUhoVjdVY05TNjdvekpUMFZFZHBaWXFiVmFZN1FaV25LMGdXYm41eXhqV2pvOEo5bnhZMXBCSENZSXltZlZjWnJhOVBpVnlPMVV4VmZVSjljRnhzTVpZUV9oWEM5TkZORXJQZ0NEbkkzN0I0SE1PTjd6cW51YlZwRjVJN3JsOTdWTjNpeWNTRy1EVmJvRXhjekRZaXNpTWlENWFpUnJGOUJibFpwdw?oc=5",
+    "testo": "Passando al Napoli, la società ha diffuso una nota di cordoglio per la scomparsa di Diògenes Vinicius. Sul fronte mercato invece, Lukaku starebbe per lasciare il Fenerbahce verso il Celta Vigo.",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOaFgyMzRWSnNvTmR2eE1BVWdpOTRNMVQxNGkwX2h1aWZCX2ZaWmpGeWU5UzdYdl9ZTjhpYjg3dlAtODVyVDh0YzlMZWF0TDNYeGtNeHc4UGFNMmxvZm9KN2d5VWNyV3JKVmlEQkpVam1RS216X2FJbmZOSHliV3NTRldpZElMUmkyVWk0OFpDUnlabHJ2Y1E?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Dall'Italia arriva la notizia della scomparsa di Marley, il cane cieco di otto anni che aveva commosso il Paese. Si ricorda inoltre Jolanda Granato, storica voce di telefoni e navigatori.",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRDMtSTdOVlh0Rkt5UVZzUXAxYnhHV3lBeU0yWEJIZ3pqWGRXREpaWnljWTJDTHZtSWNSUXFEcmJiMTk2YThncGVad1ZNMmdjQ3RRazUyV3BqX0JieHRRTTRVSmkyWV9KWkNRU3dPNWRLcmp0QjB2Y19EbXlqdjhsTlhYdXd3SmtpYlNyclhoT08?oc=5",
+    "testo": "Per quanto riguarda l'Italia, gli ultimi sondaggi politici mostrano un forte balzo del Movimento Cinque Stelle a fronte di un calo generale. A Bologna invece proseguono le indagini sulla morte di una giovane donna.",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZTRkYzRZX1BoMnJVV1ZtaUZ1LUJTVDNWY1hoR3FPR25OWVdZbHppRzBJQzBBaldWNVE2Yjc1Z3ViYjQ2Z3dKRlFFbjJqQmV4WTdtY1JMYmxkUFctVjg4MEpQU1JwQWhFbWVtNjd2em5RQlRSbW5hUVYwU044cEJwUlltd2xIczN5UzVWWWZTNEQwaUZwbnItbktjdUI0elB2bWNQWGxrRlkwaUdxQ1lMWVhQTjRWaW04M0R6ZUVvMERYbXJBZHdzUXhkTlNRWWs2Q3gtOTZfMEl4QQ?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Nel settore tecnologico spicca l'avanzamento del Vietnam negli indicatori internazionali su scienza e innovazione. Intanto torna d'attualità la riflessione sul paradosso dell'intelligenza artificiale immaginato in Dune.",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMjhkX0pTQ0R3NWdCcndUWEVoNDIwdHdYN0FsVkx0R29PTnI2aVNDTnI5NU8xdi15UUg4WFBrYi16YUhOZmRQWFJpYU51TElOVmp3bEYwekh4LURGY0ZTX3dFVWZWUXcydTN0U2Q3emtjV3ZEVTN6a3poMmZnSTBCVWQ0Si1YeTRkLUtCS29qV2Vkb0lHbXVHeExuTktpUHg1dnREcDdKb0U2Y1JhRWc?oc=5",
+    "testo": "Spostandoci sulla tecnologia, sono ben settanta le startup italiane pronte a volare a Las Vegas per il CES duemilaventisette. Intanto IBM collaborerà con la California per sviluppare un nuovo ecosistema quantistico.",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9WS0JHTm82X2oyTVpGbzl0X19NNjd6Ymc3Q2E3UlBGWFZlWTNsVFBrOEZuWm0wV0VfWVB5SGxPY3Z5TVZNd2hKWklZQVE3alh0eWwxTGc3dnhVVk1VUFZielU5T25rdE9o?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Sul fronte dell'intelligenza artificiale, Google conferma il furto del codice di Gemini quattro. Intanto i big del settore cercano manager contro le proteste sui data center e fanno discutere i preparativi di Sam Altman.",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSWtqSzRTTVNGQUFvTFNGT0NITVF1NU1lc1hGVkhNYlp0SDJZNFMxMlg4ZU1oYTJJT2pVbUhzUkozZmFoN3FvOF9hOXFvV0tlR3hYZDBWc3BtcDQwR1QyRE9qNml6c2dvR09oa0E2WE9WWXJHZmx0cUxyQVBtbWlJYklxV3I3eUg0bEJkbTg5Yko1Y05QQWJJaWtrVFN5V2JzV3B5RVZydDlYZk9pVmxNQlRWQmJkekh6?oc=5",
+    "testo": "Nell'ambito dell'intelligenza artificiale, il Congresso americano ha convocato i vertici di OpenAI, Google, Meta e Anthropic per un'audizione cruciale. Nel frattempo Google ha denunciato il furto di codice legato a Gemini.",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNU1hBaTY4cU5KTXRYMm0tanp6Vl93VF9ma1pNa0dXZ2VKTUFTNl8wbHpidVJ0aDRGOXpDdlZhbk42Vk1IVXNzajQ4SWo2WEZIdV8wMGxsNld5MEpYeUxDME1zX3ExX1k1bmtaR2VlUVFQbDdpU05OdHVXN0NYUTlDLUNvcGd6bWZEVUhVWFJYOTJPOS1sVzBSclpaeHhJNUxlYWZQLWNQU0V5b2JqTHo5NEgyZlVIdTREb2tzZWpSLXRmYTZoWXB5Qm9IY2ZqbW11NE5ZbHA5S19HV2thV2puLTREVXZwQ0JEYXcw?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Chiudiamo con i motori e la classifica di Top Gear dedicata alle nove auto più brutte del duemilaventisei. Al primo posto figura la nuova Nissan Juke, ma compare anche la Ferrari Luce.",
-    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNc3pJdmZkUUhmb3pBS1hEbGdzVXowMVk2QTRjajAwN1ljSWNZRUhUREd4VU5fUHB5M0s4UnF5ZHhnSDVwdmljd1JoQkx0RmxsU2NYN0YxdENwR1RrQTJwamNYNVYxRFRXSlgxNHNzOHU2OHVkaEhGZ3BQUXgzQkZkNy1Xc2lYYVV5RHJyTFlpUm9CemJFTFp2YkZqdlB3NWN6MVl1RkhZSkdwZFYzQVN4R09yNXQ0ODA2QTd2OEw5UmR1ZUVxTXMxS2VQdTdUMnFVN2duX0NUVC0xRlZCOUpibVFQOHhzS1ptSVE?oc=5",
+    "testo": "Chiudiamo con il settore motori, dove il duemilaventisette si preannuncia ricchissimo di novità. Sono infatti attese ben duecentotrentasette nuove vetture che cambieranno profondamente il volto del mercato automobilistico.",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPaEFfaVJlZ1EyUlQyZ1RWU0tHQkg2cHhVbmRrV1lBS0VsNldnNFo3WGwwMzJJN1ZtUzFPY2t4eDk2blc5TktHR0JRalV6bEJKZDFHT1ctNVh0Yi1HOV9KRnE4cmJycWxxRUg2ekptZWVidWF1cWU3enQ0eF9VYmpBNHBsdXMwNnRKZ1R5SHF0UEJ4UkR0c3JsVUt5OVBqQW1JcE5GRXpMbXB6SmFtSlBzdWNvR1FKelhLV0s1dHVUSUZmZWc5ZWVhdTRKVzBBWG1UaGJWQtIB0wFBVV95cUxPUDN4N1FMcXY3a2dIZ0RqcVY2eTFzNGhkVThYMXN3VjExem9jbnhVUm1KTDBfT0ZpRmN0VlFsaGd4Vi1LdEd3c0hmOV85Nk5yRHdSVjBraW5YZ1JlU2dLREl3RzMzamJxeHVvUG5PanZSeEYzZk8wYnNLVEtpbzIyNmdKNnlReFhoOFFENDJvV2JZdDhoNXB0RHFuUXFoQUM5Z0Q4WVE0NUJNTmdXRXdZS2d5SFUwMWhXaV96U2M1ZUdLaHVHaHF6S094V3gwMWM3UFdj?oc=5",
     "audio": "audio/audio_5.mp3"
   }
 ]
