@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. Oggi il cielo resta asciutto con circa dodici gradi, anche se stanotte scenderemo sotto zero. Nella posta le segnalo solo una comunicazione della Regione Marche sulle novità giovani di gennaio.",
+    "testo": "Buongiorno Signore. Oggi abbiamo quattordici gradi con sessanta per cento di probabilità di pioggia, quindi porti un ombrello. Nessuna email urgente in arrivo, possiamo passare alle notizie.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Passando al Napoli, la società ha diffuso una nota di cordoglio per la scomparsa di Diògenes Vinicius. Sul fronte mercato invece, Lukaku starebbe per lasciare il Fenerbahce verso il Celta Vigo.",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOaFgyMzRWSnNvTmR2eE1BVWdpOTRNMVQxNGkwX2h1aWZCX2ZaWmpGeWU5UzdYdl9ZTjhpYjg3dlAtODVyVDh0YzlMZWF0TDNYeGtNeHc4UGFNMmxvZm9KN2d5VWNyV3JKVmlEQkpVam1RS216X2FJbmZOSHliV3NTRldpZElMUmkyVWk0OFpDUnlabHJ2Y1E?oc=5",
+    "testo": "Partiamo dallo sport con il Napoli, che ufficializza l'acquisto invernale di André presentandolo con un video curioso sui social. Intanto, per la trasferta contro l'Udinese scatta il divieto per i residenti partenopei.",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOSlZ5OVNhWDlReTBBa3JKZlNPQzJQcGNzS182M1lXaFU2aTFld3BkSzd5cWNEenNpZnpkck8yZEVGXzdHRjlKVng1ZjhLeFNveDlJMk5xektlNC1sdlQyYS1iT19EeXBnYkVFREs4QWtEWkRraWRsQ1FBQlA0R3gtYXhMOEZ5RmMwdzdJTUozSHJjTG45YkFkOFlTUUR5dnRBYVpFbDVhallpQ0dMNGUtazcweV9YVUtqTk9WeEQ4cjN4X1pTT00wZm51LXZZVkhhaEZOaVdR?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Per quanto riguarda l'Italia, gli ultimi sondaggi politici mostrano un forte balzo del Movimento Cinque Stelle a fronte di un calo generale. A Bologna invece proseguono le indagini sulla morte di una giovane donna.",
-    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZTRkYzRZX1BoMnJVV1ZtaUZ1LUJTVDNWY1hoR3FPR25OWVdZbHppRzBJQzBBaldWNVE2Yjc1Z3ViYjQ2Z3dKRlFFbjJqQmV4WTdtY1JMYmxkUFctVjg4MEpQU1JwQWhFbWVtNjd2em5RQlRSbW5hUVYwU044cEJwUlltd2xIczN5UzVWWWZTNEQwaUZwbnItbktjdUI0elB2bWNQWGxrRlkwaUdxQ1lMWVhQTjRWaW04M0R6ZUVvMERYbXJBZHdzUXhkTlNRWWs2Q3gtOTZfMEl4QQ?oc=5",
+    "testo": "Spostandoci sulla cronaca italiana, a Bologna il proprietario di casa è indagato per l'omicidio di Lethicia Willians. Intanto a Crans-Montana vengono rimossi i teli dal memoriale e spunta la classifica delle bufale del duemilaventisei.",
+    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNSkZabno5anFJVlRGUTd2TGtxa1hkekJmNzBoZEdFc2M1X3dKTk9qa19ZazlmWHFJaU5xNDc2UE9SYkdQNk1VcEhydGJ6VXB4eXlkRE1HSjlNbC1OZEQ0eDBfb2dobzlDaU9sTlhIdTYyNzBPemxiNTJHTkM0S1I1YlhOOGpNVk4yUlZnOE9CS0hBZVJvWE1QWDJWaldIU0xIUkNIV25OUG02cUhneU5oQzV4Vnd2bTF0S2NBaGd2MWN0TF9sWGhPZXpTbzQ3VU8waFZkb0NCYndzdmxGaFdCczBsNGJUbTZBamZheUk5VdIB9AFBVV95cUxNV0FmdkxJV2V0TU9hcEcya1NXaW1yYmNnSUVVRUFTbUlWTWZVSFVYRVVVYjBEcmdGVkZST21hdEdyTzVaODVOejhHSjlkcXpvck80Y0RWSnYwZWdqWGlUNHJTd3AwVU1udEU2QkdFckVsUEFhWHlsS0JweHNxU2xsRWM0QjBfYjU0VmJhNWhQMmk3U2tlN202dUlGYUJPRmNLTlpENnRwMTBYbkI5eEE0NHdjSkY1M0o0YnlVTkVKSlBVNFRBSWlvSzducTdjbWdnYVpDSDhLeWo3S0tEd2dHa3ZPcUQwOGJFSzVfellWNnF0cTIw?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Spostandoci sulla tecnologia, sono ben settanta le startup italiane pronte a volare a Las Vegas per il CES duemilaventisette. Intanto IBM collaborerà con la California per sviluppare un nuovo ecosistema quantistico.",
-    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9WS0JHTm82X2oyTVpGbzl0X19NNjd6Ymc3Q2E3UlBGWFZlWTNsVFBrOEZuWm0wV0VfWVB5SGxPY3Z5TVZNd2hKWklZQVE3alh0eWwxTGc3dnhVVk1VUFZielU5T25rdE9o?oc=5",
+    "testo": "Passiamo al settore tecnologico, dove il Vietnam accelera sull'innovazione puntando su dati e ricerca scientifica nella provincia di Vinh Long. L'industria nazionale dei semiconduttori raggiunge così un fatturato stimato di ventitré miliardi di dollari.",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQQ0o2NkJlZFAxcHpNalVtM2lXQVItRkE3dDRJVTliUkZmSTZIelFGUU41OW5IZGkwWnA2S29tdEowQUpiVWI5TEdueWNMeDlMdHM1SHB4SFp1MnZEb1dNQklPWFhQeHZTUGpDQkdkdzdUNVBQc3lBeUFXMkhxSUNNVm5MUUtWZXNpdVE?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Nell'ambito dell'intelligenza artificiale, il Congresso americano ha convocato i vertici di OpenAI, Google, Meta e Anthropic per un'audizione cruciale. Nel frattempo Google ha denunciato il furto di codice legato a Gemini.",
-    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNU1hBaTY4cU5KTXRYMm0tanp6Vl93VF9ma1pNa0dXZ2VKTUFTNl8wbHpidVJ0aDRGOXpDdlZhbk42Vk1IVXNzajQ4SWo2WEZIdV8wMGxsNld5MEpYeUxDME1zX3ExX1k1bmtaR2VlUVFQbDdpU05OdHVXN0NYUTlDLUNvcGd6bWZEVUhVWFJYOTJPOS1sVzBSclpaeHhJNUxlYWZQLWNQU0V5b2JqTHo5NEgyZlVIdTREb2tzZWpSLXRmYTZoWXB5Qm9IY2ZqbW11NE5ZbHA5S19HV2thV2puLTREVXZwQ0JEYXcw?oc=5",
+    "testo": "Sul fronte dell'intelligenza artificiale, Gemini quattro Carbon completa il test alla guida di una Tesla, mentre GPT sei Astra si ferma. Nel frattempo Elon Musk accende il dibattito sull'addestramento di Grok e sui rivali.",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSlFpWXdUb2VVc1VDS01iUEYwYlVKUkJmaE8tUlR4NE9QckE0TzBDYXN4TE5JQ3o1dElrS212U0lRT2xGdjRLZHgzbFk4aDRsZEtPa1N6VFdMRm1WQ2ozNnpMZTZ2MzZTQTNvRVE5bTdOYnh1TzNhZzJCaFZHWUxrbm9VaGY0aU8w?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Chiudiamo con il settore motori, dove il duemilaventisette si preannuncia ricchissimo di novità. Sono infatti attese ben duecentotrentasette nuove vetture che cambieranno profondamente il volto del mercato automobilistico.",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPaEFfaVJlZ1EyUlQyZ1RWU0tHQkg2cHhVbmRrV1lBS0VsNldnNFo3WGwwMzJJN1ZtUzFPY2t4eDk2blc5TktHR0JRalV6bEJKZDFHT1ctNVh0Yi1HOV9KRnE4cmJycWxxRUg2ekptZWVidWF1cWU3enQ0eF9VYmpBNHBsdXMwNnRKZ1R5SHF0UEJ4UkR0c3JsVUt5OVBqQW1JcE5GRXpMbXB6SmFtSlBzdWNvR1FKelhLV0s1dHVUSUZmZWc5ZWVhdTRKVzBBWG1UaGJWQtIB0wFBVV95cUxPUDN4N1FMcXY3a2dIZ0RqcVY2eTFzNGhkVThYMXN3VjExem9jbnhVUm1KTDBfT0ZpRmN0VlFsaGd4Vi1LdEd3c0hmOV85Nk5yRHdSVjBraW5YZ1JlU2dLREl3RzMzamJxeHVvUG5PanZSeEYzZk8wYnNLVEtpbzIyNmdKNnlReFhoOFFENDJvV2JZdDhoNXB0RHFuUXFoQUM5Z0Q4WVE0NUJNTmdXRXdZS2d5SFUwMWhXaV96U2M1ZUdLaHVHaHF6S094V3gwMWM3UFdj?oc=5",
+    "testo": "Concludiamo con il mondo dei motori, dove l'avanzata dei marchi cinesi sta ridisegnando rapidamente gli equilibri del settore automobilistico di lusso, mettendo sotto forte pressione i giganti tedeschi come BMW e Mercedes.",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAtQVlTNjNmSlJ0SEREX2lyRUNVVlJRR3VIMUl6Y1VFd2E0NXJlYmJrOENycTNkVFNIMkR1SzhLZVUxMkI2T09uQ0MxdFMzeGRKcGNOQVE2RWdid1E5SmlNcktPcEVzVXRnVHI2LUFUdlJGbEFNd1E?oc=5",
     "audio": "audio/audio_5.mp3"
   }
 ]
