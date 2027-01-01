@@ -1,38 +1,38 @@
 [
   {
     "categoria": "Meteo & Posta",
-    "testo": "Buongiorno Signore. Oggi abbiamo quattordici gradi con sessanta per cento di probabilità di pioggia, quindi porti un ombrello. Nessuna email urgente in arrivo, possiamo passare alle notizie.",
+    "testo": "Buongiorno Signore e buon primo gennaio. Fuori ci sono dieci gradi e mezzo, percepiti sei, con probabilità di pioggia quasi nulla. Nessuna nuova email non letta in arrivo.",
     "url": "https://mail.google.com",
     "audio": "audio/audio_0.mp3"
   },
   {
     "categoria": "Napoli Calcio",
-    "testo": "Partiamo dallo sport con il Napoli, che ufficializza l'acquisto invernale di André presentandolo con un video curioso sui social. Intanto, per la trasferta contro l'Udinese scatta il divieto per i residenti partenopei.",
-    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOSlZ5OVNhWDlReTBBa3JKZlNPQzJQcGNzS182M1lXaFU2aTFld3BkSzd5cWNEenNpZnpkck8yZEVGXzdHRjlKVng1ZjhLeFNveDlJMk5xektlNC1sdlQyYS1iT19EeXBnYkVFREs4QWtEWkRraWRsQ1FBQlA0R3gtYXhMOEZ5RmMwdzdJTUozSHJjTG45YkFkOFlTUUR5dnRBYVpFbDVhallpQ0dMNGUtazcweV9YVUtqTk9WeEQ4cjN4X1pTT00wZm51LXZZVkhhaEZOaVdR?oc=5",
+    "testo": "Passando al Napoli Calcio, tiene banco la possibile cessione di De Bruyne con un milione di distanza per l'accordo col PSV. Intanto Allegri ha diretto il primo allenamento verso il Parma.",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMnJNS3Q0a0IwU2R3ZlNuZ3FwaU5HdnY5WFByUVU5cHJ2Mm9KX2wwS3FoQ0Q5RG1QVTlxaFRnU2t4TzZiTnJBWHhrTWhNby1PcG51ZkZfVlI4dE5JLUdaM3hfQWxxeFFzVVpoXzNORHEybk5iaGp3TjBFUDJjZVlBc25SWWRFSldQVlZuR0V1SFVOZnBpRlRPT0FPcXVfOUdJdWlSMGhkWFhiRk9fdktmT2E3QQ?oc=5",
     "audio": "audio/audio_1.mp3"
   },
   {
     "categoria": "Italia",
-    "testo": "Spostandoci sulla cronaca italiana, a Bologna il proprietario di casa è indagato per l'omicidio di Lethicia Willians. Intanto a Crans-Montana vengono rimossi i teli dal memoriale e spunta la classifica delle bufale del duemilaventisei.",
-    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNSkZabno5anFJVlRGUTd2TGtxa1hkekJmNzBoZEdFc2M1X3dKTk9qa19ZazlmWHFJaU5xNDc2UE9SYkdQNk1VcEhydGJ6VXB4eXlkRE1HSjlNbC1OZEQ0eDBfb2dobzlDaU9sTlhIdTYyNzBPemxiNTJHTkM0S1I1YlhOOGpNVk4yUlZnOE9CS0hBZVJvWE1QWDJWaldIU0xIUkNIV25OUG02cUhneU5oQzV4Vnd2bTF0S2NBaGd2MWN0TF9sWGhPZXpTbzQ3VU8waFZkb0NCYndzdmxGaFdCczBsNGJUbTZBamZheUk5VdIB9AFBVV95cUxNV0FmdkxJV2V0TU9hcEcya1NXaW1yYmNnSUVVRUFTbUlWTWZVSFVYRVVVYjBEcmdGVkZST21hdEdyTzVaODVOejhHSjlkcXpvck80Y0RWSnYwZWdqWGlUNHJTd3AwVU1udEU2QkdFckVsUEFhWHlsS0JweHNxU2xsRWM0QjBfYjU0VmJhNWhQMmk3U2tlN202dUlGYUJPRmNLTlpENnRwMTBYbkI5eEE0NHdjSkY1M0o0YnlVTkVKSlBVNFRBSWlvSzducTdjbWdnYVpDSDhLeWo3S0tEd2dHa3ZPcUQwOGJFSzVfellWNnF0cTIw?oc=5",
+    "testo": "Dalla cronaca italiana arrivano notizie importanti. A Milano una strada e una panchina saranno intitolate a Giulio Regeni, mentre a Bari un diciassettenne è grave dopo uno sparo.",
+    "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQMEtKVFRzTTdwbE92NUx5bW5LcEM4bGZEWlcyXy1tX3FpLVYxSDlGNVUwdzVjQm1meTROVFJTYlo2MzI1UWhjZEFDODFuWXl5UHVOc2pNM1IwSU1LdGtWNHRmbFdVWFVPamdyYXp0VWtNdTVybm84Q2lrVVdCd0xKWnZDc0MwM1ZabkZRYThwYWFqWjFHYXo2d0lTWnNGeWtYV1RhZGZONV8wV0pWdG9sS0lfQmdCa0RmZDNXZlNDU1dXSnBmNl9XMUdBYW94aTlpZkpEc3FtS09VZUhhb01nSGZyNldpd0w5VDQtY2x5NG04WHF0aURGQ2duOA?oc=5",
     "audio": "audio/audio_2.mp3"
   },
   {
     "categoria": "Tecnologia",
-    "testo": "Passiamo al settore tecnologico, dove il Vietnam accelera sull'innovazione puntando su dati e ricerca scientifica nella provincia di Vinh Long. L'industria nazionale dei semiconduttori raggiunge così un fatturato stimato di ventitré miliardi di dollari.",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQQ0o2NkJlZFAxcHpNalVtM2lXQVItRkE3dDRJVTliUkZmSTZIelFGUU41OW5IZGkwWnA2S29tdEowQUpiVWI5TEdueWNMeDlMdHM1SHB4SFp1MnZEb1dNQklPWFhQeHZTUGpDQkdkdzdUNVBQc3lBeUFXMkhxSUNNVm5MUUtWZXNpdVE?oc=5",
+    "testo": "Spostandoci sulla tecnologia, La Stampa analizza le grandi sfide del duemilaventisette. Si spazierà dagli agenti autonomi sempre più diffusi fino ai nuovi computer progettati per imitare il cervello umano.",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOUngyTjlNY3FaeWRwdHQwU21aX2pfQ1N3WVc5TFRtOGpEM0JpREI1b0hDQnkwejU2RGNqdW1pNEZnMXNHNmp6T20wa3NsM0xFMHBzMnJOR3dKRFlwV3FkWmVuc1VOTXozdlVjSG1BcGZfSW9RTlEtODI0Rlg3QXZveEtUM0JVY2dMQlBFSHItMkhrY21sZi0xZjJLZm9BQllieS1Ndy15QWMyVUlmdktZUTFsWDlfM0Y0ZXE1dVktWlJXd29UelNVN2tLTEo5RHgtUWt4VEtPbFViNkE?oc=5",
     "audio": "audio/audio_3.mp3"
   },
   {
     "categoria": "Intelligenza Artificiale",
-    "testo": "Sul fronte dell'intelligenza artificiale, Gemini quattro Carbon completa il test alla guida di una Tesla, mentre GPT sei Astra si ferma. Nel frattempo Elon Musk accende il dibattito sull'addestramento di Grok e sui rivali.",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSlFpWXdUb2VVc1VDS01iUEYwYlVKUkJmaE8tUlR4NE9QckE0TzBDYXN4TE5JQ3o1dElrS212U0lRT2xGdjRLZHgzbFk4aDRsZEtPa1N6VFdMRm1WQ2ozNnpMZTZ2MzZTQTNvRVE5bTdOYnh1TzNhZzJCaFZHWUxrbm9VaGY0aU8w?oc=5",
+    "testo": "Sul fronte intelligenza artificiale, invece, si discute del controllo sulle future superintelligenze. Intanto Demis Hassabis riflette sul rapporto tra scienza e fede, mentre Hollywood valuta l'impatto su media e politica.",
+    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOU1QteUJ1ZFA5M1hZZUFJRnYwYjB1bFU0WGZja0dLMnk3bnIxVWZkdXp4SFl3WUNvQmtQVDhuZmhIUXdybUNRbDVWbXQtZldXekRHeEdfbEI2NExaNlpwRXJGZGJHdUtia3hzcE5FOXhlMHdrN0JMVTMxSndZNnFJWkRycHFrbDgxamFScjhOVDZPb01tdmRTRm1VVHBuZklvdldsaU5DR3NYcDdvODYwRTlaeWlZVGFJbk9SWWl0NlNsOHZYdVZBTm5oS1UtWUgxbU5SbEMzSTh3Y2VaU21Hakk0TWJaUzJiT2VaOV9n?oc=5",
     "audio": "audio/audio_4.mp3"
   },
   {
     "categoria": "Auto & Motori",
-    "testo": "Concludiamo con il mondo dei motori, dove l'avanzata dei marchi cinesi sta ridisegnando rapidamente gli equilibri del settore automobilistico di lusso, mettendo sotto forte pressione i giganti tedeschi come BMW e Mercedes.",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAtQVlTNjNmSlJ0SEREX2lyRUNVVlJRR3VIMUl6Y1VFd2E0NXJlYmJrOENycTNkVFNIMkR1SzhLZVUxMkI2T09uQ0MxdFMzeGRKcGNOQVE2RWdid1E5SmlNcktPcEVzVXRnVHI2LUFUdlJGbEFNd1E?oc=5",
+    "testo": "Per concludere con il settore auto e motori, oggi non si registrano novità o aggiornamenti di rilievo nei notiziari. Resto a disposizione per qualsiasi altra richiesta, Signore.",
+    "url": "https://news.google.com",
     "audio": "audio/audio_5.mp3"
   }
 ]
